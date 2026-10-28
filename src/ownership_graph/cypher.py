@@ -16,6 +16,7 @@ def load_kuzu(g: nx.DiGraph, group_of: dict[str, str], listed: set[str], path: P
     import kuzu
 
     path = Path(path or tempfile.mkdtemp()) / "graph.kz"
+    path.parent.mkdir(parents=True, exist_ok=True)
     db = kuzu.Database(str(path), buffer_pool_size=256 * 1024**2)
     conn = kuzu.Connection(db)
     conn.execute(
