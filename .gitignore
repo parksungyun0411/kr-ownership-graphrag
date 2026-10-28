@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.env
+.DS_Store
+# 호출 장부·캐시(corpCode.xml 등)
+.state/
+# 수집 원본에 자연인 주주 이름이 있어 커밋하지 않는다
+data/raw/
+data/text/
+data/processed/
+# Kaggle 업로드·출력 작업 폴더
+kaggle/out/
+kaggle/upload/

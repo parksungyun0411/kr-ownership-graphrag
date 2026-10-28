@@ -1,0 +1,45 @@
+[project]
+name = "kr-ownership-graphrag"
+version = "0.1.0"
+description = "공정위·DART 지분 데이터로 만든 기업집단 지분 그래프에서 그래프 검색, LLM 추출 그래프, vanilla RAG, Text2Cypher를 같은 정답으로 비교하는 실험"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "박성윤" }]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27",
+    "networkx>=3.3",
+    "numpy>=1.26",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+cypher = ["kuzu>=0.8"]
+
+[project.scripts]
+ownership = "ownership_graph.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ownership_graph"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# 한국어 문서 문자열 줄 길이는 포매터에 맡긴다
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ownership_graph"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

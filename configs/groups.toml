@@ -1,0 +1,34 @@
+# 실험 대상 기업집단. 대표회사는 DART 사업보고서에서 '계열회사 현황(상세)'를 읽어 올 상장사.
+# 고른 기준: 규모(계열회사 수)와 출자 형태(지주회사형, 계열사 간 교차 출자, 순환출자 유무)가 섞이도록.
+
+[[group]]
+name = "삼성"
+representative = "삼성전자"
+
+[[group]]
+name = "현대자동차"
+representative = "현대자동차"
+
+[[group]]
+name = "LG"
+representative = "LG"
+
+[[group]]
+name = "한화"
+representative = "한화"
+
+[[group]]
+name = "CJ"
+representative = "CJ"
+
+[[group]]
+name = "영풍"
+representative = "영풍"
+
+# 등기상 이름과 DART 고유번호 목록의 회사명이 정규화로도 이어지지 않는 경우
+[aliases]
+"삼성생명보험" = "삼성생명"
+"삼성에프엔위탁관리부동산투자회사" = "삼성FN리츠"
+"한화생명보험" = "한화생명"
+"한화위탁관리부동산투자회사" = "한화리츠"
+"케이젯정밀" = "KZ정밀"
