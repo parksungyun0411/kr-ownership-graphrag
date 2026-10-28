@@ -10,7 +10,7 @@ from ownership_graph.config import Settings
 from ownership_graph.evaluate import METHODS, TYPES, call_matches, is_correct, summarize
 from ownership_graph.extracted import build_edges, edge_metrics, load_extractions
 from ownership_graph.pipeline import RESULTS, crosscheck, graph_stats, load_graph
-from ownership_graph.sources import load_affiliates
+from ownership_graph.sources import dart_edges, load_affiliates
 
 TYPE_KO = {"single": "단일 홉", "multi": "다중 홉", "aggregate": "집계", "all": "전체"}
 
@@ -108,6 +108,10 @@ def score(s: Settings, out_dir: Path) -> dict:
         },
         "b_extraction": b_stats,
         "b_edges_vs_a": edge_metrics(b_edges, a_doc, listed_a),
+        # 같은 사업보고서에서 나온 DART 타법인 출자현황과 비교: 출처 차이 없이 추출 자체의 충실도
+        "b_edges_vs_dart": edge_metrics(
+            b_edges, {"edges": dart_edges(s.raw_dir, text_aff)}, listed_b
+        ),
         "stage_stats": _stage_stats(out_dir),
         "crosscheck_summary": cc["summary"],
         "graph_a": graph_stats(a_doc),
@@ -188,6 +192,20 @@ def render(metrics: dict, path: Path = Path("reports/RESULTS.md")) -> str:
         f"| 재현율(지분율 ±0.1%p까지, 상장사 기준) | {_pct(be['recall_listed_holder_ratio_0.1pp'])} |",
         f"| 방향을 거꾸로 뽑은 엣지 | {be['reversed_direction']} |",
         f"| 맞힌 엣지의 지분율 차이 중앙값(%p) | {be['ratio_median_abs_diff']} |",
+    ]
+    bd = metrics["b_edges_vs_dart"]
+    lines += [
+        "",
+        "같은 사업보고서의 DART 타법인 출자현황(구조화 API)과 비교하면 출처 차이 없이 추출 자체를 본다.",
+        "DART 쪽은 상장사가 출자회사인 엣지만 있으므로 재현율은 그 범위 기준이다.",
+        "",
+        "| 지표 | 값 |",
+        "|---|---:|",
+        f"| DART 엣지 수 | {bd['a_edges']} |",
+        f"| 재현율(쌍 일치) | {_pct(bd['recall_all'])} |",
+        f"| 재현율(지분율 ±0.1%p까지) | {_pct(bd['recall_listed_holder_ratio_0.1pp'])} |",
+        f"| B 엣지 중 DART 에도 있는 비율 | {_pct(bd['precision'])} |",
+        f"| 방향을 거꾸로 뽑은 엣지 | {bd['reversed_direction']} |",
     ]
     st = metrics["stage_stats"]
     lines += [
