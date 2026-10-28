@@ -140,10 +140,11 @@ class Runner:
         items = [{"id": c["chunk_id"], "text": c["text"]} for c in chunks]
 
         def post(x, gen):
-            obj = P.parse_json(gen["text"]) or {}
+            edges, salvaged = P.parse_edges(gen["text"])
             return {
                 "id": x["id"],
-                "edges": obj.get("edges"),
+                "edges": edges,
+                "salvaged": salvaged,
                 **{k: gen[k] for k in gen if k != "text"},
                 "raw": gen["text"],
             }
@@ -154,7 +155,7 @@ class Runner:
             f"extract_{shard}.jsonl",
             lambda x: P.chat(P.EXTRACT_SYSTEM, P.EXTRACT_USER.format(text=x["text"])),
             P.EXTRACT_SCHEMA,
-            2048,
+            4096,
             post,
         )
 

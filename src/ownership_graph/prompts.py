@@ -165,6 +165,24 @@ def parse_json(text: str) -> dict | None:
     return obj if isinstance(obj, dict) else None
 
 
+_EDGE = re.compile(
+    r'\{\s*"holder"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"company"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,'
+    r'\s*"ratio"\s*:\s*(-?\d+(?:\.\d+)?)\s*\}'
+)
+
+
+def parse_edges(text: str) -> tuple[list[dict] | None, bool]:
+    """추출 출력 → (엣지 목록, 잘려서 일부만 살렸는지). 출력 한도에 걸려 JSON 이 끊기면 완결된 항목만 살린다."""
+    obj = parse_json(text)
+    if obj is not None and isinstance(obj.get("edges"), list):
+        return obj["edges"], False
+    found = [
+        {"holder": json.loads(f'"{h}"'), "company": json.loads(f'"{c}"'), "ratio": float(r)}
+        for h, c, r in _EDGE.findall(text or "")
+    ]
+    return (found, True) if found else (None, False)
+
+
 def route_to_call(obj: dict | None) -> dict | None:
     """라우터 출력 → {function, args}. 함수 정의에 없는 인자는 버린다."""
     if not obj or obj.get("function") not in FUNCTIONS:
