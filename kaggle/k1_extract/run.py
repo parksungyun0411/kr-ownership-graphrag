@@ -29,10 +29,10 @@ run() {  # run <gpu> <tag> <단계...>
   grep "^\[stage\]" $W/logs/$tag.log | tee -a $W/logs/steps.log
   return $rc
 }
-[ -n "extract:1/2" ] && { run 1 g1 extract:1/2 & }
+[ -n "embed extract:1/2" ] && { run 1 g1 embed extract:1/2 & }
 [ -n "extract:0/2" ] && run 0 g0 extract:0/2
 wait
-[ -n "" ] && run 0 g0b 
+[ -n "phrase route cypher rag" ] && run 0 g0b phrase route cypher rag
 cp $W/logs/*.txt $W/logs/*.log $OUT/ 2>/dev/null
 log "ALL_DONE $(( $(date +%s) - T0 ))s"
 """
