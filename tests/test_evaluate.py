@@ -1,0 +1,123 @@
+"""채점·B 그래프·라우터 출력·공정위 응답 파서."""
+
+import pytest
+
+from ownership_graph.evaluate import bootstrap_ci, call_matches, is_correct, parse_number, summarize
+from ownership_graph.extracted import build_edges, edge_metrics
+from ownership_graph.ftc import FtcError, parse_response
+from ownership_graph.prompts import parse_json, route_to_call
+
+
+def q(kind, gold):
+    return {"answer_type": kind, "gold": gold}
+
+
+def test_number_tolerance():
+    assert parse_number("약 34.2%입니다") == 34.2
+    assert parse_number("1,234.5") == 1234.5
+    assert parse_number("모름") is None
+    assert is_correct(q("number", 34.2), "34.4")  # 0.3%p 이내
+    assert not is_correct(q("number", 34.2), "35.0")  # 2% = 0.684 넘음
+    assert is_correct(q("number", 60.0), 61.1)  # 2% = 1.2
+    assert not is_correct(q("number", 1.0), None)
+
+
+def test_count_and_entity():
+    assert is_correct(q("count", 4), "4개")
+    assert not is_correct(q("count", 4), "4.5")
+    assert is_correct(q("entity", "현대모비스"), "현대모비스(주)")
+    assert is_correct(q("entity", "삼성에스디아이"), "삼성SDI")
+    assert is_correct(q("entity", "현대모비스"), "현대모비스입니다")
+    assert not is_correct(q("entity", "현대모비스"), "현대자동차")
+
+
+def test_call_matches_normalizes_names_and_group_suffix():
+    gold = {"function": "cycle_count", "args": {"group": "현대자동차"}}
+    assert call_matches(gold, {"function": "cycle_count", "args": {"group": "현대자동차 기업집단"}})
+    gold = {"function": "stake_via", "args": {"path": ["가(주)", "나", "다"]}}
+    assert call_matches(gold, {"function": "stake_via", "args": {"path": ["가", "나㈜", "다"]}})
+    assert not call_matches(gold, {"function": "stake_via", "args": {"path": ["나", "가", "다"]}})
+
+
+def test_route_to_call_drops_unused_args():
+    obj = parse_json(
+        '{"function": "direct_stake", "holder": "가", "company": "나", "group": "", "path": []}'
+    )
+    assert route_to_call(obj) == {
+        "function": "direct_stake",
+        "args": {"holder": "가", "company": "나"},
+    }
+    assert route_to_call({"function": "unknown"}) is None
+
+
+def test_bootstrap_and_summary():
+    lo, hi = bootstrap_ci([1.0] * 10, reps=200)
+    assert lo == hi == 1.0
+    rows = [
+        {"type": "single", "correct": {"A": True, "B": True, "C": False, "D": True}},
+        {"type": "multi", "correct": {"A": True, "B": False, "C": False, "D": False}},
+    ]
+    out = summarize(rows, reps=200)
+    assert out["accuracy"]["all"]["A"]["acc"] == 1.0
+    assert out["accuracy"]["multi"]["C"]["acc"] == 0.0
+    assert out["paired_diff"]["all"]["A-C"]["diff"] == 1.0
+
+
+AFF = {
+    "가홀딩스": {"display": "가홀딩스", "group": "가", "listed": True},
+    "나전자": {"display": "나전자", "group": "가", "listed": True},
+    "다화학": {"display": "다화학", "group": "가", "listed": False},
+    "라물산": {"display": "라물산", "group": "라", "listed": True},
+}
+
+
+def test_build_edges_filters_and_votes():
+    ext = [
+        {"edges": [{"holder": "가홀딩스(주)", "company": "나전자㈜", "ratio": 60.0}]},
+        {
+            "edges": [
+                {"holder": "가홀딩스", "company": "나전자", "ratio": 60.0},
+                {"holder": "가홀딩스", "company": "나전자", "ratio": 59.9},
+            ]
+        },  # fmt: skip
+        {"edges": [{"holder": "가홀딩스", "company": "라물산", "ratio": 5}]},  # 다른 집단
+        {"edges": [{"holder": "가홀딩스", "company": "외부회사", "ratio": 5}]},  # 계열회사 아님
+        {"edges": [{"holder": "나전자", "company": "다화학", "ratio": 0}]},  # 0%
+        {"edges": None},
+    ]
+    edges, stats = build_edges(ext, AFF)
+    assert edges == [{"holder": "가홀딩스", "company": "나전자", "ratio": 60.0, "group": "가"}]
+    assert stats["cross_group"] == 1 and stats["not_affiliate_pair"] == 1
+    assert stats["bad_ratio"] == 1 and stats["chunks_unparsed"] == 1
+
+
+def test_edge_metrics_counts_reversed_and_ratio_tolerance():
+    a_doc = {"edges": [
+        {"holder": "가홀딩스", "company": "나전자", "ratio": 60.0},
+        {"holder": "나전자", "company": "다화학", "ratio": 20.0},
+        {"holder": "다화학", "company": "가홀딩스", "ratio": 1.0},
+    ]}  # fmt: skip
+    b = [
+        {"holder": "가홀딩스", "company": "나전자", "ratio": 60.05},
+        {"holder": "다화학", "company": "나전자", "ratio": 20.0},  # 방향 반대
+    ]
+    m = edge_metrics(b, a_doc, listed={"가홀딩스", "나전자"})
+    assert m["precision"] == 0.5
+    assert m["recall_listed_holder"] == 0.5
+    assert m["recall_all"] == pytest.approx(1 / 3)
+    assert m["reversed_direction"] == 1
+    assert m["ratio_within_0.1pp"] == 1.0
+
+
+def test_ftc_parse_response_items_and_gateway_error():
+    ok = """<response><header><resultCode>00</resultCode><resultMsg>OK</resultMsg></header>
+    <body><items><item><entrprsNm>A(주)</entrprsNm><nrmltyQotaRate>12.5</nrmltyQotaRate></item>
+    <item><entrprsNm>B(주)</entrprsNm><nrmltyQotaRate>1</nrmltyQotaRate></item></items>
+    <totalCount>2</totalCount></body></response>""".encode()
+    rows, total = parse_response(ok, "stockholderCompSttus")
+    assert total == 2 and rows[0] == {"entrprsNm": "A(주)", "nrmltyQotaRate": "12.5"}
+    err = b"""<OpenAPI_ServiceResponse><cmmMsgHeader><errMsg>SERVICE_KEY_IS_NOT_REGISTERED_ERROR</errMsg>
+    <returnReasonCode>30</returnReasonCode></cmmMsgHeader></OpenAPI_ServiceResponse>"""
+    with pytest.raises(FtcError) as e:
+        parse_response(err, "x")
+    assert e.value.code == "30"

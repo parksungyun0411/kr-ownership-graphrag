@@ -16,7 +16,7 @@ from collections.abc import Iterable
 
 import networkx as nx
 
-from ownership_graph.names import normalize
+from ownership_graph.names import display_name, normalize
 
 MAX_PATH_LEN = 8
 
@@ -30,7 +30,7 @@ def build_graph(edges: Iterable[dict]) -> nx.DiGraph:
             continue
         for key, raw in ((h, e["holder"]), (c, e["company"])):
             if key not in g:
-                g.add_node(key, name=raw, group=e.get("group"))
+                g.add_node(key, name=display_name(raw), group=e.get("group"))
         ratio = float(e["ratio"])
         if g.has_edge(h, c):
             g[h][c]["ratio"] += ratio
@@ -150,3 +150,57 @@ def most_investing(g: nx.DiGraph, members: Iterable[str]) -> str | None:
         return None
     best = max(scores, key=lambda s: (s[0], _neg(s[1])))
     return best[1] if best[0] > 0 else None
+
+
+def execute_call(g: nx.DiGraph, call: dict | None, group_of: dict[str, str], listed: set[str]):
+    """질문 유형별 함수 호출 하나를 그래프에서 실행한다. 이름을 못 찾거나 인자가 비면 None.
+
+    group_of, listed 는 정규화 키 기준. A·B 방식이 같은 호출을 각자의 그래프에서 실행한다.
+    """
+    if not call:
+        return None
+    fn, a = call["function"], call.get("args") or {}
+    try:
+        if fn == "direct_stake":
+            return direct_stake(g, a["holder"], a["company"])
+        if fn == "largest_holder":
+            k = largest_holder(g, a["company"])
+            return None if k is None else display(g, k)
+        if fn == "effective_stake":
+            return effective_stake(g, a["holder"], a["company"])
+        if fn == "stake_via":
+            return stake_via(g, list(a["path"] or []))
+        if fn == "path_count":
+            paths = ownership_paths(g, a["holder"], a["company"])
+            return None if paths is None else len(paths)
+        if fn == "top_of_chain":
+            k = top_of_chain(g, a["company"])
+            return None if k is None else display(g, k)
+        if fn == "total_affiliate_stake":
+            return total_affiliate_stake(g, a["company"])
+        if fn == "holdings_count":
+            return holdings_count(g, a["holder"])
+        members = [
+            n for n in g if group_of.get(n) == normalize_group(a.get("group") or "", group_of)
+        ]
+        if fn == "cycle_count":
+            return len(cycles(g, members)) if members else None
+        if fn == "most_investing_listed":
+            ms = set(members)
+            scores = [(sum(1 for t in g.successors(m) if t in ms), m) for m in ms if m in listed]
+            if not scores:
+                return None
+            best = max(scores, key=lambda s: (s[0], _neg(s[1])))
+            return display(g, best[1]) if best[0] > 0 else None
+    except (KeyError, TypeError, nx.NetworkXError):
+        return None
+    return None
+
+
+def normalize_group(name: str, group_of: dict[str, str]) -> str | None:
+    """'삼성 기업집단', '삼성그룹' 같은 표기를 집단 이름으로 맞춘다."""
+    key = normalize(name).replace("기업집단", "").replace("그룹", "")
+    for grp in set(group_of.values()):
+        if normalize(grp) == key:
+            return grp
+    return None

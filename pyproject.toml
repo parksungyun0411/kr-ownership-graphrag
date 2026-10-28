@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-cypher = ["kuzu>=0.8"]
+cypher = ["kuzu>=0.11,<0.12"]
 
 [project.scripts]
 ownership = "ownership_graph.cli:main"

@@ -113,7 +113,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.27" },
-    { name = "kuzu", marker = "extra == 'cypher'", specifier = ">=0.8" },
+    { name = "kuzu", marker = "extra == 'cypher'", specifier = ">=0.11,<0.12" },
     { name = "networkx", specifier = ">=3.3" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "python-dotenv", specifier = ">=1.0" },
