@@ -36,7 +36,13 @@ wait
 cp $W/logs/*.txt $W/logs/*.log $OUT/ 2>/dev/null
 log "ALL_DONE $(( $(date +%s) - T0 ))s"
 """
-r = subprocess.run(["bash", "-c", SH], capture_output=True, text=True)
+# 전체 상한 2.5시간: 멈춘 단계가 Kaggle 12시간 상한까지 GPU 를 잡지 않게 한다.
+# GNU timeout 은 프로세스 그룹 전체(vLLM 자식 포함)에 신호를 보내고, 아래 로그 저장은 그대로 한다.
+r = subprocess.run(
+    ["timeout", "-k", "60", "2.5h", "bash", "-c", SH], capture_output=True, text=True
+)
+if r.returncode == 124:
+    open("/kaggle/working/logs/steps.log", "a").write("TIMEOUT 2.5h\n")
 out = r.stdout + "\n--- stderr ---\n" + r.stderr
 open("/kaggle/working/run.log", "w").write(out)
 print(out[-20000:])
