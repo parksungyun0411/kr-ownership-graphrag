@@ -5,7 +5,7 @@ import pytest
 from ownership_graph.evaluate import bootstrap_ci, call_matches, is_correct, parse_number, summarize
 from ownership_graph.extracted import build_edges, edge_metrics
 from ownership_graph.ftc import FtcError, parse_response
-from ownership_graph.prompts import parse_json, route_to_call
+from ownership_graph.prompts import FUNCTIONS, ROUTE_SCHEMA, parse_json, route_to_call
 
 
 def q(kind, gold):
@@ -48,6 +48,14 @@ def test_route_to_call_drops_unused_args():
         "args": {"holder": "가", "company": "나"},
     }
     assert route_to_call({"function": "unknown"}) is None
+
+
+def test_route_schema_allows_only_the_functions_own_args():
+    by_fn = {s["properties"]["function"]["const"]: s for s in ROUTE_SCHEMA["anyOf"]}
+    assert set(by_fn) == set(FUNCTIONS)
+    assert by_fn["largest_holder"]["required"] == ["function", "company"]
+    assert set(by_fn["stake_via"]["properties"]) == {"function", "path"}
+    assert all(s["additionalProperties"] is False for s in by_fn.values())
 
 
 def test_bootstrap_and_summary():
@@ -106,6 +114,7 @@ def test_edge_metrics_counts_reversed_and_ratio_tolerance():
     assert m["recall_listed_holder"] == 0.5
     assert m["recall_all"] == pytest.approx(1 / 3)
     assert m["reversed_direction"] == 1
+    assert m["precision_listed_holder"] == 1.0  # 비상장사(다화학)가 출자한 엣지는 빼고 센다
     assert m["ratio_within_0.1pp"] == 1.0
 
 

@@ -18,7 +18,7 @@ PHRASE_USER = """아래 질문을 뜻이 같은 자연스러운 한국어 질문
 질문: {question}"""
 PHRASE_SCHEMA = {
     "type": "object",
-    "properties": {"question": {"type": "string"}},
+    "properties": {"question": {"type": "string", "maxLength": 300}},
     "required": ["question"],
 }
 
@@ -75,20 +75,31 @@ ROUTE_SYSTEM = "너는 질문을 지분 그래프 조회 함수 호출 하나로
 ROUTE_USER = """쓸 수 있는 함수(인자: 설명):
 {functions}
 
-질문에 답하는 함수 하나를 고르고 인자를 채워라. 회사 이름과 기업집단 이름은 질문에 적힌 그대로 쓴다.
-쓰지 않는 인자는 빈 문자열이나 빈 목록으로 둔다.
+질문에 답하는 함수 하나를 고르고 그 함수의 인자만 채워라. 회사 이름과 기업집단 이름은 질문에 적힌 그대로 쓴다.
 
 질문: {question}"""
+# 회사·집단 이름 한 칸. 길이를 막아 두지 않으면 따옴표를 닫지 못한 출력이 한도까지 이어진다
+NAME = {"type": "string", "maxLength": 40}
+# 함수마다 그 함수의 인자만 받는다. 모든 인자를 한 객체에 필수로 두면 모델이 쓰지 않는 칸에 회사 이름을 넣거나
+# 객체를 일찍 닫으려다 문자열을 못 닫는다(개발용 질문 60문항 중 라우터 실패 44건, reports/RESULTS_DEV.md)
 ROUTE_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "function": {"type": "string", "enum": list(FUNCTIONS)},
-        "holder": {"type": "string"},
-        "company": {"type": "string"},
-        "group": {"type": "string"},
-        "path": {"type": "array", "items": {"type": "string"}},
-    },
-    "required": ["function", "holder", "company", "group", "path"],
+    "anyOf": [
+        {
+            "type": "object",
+            "properties": {
+                "function": {"const": name},
+                **{
+                    a: {"type": "array", "items": NAME, "minItems": 3, "maxItems": 3}
+                    if a == "path"
+                    else NAME
+                    for a in args.split(", ")
+                },
+            },
+            "required": ["function", *args.split(", ")],
+            "additionalProperties": False,
+        }
+        for name, (args, _) in FUNCTIONS.items()
+    ]
 }
 
 # ---------------------------------------------------------------- C: vanilla RAG
@@ -102,7 +113,7 @@ RAG_USER = """자료:
 답은 지분율이면 % 단위 숫자만, 개수면 정수만, 회사면 회사 이름만 쓴다. 자료로 알 수 없으면 "모름"이라고 쓴다."""
 RAG_SCHEMA = {
     "type": "object",
-    "properties": {"풀이": {"type": "string"}, "답": {"type": "string"}},
+    "properties": {"풀이": {"type": "string", "maxLength": 1200}, "답": NAME},
     "required": ["풀이", "답"],
 }
 

@@ -81,3 +81,16 @@ def test_duplicate_edges_are_summed():
         ]
     )
     assert A.direct_stake(g, "가", "나") == 12.5
+
+
+def test_enumeration_cap_returns_none_on_dense_graph():
+    # 회사 12곳이 서로 모두 출자한 그래프: 고리·경로가 MAX_ENUM 을 훌쩍 넘는다
+    names = [f"회사{i:02d}" for i in range(12)]
+    g = A.build_graph(
+        {"holder": a, "company": b, "ratio": 1.0} for a in names for b in names if a != b
+    )
+    group_of = dict.fromkeys(names, "가")
+    assert A.ownership_paths(g, names[0], names[1]) is None
+    assert A.effective_stake(g, names[0], names[1]) is None
+    call = {"function": "cycle_count", "args": {"group": "가"}}
+    assert A.execute_call(g, call, group_of, set(names)) is None

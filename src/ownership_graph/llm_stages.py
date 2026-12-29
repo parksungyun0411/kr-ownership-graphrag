@@ -67,6 +67,8 @@ class Runner:
                 max_model_len=MAX_MODEL_LEN,
                 gpu_memory_utilization=float(os.environ.get("GPU_UTIL", "0.80")),
                 seed=0,
+                # JSON 칸 사이 공백을 막는다. 허용하면 공백만 한도까지 내는 출력이 생긴다(k1 의 phrase 60건 중 9건)
+                structured_outputs_config={"backend": "xgrammar", "disable_any_whitespace": True},
             )
             self._record("llm_load", time.time() - t, 0, 0, 0)
         return self._llm

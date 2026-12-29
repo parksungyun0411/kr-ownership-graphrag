@@ -8,17 +8,21 @@
   단순 경로만 세므로 순환출자가 있어도 같은 회사를 두 번 지나는 경로는 넣지 않는다.
 - 최대주주 계열회사: company 로 들어오는 엣지 중 지분율이 가장 큰 holder. 같으면 이름순.
 - 순환출자 고리: 그래프의 단순 사이클. 길이 2(상호출자)도 고리로 센다.
+- 경로나 고리가 MAX_ENUM 개를 넘으면 답을 내지 않는다(None). 실제 지분 그래프에서는 많아야 수십 개이고,
+  잘못 뽑은 엣지가 많은 그래프 B 에서는 고리가 수십만 개를 넘어 계산이 끝나지 않는다.
 """
 
 from __future__ import annotations
 
 from collections.abc import Iterable
+from itertools import islice
 
 import networkx as nx
 
 from ownership_graph.names import display_name, normalize
 
 MAX_PATH_LEN = 8
+MAX_ENUM = 10_000
 
 
 def build_graph(edges: Iterable[dict]) -> nx.DiGraph:
@@ -63,7 +67,8 @@ def ownership_paths(
         return None
     if h == c:
         return []
-    return sorted(nx.all_simple_paths(g, h, c, cutoff=max_len), key=lambda p: (len(p), p))
+    paths = list(islice(nx.all_simple_paths(g, h, c, cutoff=max_len), MAX_ENUM + 1))
+    return None if len(paths) > MAX_ENUM else sorted(paths, key=lambda p: (len(p), p))
 
 
 def path_product(g: nx.DiGraph, path: list[str]) -> float:
@@ -184,7 +189,8 @@ def execute_call(g: nx.DiGraph, call: dict | None, group_of: dict[str, str], lis
             n for n in g if group_of.get(n) == normalize_group(a.get("group") or "", group_of)
         ]
         if fn == "cycle_count":
-            return len(cycles(g, members)) if members else None
+            n = sum(1 for _ in islice(nx.simple_cycles(g.subgraph(members)), MAX_ENUM + 1))
+            return n if members and n <= MAX_ENUM else None
         if fn == "most_investing_listed":
             ms = set(members)
             scores = [(sum(1 for t in g.successors(m) if t in ms), m) for m in ms if m in listed]

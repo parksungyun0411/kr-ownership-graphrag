@@ -36,8 +36,12 @@ def main(argv: list[str] | None = None) -> None:
     k = sub.add_parser("kaggle-inputs", help="Kaggle 비공개 데이터셋 폴더")
     k.add_argument("--dest", default="kaggle/upload/kog-inputs")
     k.add_argument("--no-questions", action="store_true")
-    r = sub.add_parser("report", help="Kaggle 출력 채점 → results/, reports/RESULTS.md")
-    r.add_argument("--out", required=True, help="kaggle kernels output 으로 받은 폴더")
+    r = sub.add_parser("report", help="Kaggle 출력 채점 → results/, reports/")
+    r.add_argument(
+        "--out", type=Path, required=True, help="질의 단계 출력 폴더(steps.log 가 있는 곳)"
+    )
+    r.add_argument("--extract", type=Path, help="B 추출 출력 폴더(--out 과 다른 커널일 때)")
+    r.add_argument("--inputs", type=Path, help="커널에 준 입력 폴더(questions.json, graph_a.json)")
     sub.add_parser("calls", help="오늘(KST) 호출 수")
     a = ap.parse_args(argv)
     s = Settings()
@@ -80,7 +84,7 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "report":
         from ownership_graph.report import render, score
 
-        print(render(score(s, Path(a.out))))
+        print(render(score(s, a.out, a.extract, a.inputs)))
     elif a.cmd == "calls":
         print(json.dumps(_ledger(s).summary().get(kst_today(), {}), ensure_ascii=False, indent=1))
 

@@ -78,6 +78,7 @@ def edge_metrics(b_edges: list[dict], a_doc: dict, listed: set[str], tols=(0.1, 
     b = {(normalize(e["holder"]), normalize(e["company"])): e["ratio"] for e in b_edges}
     hit_all = set(b) & set(a)
     hit_eval = set(b) & set(a_eval)
+    b_eval = [k for k in b if k[0] in listed]
     reversed_ = {k for k in b if k not in a and (k[1], k[0]) in a}
     diffs = sorted(abs(b[k] - a[k]) for k in hit_all)
     out = {
@@ -85,6 +86,9 @@ def edge_metrics(b_edges: list[dict], a_doc: dict, listed: set[str], tols=(0.1, 
         "a_edges": len(a),
         "a_edges_listed_holder": len(a_eval),
         "precision": len(hit_all) / len(b) if b else None,
+        # A 가 상장사 출자만 담을 때(DART) 비상장사가 출자한 B 엣지는 맞고 틀림을 가릴 수 없어 따로 본다
+        "b_edges_listed_holder": len(b_eval),
+        "precision_listed_holder": len(hit_eval) / len(b_eval) if b_eval else None,
         "recall_listed_holder": len(hit_eval) / len(a_eval) if a_eval else None,
         "recall_all": len(hit_all) / len(a) if a else None,
         "reversed_direction": len(reversed_),

@@ -1,8 +1,9 @@
 # 순서: collect-dart → collect-ftc → build → kaggle(수동: inputs 업로드 후 커널 실행) → report
 RUN = uv run $(if $(wildcard .env),--env-file .env,)
-OUT ?= kaggle/out/k1
+OUT ?= kaggle/out/k2/out
+EXTRACT ?= kaggle/out/k1/out
 
-.PHONY: setup test lint collect-dart collect-ftc build inputs report calls
+.PHONY: setup test lint collect-dart collect-ftc build inputs report report-dev calls
 
 setup:
 	uv sync --extra cypher
@@ -26,8 +27,11 @@ build:  ## 그래프 A(공정위), 청크, 질문 60문항, 두 출처 대조 �
 inputs:  ## Kaggle 비공개 데이터셋 폴더 → kaggle/upload/kog-inputs
 	$(RUN) ownership kaggle-inputs
 
-report:  ## Kaggle 출력(OUT) 채점 → results/, reports/RESULTS.md
-	$(RUN) ownership report --out $(OUT)
+report:  ## 최종 채점: 질의 출력(OUT) + B 추출 출력(EXTRACT) → results/, reports/RESULTS.md
+	$(RUN) ownership report --out $(OUT) --extract $(EXTRACT)
+
+report-dev:  ## 개발용 채점: k1 커널 출력, 그때 올린 입력(DART 그래프) → results/dev/, reports/RESULTS_DEV.md
+	$(RUN) ownership report --out $(EXTRACT) --inputs kaggle/upload/kog-inputs
 
 calls:  ## 오늘(KST) API 호출 수
 	$(RUN) ownership calls

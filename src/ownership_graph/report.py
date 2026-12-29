@@ -1,4 +1,8 @@
-"""Kaggle 출력 → 질문별 채점(results/per_question.jsonl) → 지표(results/metrics.json) → reports/RESULTS.md."""
+"""Kaggle 출력 → 질문별 채점(per_question.jsonl) → 지표(metrics.json) → 보고서.
+
+그래프 A 의 출처에 따라 쓰는 곳이 다르다. 공정위(ftc)는 results/ 와 reports/RESULTS.md,
+개발용 DART 그래프(dart)는 results/dev/ 와 reports/RESULTS_DEV.md. 두 결과가 섞이지 않게 하려는 것이다.
+"""
 
 from __future__ import annotations
 
@@ -29,9 +33,9 @@ def _cypher_answer(row: dict | None):
     return first[0] if isinstance(first, list) and first else first
 
 
-def _stage_stats(out_dir: Path) -> dict:
+def _stage_stats(out_dirs: set[Path]) -> dict:
     merged: dict[str, dict] = {}
-    for path in sorted(out_dir.glob("stage_stats_*.json")):
+    for path in sorted(p for d in out_dirs for p in d.glob("stage_stats_*.json")):
         for stage, v in json.loads(path.read_text()).items():
             key = "extract" if stage.startswith("extract_") else stage
             m = merged.setdefault(
@@ -42,16 +46,29 @@ def _stage_stats(out_dir: Path) -> dict:
     return merged
 
 
-def score(s: Settings, out_dir: Path) -> dict:
-    a_doc = json.loads((s.processed_dir / "graph_a.json").read_text(encoding="utf-8"))
+def score(
+    s: Settings, out_dir: Path, extract_dir: Path | None = None, inputs: Path | None = None
+) -> dict:
+    """out_dir: 질의 단계 출력. extract_dir: B 추출 출력(다른 커널에서 돌았을 때). inputs: 커널에 준 입력 폴더
+    (questions.json, graph_a.json). 주지 않으면 지금 로컬에 만들어 둔 것을 쓴다."""
+    extract_dir = extract_dir or out_dir
+    a_path = (inputs or s.processed_dir) / "graph_a.json"
+    a_doc = json.loads(a_path.read_text(encoding="utf-8"))
+    dev = a_doc["source"] == "dart"
+    results = RESULTS / "dev" if dev else RESULTS
+    results.mkdir(parents=True, exist_ok=True)
     g_a, group_a, listed_a = load_graph(a_doc)
     text_aff = load_affiliates(s.raw_dir)
-    b_edges, b_stats = build_edges(load_extractions(out_dir), text_aff)
+    extractions = load_extractions(extract_dir)
+    if not extractions:
+        raise FileNotFoundError(f"{extract_dir} 에 extract_*.jsonl 이 없습니다 (--extract 로 지정)")
+    b_edges, b_stats = build_edges(extractions, text_aff)
     g_b = A.build_graph(b_edges)
     group_b = {k: v["group"] for k, v in text_aff.items()}
     listed_b = {k for k, v in text_aff.items() if v["listed"]}
 
-    questions = json.loads((RESULTS / "questions.json").read_text(encoding="utf-8"))
+    q_path = (inputs or RESULTS) / "questions.json"
+    questions = json.loads(q_path.read_text(encoding="utf-8"))
     phrased, route = _jsonl(out_dir / "phrased.jsonl"), _jsonl(out_dir / "route.jsonl")
     rag, cyp = _jsonl(out_dir / "rag.jsonl"), _jsonl(out_dir / "cypher.jsonl")
     rows = []
@@ -85,21 +102,29 @@ def score(s: Settings, out_dir: Path) -> dict:
                 "rag_retrieved": (rag.get(qid) or {}).get("retrieved"),
             }
         )
-    with (RESULTS / "per_question.jsonl").open("w", encoding="utf-8") as f:
+    with (results / "per_question.jsonl").open("w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    (RESULTS / "graph_b_edges.json").write_text(
+    (results / "graph_b_edges.json").write_text(
         json.dumps(b_edges, ensure_ascii=False, indent=1), encoding="utf-8"
     )
 
-    cc = crosscheck(s, a_doc)
-    (RESULTS / "crosscheck.json").write_text(
-        json.dumps(cc, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
+    cc = None
+    if not dev:  # DART 그래프를 DART 와 대조하는 것은 의미가 없다
+        cc = crosscheck(s, a_doc)
+        (results / "crosscheck.json").write_text(
+            json.dumps(cc, ensure_ascii=False, indent=1), encoding="utf-8"
+        )
+    d_edges = dart_edges(s.raw_dir, text_aff)
     metrics = {
         "summary": summarize(rows),
         "route_accuracy": sum(r["route_ok"] for r in rows) / len(rows),
         "phrased_ok": sum(bool(r["phrased_ok"]) for r in rows),
+        # 출력 한도에 걸려 JSON 이 닫히지 않은 문항. 답이 없으므로 오답으로 센다
+        "unparsed": {
+            "route": sum(1 for r in route.values() if r["call"] is None),
+            "rag": sum(1 for r in rag.values() if r["answer"] is None),
+        },
         "cypher": {
             "first_try_error": sum(1 for q in cyp.values() if q.get("error")),
             "error_after_repair": sum(
@@ -109,17 +134,23 @@ def score(s: Settings, out_dir: Path) -> dict:
         "b_extraction": b_stats,
         "b_edges_vs_a": edge_metrics(b_edges, a_doc, listed_a),
         # 같은 사업보고서에서 나온 DART 타법인 출자현황과 비교: 출처 차이 없이 추출 자체의 충실도
-        "b_edges_vs_dart": edge_metrics(
-            b_edges, {"edges": dart_edges(s.raw_dir, text_aff)}, listed_b
-        ),
-        "stage_stats": _stage_stats(out_dir),
-        "crosscheck_summary": cc["summary"],
+        "b_edges_vs_dart": edge_metrics(b_edges, {"edges": d_edges}, listed_b),
+        "b_edges_vs_dart_by_group": {
+            grp: edge_metrics(
+                [e for e in b_edges if e["group"] == grp],
+                {"edges": [e for e in d_edges if e["group"] == grp]},
+                listed_b,
+            )
+            for grp in sorted({e["group"] for e in d_edges})
+        },
+        "stage_stats": _stage_stats({extract_dir, out_dir}),
+        "crosscheck_summary": cc and cc["summary"],
         "graph_a": graph_stats(a_doc),
         "corpus": json.loads((RESULTS / "corpus_stats.json").read_text()),
         "n_questions": len(rows),
         "by_kind": _by_kind(rows),
     }
-    (RESULTS / "metrics.json").write_text(
+    (results / "metrics.json").write_text(
         json.dumps(metrics, ensure_ascii=False, indent=1), encoding="utf-8"
     )
     return metrics
@@ -139,13 +170,21 @@ def _pct(x) -> str:
     return "" if x is None else f"{x * 100:.1f}"
 
 
-def render(metrics: dict, path: Path = Path("reports/RESULTS.md")) -> str:
+DEV_NOTE = """이 표는 최종 결과가 아니다. 정답을 공정위 주주현황이 아니라 DART 타법인 출자현황(상장사가 출자회사인 엣지)으로
+만든 개발용 질문으로 파이프라인을 끝까지 돌려 본 점검 기록이다. 정답과 본문(B·C 입력)이 같은 사업보고서에서 나오고,
+A·D 는 정답을 만든 그래프를 그대로 조회한다. 그래서 A 의 오답은 모두 라우터가 함수나 인자를 잘못 낸 것이다."""
+
+
+def render(metrics: dict, reports: Path = Path("reports")) -> str:
+    dev = metrics["graph_a"]["source"] == "dart"
+    path = reports / ("RESULTS_DEV.md" if dev else "RESULTS.md")
     acc = metrics["summary"]["accuracy"]
     lines = [
-        "# 결과",
+        "# 개발용 점검 결과" if dev else "# 결과",
         "",
-        "`make report` 가 `results/metrics.json` 에서 만든다. 손으로 고치지 않는다.",
+        f"`make report` 가 `results/{'dev/' if dev else ''}metrics.json` 에서 만든다. 손으로 고치지 않는다.",
         "",
+        *([DEV_NOTE, ""] if dev else []),
         f"질문 {metrics['n_questions']}문항. 정확도(%)와 부트스트랩 95% 구간(질문 재표집 10,000회).",
         "",
         "| 유형 | n | A 그래프 검색 | B LLM 추출 그래프 | C vanilla RAG | D Text2Cypher |",
@@ -176,23 +215,23 @@ def render(metrics: dict, path: Path = Path("reports/RESULTS.md")) -> str:
     ]
     for kind, v in metrics["by_kind"].items():
         lines.append(f"| {kind} | {v['n']} | {v['A']} | {v['B']} | {v['C']} | {v['D']} |")
-    be = metrics["b_edges_vs_a"]
-    lines += [
-        "",
-        "## B: LLM 추출 그래프의 엣지",
-        "",
-        "| 지표 | 값 |",
-        "|---|---:|",
-        f"| B 엣지 수(계열회사 쌍만) | {be['b_edges']} |",
-        f"| A 엣지 수 / 출자회사가 상장사인 A 엣지 | {be['a_edges']} / {be['a_edges_listed_holder']} |",
-        f"| 정밀도(방향 포함 쌍 일치) | {_pct(be['precision'])} |",
-        f"| 재현율(출자회사 상장사 A 엣지 기준) | {_pct(be['recall_listed_holder'])} |",
-        f"| 재현율(A 전체 기준) | {_pct(be['recall_all'])} |",
-        f"| 정밀도(지분율 ±0.1%p까지 일치) | {_pct(be['precision_ratio_0.1pp'])} |",
-        f"| 재현율(지분율 ±0.1%p까지, 상장사 기준) | {_pct(be['recall_listed_holder_ratio_0.1pp'])} |",
-        f"| 방향을 거꾸로 뽑은 엣지 | {be['reversed_direction']} |",
-        f"| 맞힌 엣지의 지분율 차이 중앙값(%p) | {be['ratio_median_abs_diff']} |",
-    ]
+    lines += ["", "## B: LLM 추출 그래프의 엣지"]
+    if not dev:
+        be = metrics["b_edges_vs_a"]
+        lines += [
+            "",
+            "| 지표 | 값 |",
+            "|---|---:|",
+            f"| B 엣지 수(계열회사 쌍만) | {be['b_edges']} |",
+            f"| A 엣지 수 / 출자회사가 상장사인 A 엣지 | {be['a_edges']} / {be['a_edges_listed_holder']} |",
+            f"| 정밀도(방향 포함 쌍 일치) | {_pct(be['precision'])} |",
+            f"| 재현율(출자회사 상장사 A 엣지 기준) | {_pct(be['recall_listed_holder'])} |",
+            f"| 재현율(A 전체 기준) | {_pct(be['recall_all'])} |",
+            f"| 정밀도(지분율 ±0.1%p까지 일치) | {_pct(be['precision_ratio_0.1pp'])} |",
+            f"| 재현율(지분율 ±0.1%p까지, 상장사 기준) | {_pct(be['recall_listed_holder_ratio_0.1pp'])} |",
+            f"| 방향을 거꾸로 뽑은 엣지 | {be['reversed_direction']} |",
+            f"| 맞힌 엣지의 지분율 차이 중앙값(%p) | {be['ratio_median_abs_diff']} |",
+        ]
     bd = metrics["b_edges_vs_dart"]
     lines += [
         "",
@@ -201,12 +240,23 @@ def render(metrics: dict, path: Path = Path("reports/RESULTS.md")) -> str:
         "",
         "| 지표 | 값 |",
         "|---|---:|",
+        f"| B 엣지 수(계열회사 쌍만) | {bd['b_edges']} |",
         f"| DART 엣지 수 | {bd['a_edges']} |",
         f"| 재현율(쌍 일치) | {_pct(bd['recall_all'])} |",
         f"| 재현율(지분율 ±0.1%p까지) | {_pct(bd['recall_listed_holder_ratio_0.1pp'])} |",
-        f"| B 엣지 중 DART 에도 있는 비율 | {_pct(bd['precision'])} |",
+        f"| B 엣지 중 출자회사가 상장사인 것 | {bd['b_edges_listed_holder']} |",
+        f"| 정밀도(출자회사가 상장사인 B 엣지 중 DART 에도 있는 비율) | {_pct(bd['precision_listed_holder'])} |",
         f"| 방향을 거꾸로 뽑은 엣지 | {bd['reversed_direction']} |",
+        "",
+        "집단별(출자회사가 상장사인 엣지, 쌍 일치 기준)",
+        "",
+        "| 집단 | DART 엣지 | B 엣지 | 맞은 엣지 | 정밀도 | 재현율 |",
+        "|---|---:|---:|---:|---:|---:|",
     ]
+    for grp, v in metrics["b_edges_vs_dart_by_group"].items():
+        lines.append(
+            f"| {grp} | {v['a_edges']} | {v['b_edges_listed_holder']} | {v['matched']} | {_pct(v['precision_listed_holder'])} | {_pct(v['recall_all'])} |"
+        )
     st = metrics["stage_stats"]
     lines += [
         "",
@@ -220,27 +270,29 @@ def render(metrics: dict, path: Path = Path("reports/RESULTS.md")) -> str:
             f"| {k} | {v['sec']:.0f} | {v['items']} | {v['prompt_tokens']} | {v['completion_tokens']} |"
         )
     cc = metrics["crosscheck_summary"]
-    lines += [
-        "",
-        "## 두 출처의 지분율 대조(공정위 주주현황 vs DART 타법인 출자현황)",
-        "",
-        "출자회사가 상장사인 계열회사 간 엣지만 비교. 차이 0.1%p 초과를 불일치로 셈.",
-        "",
-        "| 상태 | 건수 |",
-        "|---|---:|",
-    ]
-    ko = {
-        "match": "일치",
-        "ratio_diff": "지분율 불일치",
-        "ftc_only": "공정위에만 있음",
-        "dart_only": "DART에만 있음",
-    }
-    for k in ("match", "ratio_diff", "ftc_only", "dart_only"):
-        lines.append(f"| {ko[k]} | {cc.get(k, 0)} |")
+    if cc:
+        lines += [
+            "",
+            "## 두 출처의 지분율 대조(공정위 주주현황 vs DART 타법인 출자현황)",
+            "",
+            "출자회사가 상장사인 계열회사 간 엣지만 비교. 차이 0.1%p 초과를 불일치로 셈.",
+            "",
+            "| 상태 | 건수 |",
+            "|---|---:|",
+        ]
+        ko = {
+            "match": "일치",
+            "ratio_diff": "지분율 불일치",
+            "ftc_only": "공정위에만 있음",
+            "dart_only": "DART에만 있음",
+        }
+        for k in ("match", "ratio_diff", "ftc_only", "dart_only"):
+            lines.append(f"| {ko[k]} | {cc.get(k, 0)} |")
     lines += [
         "",
         "## 진단",
         "",
+        f"- 출력 한도에서 끊겨 답이 없는 문항(오답 처리): 라우터 {metrics['unparsed']['route']}, RAG {metrics['unparsed']['rag']}",
         f"- 라우터(A·B 공통) 함수·인자 일치: {_pct(metrics['route_accuracy'])}%",
         f"- 질문 문장 다듬기에서 회사 이름이 그대로 남은 문항: {metrics['phrased_ok']}/{metrics['n_questions']} (나머지는 템플릿 문장 사용)",
         f"- Cypher 첫 시도 실행 오류 {metrics['cypher']['first_try_error']}건, 한 번 고친 뒤에도 오류 {metrics['cypher']['error_after_repair']}건",
