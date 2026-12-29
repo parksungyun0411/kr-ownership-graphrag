@@ -1,0 +1,686 @@
+{
+ "summary": {
+  "accuracy": {
+   "single": {
+    "n": 20,
+    "A": {
+     "acc": 0.2,
+     "ci95": [
+      0.05,
+      0.4
+     ]
+    },
+    "B": {
+     "acc": 0.15,
+     "ci95": [
+      0.0,
+      0.3
+     ]
+    },
+    "C": {
+     "acc": 0.25,
+     "ci95": [
+      0.1,
+      0.45
+     ]
+    },
+    "D": {
+     "acc": 0.6,
+     "ci95": [
+      0.4,
+      0.8
+     ]
+    }
+   },
+   "multi": {
+    "n": 25,
+    "A": {
+     "acc": 0.24,
+     "ci95": [
+      0.08,
+      0.4
+     ]
+    },
+    "B": {
+     "acc": 0.12,
+     "ci95": [
+      0.0,
+      0.24
+     ]
+    },
+    "C": {
+     "acc": 0.24,
+     "ci95": [
+      0.08,
+      0.4
+     ]
+    },
+    "D": {
+     "acc": 0.16,
+     "ci95": [
+      0.04,
+      0.32
+     ]
+    }
+   },
+   "aggregate": {
+    "n": 15,
+    "A": {
+     "acc": 0.5333333333333333,
+     "ci95": [
+      0.26666666666666666,
+      0.8
+     ]
+    },
+    "B": {
+     "acc": 0.13333333333333333,
+     "ci95": [
+      0.0,
+      0.3333333333333333
+     ]
+    },
+    "C": {
+     "acc": 0.06666666666666667,
+     "ci95": [
+      0.0,
+      0.2
+     ]
+    },
+    "D": {
+     "acc": 0.26666666666666666,
+     "ci95": [
+      0.06666666666666667,
+      0.4666666666666667
+     ]
+    }
+   },
+   "all": {
+    "n": 60,
+    "A": {
+     "acc": 0.3,
+     "ci95": [
+      0.18333333333333332,
+      0.4166666666666667
+     ]
+    },
+    "B": {
+     "acc": 0.13333333333333333,
+     "ci95": [
+      0.05,
+      0.21666666666666667
+     ]
+    },
+    "C": {
+     "acc": 0.2,
+     "ci95": [
+      0.1,
+      0.3
+     ]
+    },
+    "D": {
+     "acc": 0.3333333333333333,
+     "ci95": [
+      0.21666666666666667,
+      0.45
+     ]
+    }
+   }
+  },
+  "paired_diff": {
+   "single": {
+    "A-C": {
+     "diff": -0.05,
+     "ci95": [
+      -0.25,
+      0.15
+     ],
+     "distinguishable": false
+    },
+    "B-C": {
+     "diff": -0.1,
+     "ci95": [
+      -0.3,
+      0.1
+     ],
+     "distinguishable": false
+    },
+    "D-C": {
+     "diff": 0.35,
+     "ci95": [
+      0.15,
+      0.55
+     ],
+     "distinguishable": true
+    },
+    "A-B": {
+     "diff": 0.05,
+     "ci95": [
+      0.0,
+      0.15
+     ],
+     "distinguishable": false
+    },
+    "A-D": {
+     "diff": -0.4,
+     "ci95": [
+      -0.6,
+      -0.2
+     ],
+     "distinguishable": true
+    },
+    "B-D": {
+     "diff": -0.45,
+     "ci95": [
+      -0.65,
+      -0.25
+     ],
+     "distinguishable": true
+    }
+   },
+   "multi": {
+    "A-C": {
+     "diff": 0.0,
+     "ci95": [
+      -0.2,
+      0.2
+     ],
+     "distinguishable": false
+    },
+    "B-C": {
+     "diff": -0.12,
+     "ci95": [
+      -0.28,
+      0.04
+     ],
+     "distinguishable": false
+    },
+    "D-C": {
+     "diff": -0.08,
+     "ci95": [
+      -0.28,
+      0.12
+     ],
+     "distinguishable": false
+    },
+    "A-B": {
+     "diff": 0.12,
+     "ci95": [
+      0.0,
+      0.24
+     ],
+     "distinguishable": false
+    },
+    "A-D": {
+     "diff": 0.08,
+     "ci95": [
+      -0.12,
+      0.28
+     ],
+     "distinguishable": false
+    },
+    "B-D": {
+     "diff": -0.04,
+     "ci95": [
+      -0.2,
+      0.12
+     ],
+     "distinguishable": false
+    }
+   },
+   "aggregate": {
+    "A-C": {
+     "diff": 0.4666666666666667,
+     "ci95": [
+      0.2,
+      0.7333333333333333
+     ],
+     "distinguishable": true
+    },
+    "B-C": {
+     "diff": 0.06666666666666667,
+     "ci95": [
+      -0.13333333333333333,
+      0.26666666666666666
+     ],
+     "distinguishable": false
+    },
+    "D-C": {
+     "diff": 0.2,
+     "ci95": [
+      0.0,
+      0.4
+     ],
+     "distinguishable": false
+    },
+    "A-B": {
+     "diff": 0.4,
+     "ci95": [
+      0.13333333333333333,
+      0.6666666666666666
+     ],
+     "distinguishable": true
+    },
+    "A-D": {
+     "diff": 0.26666666666666666,
+     "ci95": [
+      0.06666666666666667,
+      0.5333333333333333
+     ],
+     "distinguishable": true
+    },
+    "B-D": {
+     "diff": -0.13333333333333333,
+     "ci95": [
+      -0.4666666666666667,
+      0.2
+     ],
+     "distinguishable": false
+    }
+   },
+   "all": {
+    "A-C": {
+     "diff": 0.1,
+     "ci95": [
+      -0.03333333333333333,
+      0.23333333333333334
+     ],
+     "distinguishable": false
+    },
+    "B-C": {
+     "diff": -0.06666666666666667,
+     "ci95": [
+      -0.18333333333333332,
+      0.05
+     ],
+     "distinguishable": false
+    },
+    "D-C": {
+     "diff": 0.13333333333333333,
+     "ci95": [
+      0.0,
+      0.26666666666666666
+     ],
+     "distinguishable": false
+    },
+    "A-B": {
+     "diff": 0.16666666666666666,
+     "ci95": [
+      0.08333333333333333,
+      0.26666666666666666
+     ],
+     "distinguishable": true
+    },
+    "A-D": {
+     "diff": -0.03333333333333333,
+     "ci95": [
+      -0.18333333333333332,
+      0.11666666666666667
+     ],
+     "distinguishable": false
+    },
+    "B-D": {
+     "diff": -0.2,
+     "ci95": [
+      -0.3333333333333333,
+      -0.06666666666666667
+     ],
+     "distinguishable": true
+    }
+   }
+  }
+ },
+ "route_accuracy": 0.26666666666666666,
+ "phrased_ok": 47,
+ "unparsed": {
+  "route": 24,
+  "rag": 14
+ },
+ "cypher": {
+  "first_try_error": 28,
+  "error_after_repair": 26
+ },
+ "b_extraction": {
+  "chunks": 1200,
+  "raw_edges": 16010,
+  "kept_mentions": 3996,
+  "not_affiliate_pair": 11518,
+  "cross_group": 10,
+  "bad_ratio": 486,
+  "edges": 1197
+ },
+ "b_edges_vs_a": {
+  "b_edges": 1197,
+  "a_edges": 363,
+  "a_edges_listed_holder": 363,
+  "precision": 0.24812030075187969,
+  "b_edges_listed_holder": 825,
+  "precision_listed_holder": 0.36,
+  "recall_listed_holder": 0.8181818181818182,
+  "recall_all": 0.8181818181818182,
+  "reversed_direction": 135,
+  "matched": 297,
+  "ratio_median_abs_diff": 0.0,
+  "ratio_within_0.1pp": 0.8249158249158249,
+  "precision_ratio_0.1pp": 0.2046783625730994,
+  "recall_listed_holder_ratio_0.1pp": 0.6749311294765841,
+  "ratio_within_1.0pp": 0.8787878787878788,
+  "precision_ratio_1.0pp": 0.21804511278195488,
+  "recall_listed_holder_ratio_1.0pp": 0.71900826446281
+ },
+ "b_edges_vs_dart": {
+  "b_edges": 1197,
+  "a_edges": 363,
+  "a_edges_listed_holder": 363,
+  "precision": 0.24812030075187969,
+  "b_edges_listed_holder": 825,
+  "precision_listed_holder": 0.36,
+  "recall_listed_holder": 0.8181818181818182,
+  "recall_all": 0.8181818181818182,
+  "reversed_direction": 135,
+  "matched": 297,
+  "ratio_median_abs_diff": 0.0,
+  "ratio_within_0.1pp": 0.8249158249158249,
+  "precision_ratio_0.1pp": 0.2046783625730994,
+  "recall_listed_holder_ratio_0.1pp": 0.6749311294765841,
+  "ratio_within_1.0pp": 0.8787878787878788,
+  "precision_ratio_1.0pp": 0.21804511278195488,
+  "recall_listed_holder_ratio_1.0pp": 0.71900826446281
+ },
+ "b_edges_vs_dart_by_group": {
+  "CJ": {
+   "b_edges": 130,
+   "a_edges": 46,
+   "a_edges_listed_holder": 46,
+   "precision": 0.23076923076923078,
+   "b_edges_listed_holder": 46,
+   "precision_listed_holder": 0.6521739130434783,
+   "recall_listed_holder": 0.6521739130434783,
+   "recall_all": 0.6521739130434783,
+   "reversed_direction": 43,
+   "matched": 30,
+   "ratio_median_abs_diff": 0.0,
+   "ratio_within_0.1pp": 0.9,
+   "precision_ratio_0.1pp": 0.2076923076923077,
+   "recall_listed_holder_ratio_0.1pp": 0.5869565217391305,
+   "ratio_within_1.0pp": 0.9333333333333333,
+   "precision_ratio_1.0pp": 0.2153846153846154,
+   "recall_listed_holder_ratio_1.0pp": 0.6086956521739131
+  },
+  "LG": {
+   "b_edges": 43,
+   "a_edges": 52,
+   "a_edges_listed_holder": 52,
+   "precision": 0.627906976744186,
+   "b_edges_listed_holder": 32,
+   "precision_listed_holder": 0.84375,
+   "recall_listed_holder": 0.5192307692307693,
+   "recall_all": 0.5192307692307693,
+   "reversed_direction": 16,
+   "matched": 27,
+   "ratio_median_abs_diff": 0.0,
+   "ratio_within_0.1pp": 0.8888888888888888,
+   "precision_ratio_0.1pp": 0.5581395348837209,
+   "recall_listed_holder_ratio_0.1pp": 0.46153846153846156,
+   "ratio_within_1.0pp": 1.0,
+   "precision_ratio_1.0pp": 0.627906976744186,
+   "recall_listed_holder_ratio_1.0pp": 0.5192307692307693
+  },
+  "삼성": {
+   "b_edges": 355,
+   "a_edges": 77,
+   "a_edges_listed_holder": 77,
+   "precision": 0.21690140845070421,
+   "b_edges_listed_holder": 300,
+   "precision_listed_holder": 0.25666666666666665,
+   "recall_listed_holder": 1.0,
+   "recall_all": 1.0,
+   "reversed_direction": 28,
+   "matched": 77,
+   "ratio_median_abs_diff": 0.0,
+   "ratio_within_0.1pp": 0.948051948051948,
+   "precision_ratio_0.1pp": 0.2056338028169014,
+   "recall_listed_holder_ratio_0.1pp": 0.948051948051948,
+   "ratio_within_1.0pp": 1.0,
+   "precision_ratio_1.0pp": 0.21690140845070421,
+   "recall_listed_holder_ratio_1.0pp": 1.0
+  },
+  "영풍": {
+   "b_edges": 87,
+   "a_edges": 21,
+   "a_edges_listed_holder": 21,
+   "precision": 0.1724137931034483,
+   "b_edges_listed_holder": 38,
+   "precision_listed_holder": 0.39473684210526316,
+   "recall_listed_holder": 0.7142857142857143,
+   "recall_all": 0.7142857142857143,
+   "reversed_direction": 6,
+   "matched": 15,
+   "ratio_median_abs_diff": 0.0,
+   "ratio_within_0.1pp": 0.6,
+   "precision_ratio_0.1pp": 0.10344827586206896,
+   "recall_listed_holder_ratio_0.1pp": 0.42857142857142855,
+   "ratio_within_1.0pp": 0.6,
+   "precision_ratio_1.0pp": 0.10344827586206896,
+   "recall_listed_holder_ratio_1.0pp": 0.42857142857142855
+  },
+  "한화": {
+   "b_edges": 220,
+   "a_edges": 76,
+   "a_edges_listed_holder": 76,
+   "precision": 0.29545454545454547,
+   "b_edges_listed_holder": 132,
+   "precision_listed_holder": 0.49242424242424243,
+   "recall_listed_holder": 0.8552631578947368,
+   "recall_all": 0.8552631578947368,
+   "reversed_direction": 8,
+   "matched": 65,
+   "ratio_median_abs_diff": 0.0,
+   "ratio_within_0.1pp": 0.8153846153846154,
+   "precision_ratio_0.1pp": 0.2409090909090909,
+   "recall_listed_holder_ratio_0.1pp": 0.6973684210526315,
+   "ratio_within_1.0pp": 0.8615384615384616,
+   "precision_ratio_1.0pp": 0.2545454545454545,
+   "recall_listed_holder_ratio_1.0pp": 0.7368421052631579
+  },
+  "현대자동차": {
+   "b_edges": 362,
+   "a_edges": 91,
+   "a_edges_listed_holder": 91,
+   "precision": 0.2292817679558011,
+   "b_edges_listed_holder": 277,
+   "precision_listed_holder": 0.2996389891696751,
+   "recall_listed_holder": 0.9120879120879121,
+   "recall_all": 0.9120879120879121,
+   "reversed_direction": 34,
+   "matched": 83,
+   "ratio_median_abs_diff": 0.0,
+   "ratio_within_0.1pp": 0.7108433734939759,
+   "precision_ratio_0.1pp": 0.16298342541436464,
+   "recall_listed_holder_ratio_0.1pp": 0.6483516483516484,
+   "ratio_within_1.0pp": 0.7710843373493976,
+   "precision_ratio_1.0pp": 0.17679558011049723,
+   "recall_listed_holder_ratio_1.0pp": 0.7032967032967034
+  }
+ },
+ "stage_stats": {
+  "llm_load": {
+   "sec": 402.28864002227783,
+   "items": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  },
+  "extract": {
+   "sec": 9669.372256040573,
+   "items": 1200,
+   "prompt_tokens": 1478931,
+   "completion_tokens": 684633
+  },
+  "phrase": {
+   "sec": 109.79802393913269,
+   "items": 60,
+   "prompt_tokens": 10155,
+   "completion_tokens": 5189
+  },
+  "route": {
+   "sec": 31.521016597747803,
+   "items": 60,
+   "prompt_tokens": 24769,
+   "completion_tokens": 7724
+  },
+  "cypher": {
+   "sec": 33.20663070678711,
+   "items": 60,
+   "prompt_tokens": 51263,
+   "completion_tokens": 6079
+  },
+  "embed_questions": {
+   "sec": 4.627380609512329,
+   "items": 60,
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  },
+  "rag": {
+   "sec": 3435.163530111313,
+   "items": 60,
+   "prompt_tokens": 406858,
+   "completion_tokens": 45201
+  },
+  "embed_corpus": {
+   "sec": 101.87088394165039,
+   "items": 1200,
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  }
+ },
+ "crosscheck_summary": null,
+ "graph_a": {
+  "source": "dart",
+  "groups": {
+   "CJ": {
+    "companies": 65,
+    "listed": 9,
+    "edges": 46,
+    "edges_from_listed": 46,
+    "cycles": 0
+   },
+   "LG": {
+    "companies": 62,
+    "listed": 12,
+    "edges": 52,
+    "edges_from_listed": 52,
+    "cycles": 0
+   },
+   "삼성": {
+    "companies": 67,
+    "listed": 18,
+    "edges": 77,
+    "edges_from_listed": 77,
+    "cycles": 0
+   },
+   "영풍": {
+    "companies": 29,
+    "listed": 6,
+    "edges": 21,
+    "edges_from_listed": 21,
+    "cycles": 0
+   },
+   "한화": {
+    "companies": 119,
+    "listed": 12,
+    "edges": 76,
+    "edges_from_listed": 76,
+    "cycles": 0
+   },
+   "현대자동차": {
+    "companies": 74,
+    "listed": 12,
+    "edges": 91,
+    "edges_from_listed": 91,
+    "cycles": 4
+   }
+  },
+  "total_edges": 363,
+  "total_companies": 416
+ },
+ "corpus": {
+  "docs": 69,
+  "chunks_before_dedup": 2365,
+  "chars_before_dedup": 4108795,
+  "chunks": 1200,
+  "chars": 2088587,
+  "max_chars": 2000
+ },
+ "n_questions": 60,
+ "by_kind": {
+  "direct_stake": {
+   "n": 12,
+   "A": 4,
+   "B": 3,
+   "C": 5,
+   "D": 12
+  },
+  "largest_holder": {
+   "n": 8,
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 0
+  },
+  "effective_stake": {
+   "n": 10,
+   "A": 0,
+   "B": 0,
+   "C": 1,
+   "D": 0
+  },
+  "stake_via": {
+   "n": 6,
+   "A": 6,
+   "B": 3,
+   "C": 3,
+   "D": 1
+  },
+  "path_count": {
+   "n": 4,
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 3
+  },
+  "top_of_chain": {
+   "n": 5,
+   "A": 0,
+   "B": 0,
+   "C": 2,
+   "D": 0
+  },
+  "total_affiliate_stake": {
+   "n": 5,
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 0
+  },
+  "holdings_count": {
+   "n": 4,
+   "A": 4,
+   "B": 0,
+   "C": 1,
+   "D": 4
+  },
+  "cycle_count": {
+   "n": 3,
+   "A": 1,
+   "B": 0,
+   "C": 0,
+   "D": 0
+  },
+  "most_investing_listed": {
+   "n": 3,
+   "A": 3,
+   "B": 2,
+   "C": 0,
+   "D": 0
+  }
+ }
+}

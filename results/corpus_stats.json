@@ -1,0 +1,8 @@
+{
+ "docs": 69,
+ "chunks_before_dedup": 2365,
+ "chars_before_dedup": 4108795,
+ "chunks": 1200,
+ "chars": 2088587,
+ "max_chars": 2000
+}
