@@ -1,6 +1,7 @@
-# kr-ownership-graphrag Kaggle T4 실행. 로컬에서 만든 입력(코드·청크·질문·그래프 A)을 비공개 데이터셋으로 받아
-# LLM·임베딩 단계만 돈다. 단계 정의는 src/ownership_graph/llm_stages.py.
-#   PHASE1_G0 / PHASE1_G1: GPU 0·1 에서 동시에 도는 단계, PHASE2_G0: 둘 다 끝난 뒤 GPU 0 에서 도는 단계
+# kr-ownership-graphrag Kaggle T4 두 장 실행. 로컬에서 만든 입력(코드·청크·질문·그래프 A)을 비공개 데이터셋으로
+# 받아 질의 단계만 돈다. 단계 정의는 src/ownership_graph/llm_stages.py.
+#   GPU 0: 최종 질문(questions.json, graph_a.json) → out/
+#   GPU 1: 개발용 질문(dev/). 출력 스키마를 고친 뒤의 재측정 → out/dev/
 import subprocess
 
 SH = r"""
@@ -18,21 +19,21 @@ uv pip freeze --python /tmp/venv/bin/python > $W/logs/freeze.txt
 log "SETUP_DONE $(( $(date +%s) - T0 ))s"
 PY=/tmp/venv/bin/python
 export PYTHONPATH=$IN/src
-run() {  # run <gpu> <tag> <단계...>
-  local gpu=$1; local tag=$2; shift 2
+DEV=/tmp/in_dev; mkdir -p $DEV $OUT/dev; cp $IN/corpus.jsonl $IN/dev/*.json $DEV/
+run() {  # run <gpu> <tag> <입력 폴더> <출력 폴더> <단계...>
+  local gpu=$1; local tag=$2; local in=$3; local out=$4; shift 4
   local t0=$(date +%s)
   log "START $tag $*"
-  CUDA_VISIBLE_DEVICES=$gpu STATS_TAG=$tag $PY -m ownership_graph.llm_stages --in $IN --out $OUT "$@" > $W/logs/$tag.log 2>&1
+  CUDA_VISIBLE_DEVICES=$gpu STATS_TAG=$tag $PY -m ownership_graph.llm_stages --in $in --out $out "$@" > $W/logs/$tag.log 2>&1
   local rc=$?
   log "END $tag rc=$rc $(( $(date +%s) - t0 ))s"
   [ $rc -eq 0 ] || tail -40 $W/logs/$tag.log
   grep "^\[stage\]" $W/logs/$tag.log | tee -a $W/logs/steps.log
   return $rc
 }
-[ -n "embed" ] && { run 1 g1 embed & }
-[ -n "phrase route cypher" ] && run 0 g0 phrase route cypher
+run 1 dev $DEV $OUT/dev embed phrase route cypher rag &
+run 0 final $IN $OUT embed phrase route cypher rag
 wait
-[ -n "rag" ] && run 0 g0b rag
 cp $W/logs/*.txt $W/logs/*.log $OUT/ 2>/dev/null
 log "ALL_DONE $(( $(date +%s) - T0 ))s"
 """

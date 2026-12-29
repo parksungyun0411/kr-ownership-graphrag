@@ -5,7 +5,7 @@ import random
 from ownership_graph import answers as A
 from ownership_graph.evaluate import is_correct
 from ownership_graph.names import normalize
-from ownership_graph.questions import PLAN, QuestionBuilder, fix_josa
+from ownership_graph.questions import PLAN, QuestionBuilder, fix_josa, question_key
 
 
 def synthetic(seed=1):
@@ -47,6 +47,25 @@ def test_evidence_edges_have_listed_holders():
         if q["kind"] in ("direct_stake", "effective_stake", "stake_via", "path_count"):
             for path in q["evidence"]:
                 assert all(h in listed for h in path[:-1])
+
+
+def test_used_questions_come_back_only_when_candidates_run_out():
+    g, listed, groups = synthetic()
+    first = QuestionBuilder(g, listed, groups, seed=0).build()
+    second = QuestionBuilder(g, listed, groups, seed=1, used=first).build()
+    used = {question_key(q) for q in first}
+    again = [q["kind"] for q in second if question_key(q) in used]
+    assert len(first) == len(second)
+    # 직접 지분은 후보가 넉넉하고, 순환출자는 집단이 셋뿐이라 셋 다 다시 나온다
+    assert "direct_stake" not in again and again.count("cycle_count") == 3
+
+
+def test_only_askable_companies_appear_in_questions():
+    g, listed, groups = synthetic()
+    hidden = {normalize("갑회사00"), normalize("을회사07")}
+    askable = set(g.nodes) - hidden
+    for q in QuestionBuilder(g, listed, groups, seed=0, askable=askable).build():
+        assert not {normalize(e) for e in q["entities"]} & hidden
 
 
 def test_fix_josa():

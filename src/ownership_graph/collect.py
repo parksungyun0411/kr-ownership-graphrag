@@ -5,6 +5,8 @@
 2. 그중 상장사를 corpCode 목록과 이름으로 잇는다.
 3. 상장사마다 사업보고서 원본(document.xml)과 타법인 출자현황(otrCprInvstmntSttus)을 받는다.
 
+기업집단현황공시(연 1회, 대표회사용)는 ``collect_disclosure`` 가 집단마다 한 건씩 받는다.
+
 이미 받은 파일은 다시 받지 않는다. 하루 상한에 닿으면 받은 데까지 두고 멈추며, 다음 날 같은
 명령을 실행하면 이어 받는다.
 """
@@ -54,6 +56,18 @@ def pick_annual_report(reports: list[dict], bsns_year: str) -> dict | None:
     """
     pat = re.compile(rf"사업보고서\s*\({bsns_year}\.\d\d\)")
     cands = [r for r in reports if pat.search(r["report_nm"]) and "첨부" not in r["report_nm"]]
+    return max(cands, key=lambda r: r["rcept_no"]) if cands else None
+
+
+def pick_group_disclosure(reports: list[dict]) -> dict | None:
+    """기업집단현황공시 중 연 1회 대표회사용. 기재정정본이 있으면 가장 늦게 접수된 것."""
+    cands = [
+        r
+        for r in reports
+        if "대규모기업집단현황공시[연1회공시" in r["report_nm"]
+        and "(대표회사)" in r["report_nm"]
+        and "첨부" not in r["report_nm"]
+    ]
     return max(cands, key=lambda r: r["rcept_no"]) if cands else None
 
 
@@ -110,6 +124,15 @@ class DartCollector:
             self._save_reports()
         return self.reports[code] or None
 
+    def _document(self, rcept_no: str) -> str:
+        """공시서류 원본. gzip 으로 보관하고 다시 받지 않는다."""
+        raw = self.root / "docs" / f"{rcept_no}.xml.gz"
+        if not raw.exists():
+            files = self.client.document(rcept_no)
+            main = files.get(f"{rcept_no}.xml") or max(files.values(), key=len)
+            raw.write_bytes(gzip.compress(main))
+        return gzip.decompress(raw.read_bytes()).decode("utf-8", errors="replace")
+
     def report_sections(self, corp: dict, group: str) -> dict | None:
         """사업보고서 원본을 받아(gzip 보관) 계열회사 관련 장을 평문으로 저장한다."""
         out = self.s.text_dir / f"{corp['corp_code']}.json"
@@ -118,12 +141,7 @@ class DartCollector:
         rep = self.annual_report(corp)
         if rep is None:
             return None
-        raw = self.root / "docs" / f"{rep['rcept_no']}.xml.gz"
-        if not raw.exists():
-            files = self.client.document(rep["rcept_no"])
-            main = files.get(f"{rep['rcept_no']}.xml") or max(files.values(), key=len)
-            raw.write_bytes(gzip.compress(main))
-        xml = gzip.decompress(raw.read_bytes()).decode("utf-8", errors="replace")
+        xml = self._document(rep["rcept_no"])
         doc = {
             "corp_code": corp["corp_code"],
             "corp_name": corp["corp_name"],
@@ -144,13 +162,35 @@ class DartCollector:
             path.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
         return json.loads(path.read_text(encoding="utf-8"))
 
-    def collect_group(self, group: dict) -> dict:
-        name = group["name"]
+    def _representative(self, group: dict) -> dict:
         rep = self.corp_for(group["representative"])
         if rep is None:
             raise RuntimeError(
-                f"{name}: 대표회사 {group['representative']} 를 corpCode 에서 찾지 못함"
+                f"{group['name']}: 대표회사 {group['representative']} 를 corpCode 에서 찾지 못함"
             )
+        return rep
+
+    def collect_disclosure(self, group: dict) -> dict:
+        """지정년도의 기업집단현황공시 원본. 고른 공시는 raw/dart/disclosures.json 에 적는다."""
+        path = self.root / "disclosures.json"
+        index = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        name = group["name"]
+        if name not in index:
+            year = self.s.present_ym[:4]
+            reports = self.client.group_disclosures(
+                self._representative(group)["corp_code"], f"{year}0501", f"{year}1231"
+            )
+            picked = pick_group_disclosure(reports)
+            if picked is None:
+                raise RuntimeError(f"{name}: {year}년 기업집단현황공시(대표회사용) 없음")
+            index[name] = {k: picked[k] for k in ("rcept_no", "report_nm", "rcept_dt")}
+            path.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+        self._document(index[name]["rcept_no"])
+        return {"group": name, **index[name]}
+
+    def collect_group(self, group: dict) -> dict:
+        name = group["name"]
+        rep = self._representative(group)
         doc = self.report_sections(rep, name)
         if doc is None:
             raise RuntimeError(f"{name}: {rep['corp_name']} {self.s.bsns_year} 사업보고서 없음")

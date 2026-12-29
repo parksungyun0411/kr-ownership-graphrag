@@ -1,0 +1,50 @@
+{
+ "source": "disclosure",
+ "present_ym": "202605",
+ "groups": {
+  "CJ": {
+   "companies": 65,
+   "listed": 9,
+   "edges": 57,
+   "edges_from_listed": 51,
+   "cycles": 0
+  },
+  "LG": {
+   "companies": 63,
+   "listed": 12,
+   "edges": 60,
+   "edges_from_listed": 54,
+   "cycles": 0
+  },
+  "삼성": {
+   "companies": 67,
+   "listed": 18,
+   "edges": 104,
+   "edges_from_listed": 98,
+   "cycles": 0
+  },
+  "영풍": {
+   "companies": 30,
+   "listed": 6,
+   "edges": 52,
+   "edges_from_listed": 26,
+   "cycles": 0
+  },
+  "한화": {
+   "companies": 116,
+   "listed": 12,
+   "edges": 136,
+   "edges_from_listed": 88,
+   "cycles": 0
+  },
+  "현대자동차": {
+   "companies": 74,
+   "listed": 12,
+   "edges": 107,
+   "edges_from_listed": 95,
+   "cycles": 4
+  }
+ },
+ "total_edges": 516,
+ "total_companies": 415
+}

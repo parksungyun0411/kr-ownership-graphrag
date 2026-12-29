@@ -1,0 +1,1912 @@
+[
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "CJ",
+  "answer_type": "number",
+  "template_question": "씨제이는 씨제이프레시웨이 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "씨제이",
+   "씨제이프레시웨이"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "씨제이",
+    "company": "씨제이프레시웨이"
+   }
+  },
+  "gold": 47.11,
+  "evidence": [
+   [
+    "씨제이",
+    "씨제이프레시웨이"
+   ]
+  ],
+  "qid": "q01"
+ },
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "LG",
+  "answer_type": "number",
+  "template_question": "엘지는 엘지유플러스 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "엘지",
+   "엘지유플러스"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "엘지",
+    "company": "엘지유플러스"
+   }
+  },
+  "gold": 38.25,
+  "evidence": [
+   [
+    "엘지",
+    "엘지유플러스"
+   ]
+  ],
+  "qid": "q02"
+ },
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "삼성",
+  "answer_type": "number",
+  "template_question": "삼성에스디에스는 멀티캠퍼스 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "삼성에스디에스",
+   "멀티캠퍼스"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "삼성에스디에스",
+    "company": "멀티캠퍼스"
+   }
+  },
+  "gold": 62.4,
+  "evidence": [
+   [
+    "삼성에스디에스",
+    "멀티캠퍼스"
+   ]
+  ],
+  "qid": "q03"
+ },
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "영풍",
+  "answer_type": "number",
+  "template_question": "영풍은 코리아써키트 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "영풍",
+   "코리아써키트"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "영풍",
+    "company": "코리아써키트"
+   }
+  },
+  "gold": 40.63,
+  "evidence": [
+   [
+    "영풍",
+    "코리아써키트"
+   ]
+  ],
+  "qid": "q04"
+ },
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "한화",
+  "answer_type": "number",
+  "template_question": "한화솔루션은 영암큐파워솔라팜1호 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "한화솔루션",
+   "영암큐파워솔라팜1호"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "한화솔루션",
+    "company": "영암큐파워솔라팜1호"
+   }
+  },
+  "gold": 100.0,
+  "evidence": [
+   [
+    "한화솔루션",
+    "영암큐파워솔라팜1호"
+   ]
+  ],
+  "qid": "q05"
+ },
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "현대자동차",
+  "answer_type": "number",
+  "template_question": "기아는 현대트랜시스 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "기아",
+   "현대트랜시스"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "기아",
+    "company": "현대트랜시스"
+   }
+  },
+  "gold": 40.43,
+  "evidence": [
+   [
+    "기아",
+    "현대트랜시스"
+   ]
+  ],
+  "qid": "q06"
+ },
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "CJ",
+  "answer_type": "number",
+  "template_question": "씨제이제일제당은 씨제이웰케어 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "씨제이제일제당",
+   "씨제이웰케어"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "씨제이제일제당",
+    "company": "씨제이웰케어"
+   }
+  },
+  "gold": 100.0,
+  "evidence": [
+   [
+    "씨제이제일제당",
+    "씨제이웰케어"
+   ]
+  ],
+  "qid": "q07"
+ },
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "LG",
+  "answer_type": "number",
+  "template_question": "엘지씨엔에스는 라이트브레인 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "엘지씨엔에스",
+   "라이트브레인"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "엘지씨엔에스",
+    "company": "라이트브레인"
+   }
+  },
+  "gold": 61.91,
+  "evidence": [
+   [
+    "엘지씨엔에스",
+    "라이트브레인"
+   ]
+  ],
+  "qid": "q08"
+ },
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "삼성",
+  "answer_type": "number",
+  "template_question": "삼성생명보험은 삼성자산운용 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "삼성생명보험",
+   "삼성자산운용"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "삼성생명보험",
+    "company": "삼성자산운용"
+   }
+  },
+  "gold": 100.0,
+  "evidence": [
+   [
+    "삼성생명보험",
+    "삼성자산운용"
+   ]
+  ],
+  "qid": "q09"
+ },
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "영풍",
+  "answer_type": "number",
+  "template_question": "영풍은 케이지트레이딩 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "영풍",
+   "케이지트레이딩"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "영풍",
+    "company": "케이지트레이딩"
+   }
+  },
+  "gold": 7.85,
+  "evidence": [
+   [
+    "영풍",
+    "케이지트레이딩"
+   ]
+  ],
+  "qid": "q10"
+ },
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "한화",
+  "answer_type": "number",
+  "template_question": "한화오션은 고군산해상풍력 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "한화오션",
+   "고군산해상풍력"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "한화오션",
+    "company": "고군산해상풍력"
+   }
+  },
+  "gold": 100.0,
+  "evidence": [
+   [
+    "한화오션",
+    "고군산해상풍력"
+   ]
+  ],
+  "qid": "q11"
+ },
+ {
+  "kind": "direct_stake",
+  "type": "single",
+  "group": "현대자동차",
+  "answer_type": "number",
+  "template_question": "현대자동차는 해비치컨트리클럽 지분을 보통주 기준 몇 % 보유하고 있습니까?",
+  "entities": [
+   "현대자동차",
+   "해비치컨트리클럽"
+  ],
+  "call": {
+   "function": "direct_stake",
+   "args": {
+    "holder": "현대자동차",
+    "company": "해비치컨트리클럽"
+   }
+  },
+  "gold": 30.0,
+  "evidence": [
+   [
+    "현대자동차",
+    "해비치컨트리클럽"
+   ]
+  ],
+  "qid": "q12"
+ },
+ {
+  "kind": "largest_holder",
+  "type": "single",
+  "group": "삼성",
+  "answer_type": "entity",
+  "template_question": "미라콤아이앤씨의 지분을 가장 많이 보유한 계열회사는 어디입니까?",
+  "entities": [
+   "미라콤아이앤씨"
+  ],
+  "call": {
+   "function": "largest_holder",
+   "args": {
+    "company": "미라콤아이앤씨"
+   }
+  },
+  "gold": "삼성에스디에스",
+  "evidence": [
+   [
+    "삼성에스디에스",
+    "미라콤아이앤씨"
+   ],
+   [
+    "제일기획",
+    "미라콤아이앤씨"
+   ],
+   [
+    "에스원",
+    "미라콤아이앤씨"
+   ]
+  ],
+  "qid": "q13"
+ },
+ {
+  "kind": "largest_holder",
+  "type": "single",
+  "group": "영풍",
+  "answer_type": "entity",
+  "template_question": "테라닉스의 지분을 가장 많이 보유한 계열회사는 어디입니까?",
+  "entities": [
+   "테라닉스"
+  ],
+  "call": {
+   "function": "largest_holder",
+   "args": {
+    "company": "테라닉스"
+   }
+  },
+  "gold": "코리아써키트",
+  "evidence": [
+   [
+    "코리아써키트",
+    "테라닉스"
+   ],
+   [
+    "영풍",
+    "테라닉스"
+   ]
+  ],
+  "qid": "q14"
+ },
+ {
+  "kind": "largest_holder",
+  "type": "single",
+  "group": "한화",
+  "answer_type": "entity",
+  "template_question": "서오창테크노밸리의 지분을 가장 많이 보유한 계열회사는 어디입니까?",
+  "entities": [
+   "서오창테크노밸리"
+  ],
+  "call": {
+   "function": "largest_holder",
+   "args": {
+    "company": "서오창테크노밸리"
+   }
+  },
+  "gold": "한화솔루션",
+  "evidence": [
+   [
+    "한화솔루션",
+    "서오창테크노밸리"
+   ],
+   [
+    "한화",
+    "서오창테크노밸리"
+   ]
+  ],
+  "qid": "q15"
+ },
+ {
+  "kind": "largest_holder",
+  "type": "single",
+  "group": "현대자동차",
+  "answer_type": "entity",
+  "template_question": "현대캐피탈의 지분을 가장 많이 보유한 계열회사는 어디입니까?",
+  "entities": [
+   "현대캐피탈"
+  ],
+  "call": {
+   "function": "largest_holder",
+   "args": {
+    "company": "현대캐피탈"
+   }
+  },
+  "gold": "현대자동차",
+  "evidence": [
+   [
+    "기아",
+    "현대캐피탈"
+   ],
+   [
+    "현대자동차",
+    "현대캐피탈"
+   ]
+  ],
+  "qid": "q16"
+ },
+ {
+  "kind": "largest_holder",
+  "type": "single",
+  "group": "삼성",
+  "answer_type": "entity",
+  "template_question": "삼성전자의 지분을 가장 많이 보유한 계열회사는 어디입니까?",
+  "entities": [
+   "삼성전자"
+  ],
+  "call": {
+   "function": "largest_holder",
+   "args": {
+    "company": "삼성전자"
+   }
+  },
+  "gold": "삼성생명보험",
+  "evidence": [
+   [
+    "삼성생명보험",
+    "삼성전자"
+   ],
+   [
+    "삼성물산",
+    "삼성전자"
+   ],
+   [
+    "삼성화재해상보험",
+    "삼성전자"
+   ]
+  ],
+  "qid": "q17"
+ },
+ {
+  "kind": "largest_holder",
+  "type": "single",
+  "group": "한화",
+  "answer_type": "entity",
+  "template_question": "안성테크노밸리의 지분을 가장 많이 보유한 계열회사는 어디입니까?",
+  "entities": [
+   "안성테크노밸리"
+  ],
+  "call": {
+   "function": "largest_holder",
+   "args": {
+    "company": "안성테크노밸리"
+   }
+  },
+  "gold": "한화솔루션",
+  "evidence": [
+   [
+    "한화솔루션",
+    "안성테크노밸리"
+   ],
+   [
+    "한화",
+    "안성테크노밸리"
+   ]
+  ],
+  "qid": "q18"
+ },
+ {
+  "kind": "largest_holder",
+  "type": "single",
+  "group": "현대자동차",
+  "answer_type": "entity",
+  "template_question": "현대모비스의 지분을 가장 많이 보유한 계열회사는 어디입니까?",
+  "entities": [
+   "현대모비스"
+  ],
+  "call": {
+   "function": "largest_holder",
+   "args": {
+    "company": "현대모비스"
+   }
+  },
+  "gold": "기아",
+  "evidence": [
+   [
+    "현대제철",
+    "현대모비스"
+   ],
+   [
+    "현대글로비스",
+    "현대모비스"
+   ],
+   [
+    "기아",
+    "현대모비스"
+   ]
+  ],
+  "qid": "q19"
+ },
+ {
+  "kind": "largest_holder",
+  "type": "single",
+  "group": "삼성",
+  "answer_type": "entity",
+  "template_question": "삼성에프엔위탁관리부동산투자회사의 지분을 가장 많이 보유한 계열회사는 어디입니까?",
+  "entities": [
+   "삼성에프엔위탁관리부동산투자회사"
+  ],
+  "call": {
+   "function": "largest_holder",
+   "args": {
+    "company": "삼성에프엔위탁관리부동산투자회사"
+   }
+  },
+  "gold": "삼성생명보험",
+  "evidence": [
+   [
+    "삼성생명보험",
+    "삼성에프엔위탁관리부동산투자회사"
+   ],
+   [
+    "삼성화재해상보험",
+    "삼성에프엔위탁관리부동산투자회사"
+   ],
+   [
+    "에스원",
+    "삼성에프엔위탁관리부동산투자회사"
+   ]
+  ],
+  "qid": "q20"
+ },
+ {
+  "kind": "effective_stake",
+  "type": "multi",
+  "group": "CJ",
+  "answer_type": "number",
+  "template_question": "씨제이가 직접 보유분과 다른 계열회사를 거친 간접 보유분을 모두 합쳐 티빙에 대해 갖는 실효 지분율은 몇 %입니까? (출자 경로마다 지분율을 곱하고 경로들을 더한 값)",
+  "entities": [
+   "씨제이",
+   "티빙"
+  ],
+  "call": {
+   "function": "effective_stake",
+   "args": {
+    "holder": "씨제이",
+    "company": "티빙"
+   }
+  },
+  "gold": 19.5742,
+  "evidence": [
+   [
+    "씨제이",
+    "씨제이이엔엠",
+    "티빙"
+   ]
+  ],
+  "qid": "q21"
+ },
+ {
+  "kind": "effective_stake",
+  "type": "multi",
+  "group": "LG",
+  "answer_type": "number",
+  "template_question": "엘지유플러스가 직접 보유분과 다른 계열회사를 거친 간접 보유분을 모두 합쳐 씨브이파트너스에 대해 갖는 실효 지분율은 몇 %입니까? (출자 경로마다 지분율을 곱하고 경로들을 더한 값)",
+  "entities": [
+   "엘지유플러스",
+   "씨브이파트너스"
+  ],
+  "call": {
+   "function": "effective_stake",
+   "args": {
+    "holder": "엘지유플러스",
+    "company": "씨브이파트너스"
+   }
+  },
+  "gold": 58.61,
+  "evidence": [
+   [
+    "엘지유플러스",
+    "엘지헬로비전",
+    "씨브이파트너스"
+   ]
+  ],
+  "qid": "q22"
+ },
+ {
+  "kind": "effective_stake",
+  "type": "multi",
+  "group": "삼성",
+  "answer_type": "number",
+  "template_question": "삼성생명보험이 직접 보유분과 다른 계열회사를 거친 간접 보유분을 모두 합쳐 삼성벤처투자에 대해 갖는 실효 지분율은 몇 %입니까? (출자 경로마다 지분율을 곱하고 경로들을 더한 값)",
+  "entities": [
+   "삼성생명보험",
+   "삼성벤처투자"
+  ],
+  "call": {
+   "function": "effective_stake",
+   "args": {
+    "holder": "삼성생명보험",
+    "company": "삼성벤처투자"
+   }
+  },
+  "gold": 7.6896,
+  "evidence": [
+   [
+    "삼성생명보험",
+    "삼성전자",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성중공업",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성증권",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성전자",
+    "삼성에스디아이",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성전자",
+    "삼성전기",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성전자",
+    "삼성중공업",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성화재해상보험",
+    "삼성전자",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성전자",
+    "삼성에스디아이",
+    "삼성중공업",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성전자",
+    "삼성전기",
+    "삼성중공업",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성전자",
+    "제일기획",
+    "삼성중공업",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성카드",
+    "제일기획",
+    "삼성중공업",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성화재해상보험",
+    "삼성전자",
+    "삼성에스디아이",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성화재해상보험",
+    "삼성전자",
+    "삼성전기",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성화재해상보험",
+    "삼성전자",
+    "삼성중공업",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성화재해상보험",
+    "삼성전자",
+    "삼성에스디아이",
+    "삼성중공업",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성화재해상보험",
+    "삼성전자",
+    "삼성전기",
+    "삼성중공업",
+    "삼성벤처투자"
+   ],
+   [
+    "삼성생명보험",
+    "삼성화재해상보험",
+    "삼성전자",
+    "제일기획",
+    "삼성중공업",
+    "삼성벤처투자"
+   ]
+  ],
+  "qid": "q23"
+ },
+ {
+  "kind": "effective_stake",
+  "type": "multi",
+  "group": "영풍",
+  "answer_type": "number",
+  "template_question": "시그네틱스가 직접 보유분과 다른 계열회사를 거친 간접 보유분을 모두 합쳐 인터플렉스에 대해 갖는 실효 지분율은 몇 %입니까? (출자 경로마다 지분율을 곱하고 경로들을 더한 값)",
+  "entities": [
+   "시그네틱스",
+   "인터플렉스"
+  ],
+  "call": {
+   "function": "effective_stake",
+   "args": {
+    "holder": "시그네틱스",
+    "company": "인터플렉스"
+   }
+  },
+  "gold": 1.4236,
+  "evidence": [
+   [
+    "시그네틱스",
+    "인터플렉스"
+   ],
+   [
+    "시그네틱스",
+    "고려아연",
+    "인터플렉스"
+   ]
+  ],
+  "qid": "q24"
+ },
+ {
+  "kind": "effective_stake",
+  "type": "multi",
+  "group": "한화",
+  "answer_type": "number",
+  "template_question": "한화가 직접 보유분과 다른 계열회사를 거친 간접 보유분을 모두 합쳐 안성테크노밸리에 대해 갖는 실효 지분율은 몇 %입니까? (출자 경로마다 지분율을 곱하고 경로들을 더한 값)",
+  "entities": [
+   "한화",
+   "안성테크노밸리"
+  ],
+  "call": {
+   "function": "effective_stake",
+   "args": {
+    "holder": "한화",
+    "company": "안성테크노밸리"
+   }
+  },
+  "gold": 32.2325,
+  "evidence": [
+   [
+    "한화",
+    "안성테크노밸리"
+   ],
+   [
+    "한화",
+    "한화솔루션",
+    "안성테크노밸리"
+   ]
+  ],
+  "qid": "q25"
+ },
+ {
+  "kind": "effective_stake",
+  "type": "multi",
+  "group": "현대자동차",
+  "answer_type": "number",
+  "template_question": "기아가 직접 보유분과 다른 계열회사를 거친 간접 보유분을 모두 합쳐 메인트란스에 대해 갖는 실효 지분율은 몇 %입니까? (출자 경로마다 지분율을 곱하고 경로들을 더한 값)",
+  "entities": [
+   "기아",
+   "메인트란스"
+  ],
+  "call": {
+   "function": "effective_stake",
+   "args": {
+    "holder": "기아",
+    "company": "메인트란스"
+   }
+  },
+  "gold": 1.4459,
+  "evidence": [
+   [
+    "기아",
+    "현대모비스",
+    "현대자동차",
+    "현대로템",
+    "메인트란스"
+   ],
+   [
+    "기아",
+    "현대제철",
+    "현대모비스",
+    "현대자동차",
+    "현대로템",
+    "메인트란스"
+   ]
+  ],
+  "qid": "q26"
+ },
+ {
+  "kind": "effective_stake",
+  "type": "multi",
+  "group": "CJ",
+  "answer_type": "number",
+  "template_question": "씨제이가 직접 보유분과 다른 계열회사를 거친 간접 보유분을 모두 합쳐 슈퍼레이스에 대해 갖는 실효 지분율은 몇 %입니까? (출자 경로마다 지분율을 곱하고 경로들을 더한 값)",
+  "entities": [
+   "씨제이",
+   "슈퍼레이스"
+  ],
+  "call": {
+   "function": "effective_stake",
+   "args": {
+    "holder": "씨제이",
+    "company": "슈퍼레이스"
+   }
+  },
+  "gold": 39.9298,
+  "evidence": [
+   [
+    "씨제이",
+    "씨제이이엔엠",
+    "슈퍼레이스"
+   ]
+  ],
+  "qid": "q27"
+ },
+ {
+  "kind": "effective_stake",
+  "type": "multi",
+  "group": "LG",
+  "answer_type": "number",
+  "template_question": "엘지가 직접 보유분과 다른 계열회사를 거친 간접 보유분을 모두 합쳐 밝은누리에 대해 갖는 실효 지분율은 몇 %입니까? (출자 경로마다 지분율을 곱하고 경로들을 더한 값)",
+  "entities": [
+   "엘지",
+   "밝은누리"
+  ],
+  "call": {
+   "function": "effective_stake",
+   "args": {
+    "holder": "엘지",
+    "company": "밝은누리"
+   }
+  },
+  "gold": 34.76,
+  "evidence": [
+   [
+    "엘지",
+    "엘지생활건강",
+    "밝은누리"
+   ]
+  ],
+  "qid": "q28"
+ },
+ {
+  "kind": "effective_stake",
+  "type": "multi",
+  "group": "삼성",
+  "answer_type": "number",
+  "template_question": "삼성물산이 직접 보유분과 다른 계열회사를 거친 간접 보유분을 모두 합쳐 삼성바이오로직스에 대해 갖는 실효 지분율은 몇 %입니까? (출자 경로마다 지분율을 곱하고 경로들을 더한 값)",
+  "entities": [
+   "삼성물산",
+   "삼성바이오로직스"
+  ],
+  "call": {
+   "function": "effective_stake",
+   "args": {
+    "holder": "삼성물산",
+    "company": "삼성바이오로직스"
+   }
+  },
+  "gold": 45.1835,
+  "evidence": [
+   [
+    "삼성물산",
+    "삼성바이오로직스"
+   ],
+   [
+    "삼성물산",
+    "삼성전자",
+    "삼성바이오로직스"
+   ],
+   [
+    "삼성물산",
+    "삼성생명보험",
+    "삼성전자",
+    "삼성바이오로직스"
+   ],
+   [
+    "삼성물산",
+    "삼성생명보험",
+    "삼성화재해상보험",
+    "삼성전자",
+    "삼성바이오로직스"
+   ]
+  ],
+  "qid": "q29"
+ },
+ {
+  "kind": "effective_stake",
+  "type": "multi",
+  "group": "영풍",
+  "answer_type": "number",
+  "template_question": "케이젯정밀이 직접 보유분과 다른 계열회사를 거친 간접 보유분을 모두 합쳐 와이피씨에 대해 갖는 실효 지분율은 몇 %입니까? (출자 경로마다 지분율을 곱하고 경로들을 더한 값)",
+  "entities": [
+   "케이젯정밀",
+   "와이피씨"
+  ],
+  "call": {
+   "function": "effective_stake",
+   "args": {
+    "holder": "케이젯정밀",
+    "company": "와이피씨"
+   }
+  },
+  "gold": 3.81,
+  "evidence": [
+   [
+    "케이젯정밀",
+    "영풍",
+    "와이피씨"
+   ]
+  ],
+  "qid": "q30"
+ },
+ {
+  "kind": "stake_via",
+  "type": "multi",
+  "group": "CJ",
+  "answer_type": "number",
+  "template_question": "씨제이가 씨제이이엔엠을 거쳐 티빙에 대해 갖는 간접 지분율은 몇 %입니까? (씨제이의 씨제이이엔엠 지분율과 씨제이이엔엠의 티빙 지분율의 곱)",
+  "entities": [
+   "씨제이",
+   "씨제이이엔엠",
+   "티빙"
+  ],
+  "call": {
+   "function": "stake_via",
+   "args": {
+    "path": [
+     "씨제이",
+     "씨제이이엔엠",
+     "티빙"
+    ]
+   }
+  },
+  "gold": 19.5742,
+  "evidence": [
+   [
+    "씨제이",
+    "씨제이이엔엠",
+    "티빙"
+   ]
+  ],
+  "qid": "q31"
+ },
+ {
+  "kind": "stake_via",
+  "type": "multi",
+  "group": "LG",
+  "answer_type": "number",
+  "template_question": "엘지가 엘지유플러스를 거쳐 데이콤크로싱에 대해 갖는 간접 지분율은 몇 %입니까? (엘지의 엘지유플러스 지분율과 엘지유플러스의 데이콤크로싱 지분율의 곱)",
+  "entities": [
+   "엘지",
+   "엘지유플러스",
+   "데이콤크로싱"
+  ],
+  "call": {
+   "function": "stake_via",
+   "args": {
+    "path": [
+     "엘지",
+     "엘지유플러스",
+     "데이콤크로싱"
+    ]
+   }
+  },
+  "gold": 19.5075,
+  "evidence": [
+   [
+    "엘지",
+    "엘지유플러스",
+    "데이콤크로싱"
+   ]
+  ],
+  "qid": "q32"
+ },
+ {
+  "kind": "stake_via",
+  "type": "multi",
+  "group": "삼성",
+  "answer_type": "number",
+  "template_question": "삼성화재해상보험이 에스원을 거쳐 에스원씨알엠에 대해 갖는 간접 지분율은 몇 %입니까? (삼성화재해상보험의 에스원 지분율과 에스원의 에스원씨알엠 지분율의 곱)",
+  "entities": [
+   "삼성화재해상보험",
+   "에스원",
+   "에스원씨알엠"
+  ],
+  "call": {
+   "function": "stake_via",
+   "args": {
+    "path": [
+     "삼성화재해상보험",
+     "에스원",
+     "에스원씨알엠"
+    ]
+   }
+  },
+  "gold": 0.97,
+  "evidence": [
+   [
+    "삼성화재해상보험",
+    "에스원",
+    "에스원씨알엠"
+   ]
+  ],
+  "qid": "q33"
+ },
+ {
+  "kind": "stake_via",
+  "type": "multi",
+  "group": "영풍",
+  "answer_type": "number",
+  "template_question": "케이젯정밀이 영풍을 거쳐 코리아써키트에 대해 갖는 간접 지분율은 몇 %입니까? (케이젯정밀의 영풍 지분율과 영풍의 코리아써키트 지분율의 곱)",
+  "entities": [
+   "케이젯정밀",
+   "영풍",
+   "코리아써키트"
+  ],
+  "call": {
+   "function": "stake_via",
+   "args": {
+    "path": [
+     "케이젯정밀",
+     "영풍",
+     "코리아써키트"
+    ]
+   }
+  },
+  "gold": 1.548,
+  "evidence": [
+   [
+    "케이젯정밀",
+    "영풍",
+    "코리아써키트"
+   ]
+  ],
+  "qid": "q34"
+ },
+ {
+  "kind": "stake_via",
+  "type": "multi",
+  "group": "한화",
+  "answer_type": "number",
+  "template_question": "한화가 한화솔루션을 거쳐 안성테크노밸리에 대해 갖는 간접 지분율은 몇 %입니까? (한화의 한화솔루션 지분율과 한화솔루션의 안성테크노밸리 지분율의 곱)",
+  "entities": [
+   "한화",
+   "한화솔루션",
+   "안성테크노밸리"
+  ],
+  "call": {
+   "function": "stake_via",
+   "args": {
+    "path": [
+     "한화",
+     "한화솔루션",
+     "안성테크노밸리"
+    ]
+   }
+  },
+  "gold": 27.2325,
+  "evidence": [
+   [
+    "한화",
+    "한화솔루션",
+    "안성테크노밸리"
+   ]
+  ],
+  "qid": "q35"
+ },
+ {
+  "kind": "stake_via",
+  "type": "multi",
+  "group": "현대자동차",
+  "answer_type": "number",
+  "template_question": "현대모비스가 현대자동차를 거쳐 현대오토에버에 대해 갖는 간접 지분율은 몇 %입니까? (현대모비스의 현대자동차 지분율과 현대자동차의 현대오토에버 지분율의 곱)",
+  "entities": [
+   "현대모비스",
+   "현대자동차",
+   "현대오토에버"
+  ],
+  "call": {
+   "function": "stake_via",
+   "args": {
+    "path": [
+     "현대모비스",
+     "현대자동차",
+     "현대오토에버"
+    ]
+   }
+  },
+  "gold": 7.0635,
+  "evidence": [
+   [
+    "현대모비스",
+    "현대자동차",
+    "현대오토에버"
+   ]
+  ],
+  "qid": "q36"
+ },
+ {
+  "kind": "path_count",
+  "type": "multi",
+  "group": "삼성",
+  "answer_type": "count",
+  "template_question": "삼성물산에서 수원삼성축구단까지 계열회사 간 출자로 이어지는 경로는 모두 몇 개입니까?",
+  "entities": [
+   "삼성물산",
+   "수원삼성축구단"
+  ],
+  "call": {
+   "function": "path_count",
+   "args": {
+    "holder": "삼성물산",
+    "company": "수원삼성축구단"
+   }
+  },
+  "gold": 4,
+  "evidence": [
+   [
+    "삼성물산",
+    "삼성전자",
+    "제일기획",
+    "수원삼성축구단"
+   ],
+   [
+    "삼성물산",
+    "삼성생명보험",
+    "삼성전자",
+    "제일기획",
+    "수원삼성축구단"
+   ],
+   [
+    "삼성물산",
+    "삼성생명보험",
+    "삼성카드",
+    "제일기획",
+    "수원삼성축구단"
+   ],
+   [
+    "삼성물산",
+    "삼성생명보험",
+    "삼성화재해상보험",
+    "삼성전자",
+    "제일기획",
+    "수원삼성축구단"
+   ]
+  ],
+  "qid": "q37"
+ },
+ {
+  "kind": "path_count",
+  "type": "multi",
+  "group": "영풍",
+  "answer_type": "count",
+  "template_question": "영풍에서 테라닉스까지 계열회사 간 출자로 이어지는 경로는 모두 몇 개입니까?",
+  "entities": [
+   "영풍",
+   "테라닉스"
+  ],
+  "call": {
+   "function": "path_count",
+   "args": {
+    "holder": "영풍",
+    "company": "테라닉스"
+   }
+  },
+  "gold": 2,
+  "evidence": [
+   [
+    "영풍",
+    "테라닉스"
+   ],
+   [
+    "영풍",
+    "코리아써키트",
+    "테라닉스"
+   ]
+  ],
+  "qid": "q38"
+ },
+ {
+  "kind": "path_count",
+  "type": "multi",
+  "group": "한화",
+  "answer_type": "count",
+  "template_question": "한화에어로스페이스에서 영덕블루윈드까지 계열회사 간 출자로 이어지는 경로는 모두 몇 개입니까?",
+  "entities": [
+   "한화에어로스페이스",
+   "영덕블루윈드"
+  ],
+  "call": {
+   "function": "path_count",
+   "args": {
+    "holder": "한화에어로스페이스",
+    "company": "영덕블루윈드"
+   }
+  },
+  "gold": 2,
+  "evidence": [
+   [
+    "한화에어로스페이스",
+    "한화오션",
+    "영덕블루윈드"
+   ],
+   [
+    "한화에어로스페이스",
+    "한화시스템",
+    "한화오션",
+    "영덕블루윈드"
+   ]
+  ],
+  "qid": "q39"
+ },
+ {
+  "kind": "path_count",
+  "type": "multi",
+  "group": "현대자동차",
+  "answer_type": "count",
+  "template_question": "현대자동차에서 현대도시개발까지 계열회사 간 출자로 이어지는 경로는 모두 몇 개입니까?",
+  "entities": [
+   "현대자동차",
+   "현대도시개발"
+  ],
+  "call": {
+   "function": "path_count",
+   "args": {
+    "holder": "현대자동차",
+    "company": "현대도시개발"
+   }
+  },
+  "gold": 6,
+  "evidence": [
+   [
+    "현대자동차",
+    "현대건설",
+    "현대도시개발"
+   ],
+   [
+    "현대자동차",
+    "기아",
+    "현대건설",
+    "현대도시개발"
+   ],
+   [
+    "현대자동차",
+    "기아",
+    "현대모비스",
+    "현대건설",
+    "현대도시개발"
+   ],
+   [
+    "현대자동차",
+    "현대글로비스",
+    "현대모비스",
+    "현대건설",
+    "현대도시개발"
+   ],
+   [
+    "현대자동차",
+    "현대제철",
+    "현대모비스",
+    "현대건설",
+    "현대도시개발"
+   ],
+   [
+    "현대자동차",
+    "기아",
+    "현대제철",
+    "현대모비스",
+    "현대건설",
+    "현대도시개발"
+   ]
+  ],
+  "qid": "q40"
+ },
+ {
+  "kind": "top_of_chain",
+  "type": "multi",
+  "group": "CJ",
+  "answer_type": "entity",
+  "template_question": "씨제이씨푸드의 지분을 가장 많이 가진 계열회사를 찾고, 다시 그 회사의 지분을 가장 많이 가진 계열회사를 찾는 식으로 계속 올라가면 마지막에 닿는 회사는 어디입니까?",
+  "entities": [
+   "씨제이씨푸드"
+  ],
+  "call": {
+   "function": "top_of_chain",
+   "args": {
+    "company": "씨제이씨푸드"
+   }
+  },
+  "gold": "씨제이",
+  "evidence": [
+   [
+    "씨제이씨푸드",
+    "씨제이제일제당",
+    "씨제이"
+   ]
+  ],
+  "qid": "q41"
+ },
+ {
+  "kind": "top_of_chain",
+  "type": "multi",
+  "group": "LG",
+  "answer_type": "entity",
+  "template_question": "엘지디스플레이의 지분을 가장 많이 가진 계열회사를 찾고, 다시 그 회사의 지분을 가장 많이 가진 계열회사를 찾는 식으로 계속 올라가면 마지막에 닿는 회사는 어디입니까?",
+  "entities": [
+   "엘지디스플레이"
+  ],
+  "call": {
+   "function": "top_of_chain",
+   "args": {
+    "company": "엘지디스플레이"
+   }
+  },
+  "gold": "엘지",
+  "evidence": [
+   [
+    "엘지디스플레이",
+    "엘지전자",
+    "엘지"
+   ]
+  ],
+  "qid": "q42"
+ },
+ {
+  "kind": "top_of_chain",
+  "type": "multi",
+  "group": "삼성",
+  "answer_type": "entity",
+  "template_question": "삼성라이온즈의 지분을 가장 많이 가진 계열회사를 찾고, 다시 그 회사의 지분을 가장 많이 가진 계열회사를 찾는 식으로 계속 올라가면 마지막에 닿는 회사는 어디입니까?",
+  "entities": [
+   "삼성라이온즈"
+  ],
+  "call": {
+   "function": "top_of_chain",
+   "args": {
+    "company": "삼성라이온즈"
+   }
+  },
+  "gold": "삼성물산",
+  "evidence": [
+   [
+    "삼성라이온즈",
+    "제일기획",
+    "삼성전자",
+    "삼성생명보험",
+    "삼성물산"
+   ]
+  ],
+  "qid": "q43"
+ },
+ {
+  "kind": "top_of_chain",
+  "type": "multi",
+  "group": "현대자동차",
+  "answer_type": "entity",
+  "template_question": "현대아이티씨의 지분을 가장 많이 가진 계열회사를 찾고, 다시 그 회사의 지분을 가장 많이 가진 계열회사를 찾는 식으로 계속 올라가면 마지막에 닿는 회사는 어디입니까?",
+  "entities": [
+   "현대아이티씨"
+  ],
+  "call": {
+   "function": "top_of_chain",
+   "args": {
+    "company": "현대아이티씨"
+   }
+  },
+  "gold": "현대모비스",
+  "evidence": [
+   [
+    "현대아이티씨",
+    "현대제철",
+    "기아",
+    "현대자동차",
+    "현대모비스"
+   ]
+  ],
+  "qid": "q44"
+ },
+ {
+  "kind": "top_of_chain",
+  "type": "multi",
+  "group": "CJ",
+  "answer_type": "entity",
+  "template_question": "씨제이텔레닉스의 지분을 가장 많이 가진 계열회사를 찾고, 다시 그 회사의 지분을 가장 많이 가진 계열회사를 찾는 식으로 계속 올라가면 마지막에 닿는 회사는 어디입니까?",
+  "entities": [
+   "씨제이텔레닉스"
+  ],
+  "call": {
+   "function": "top_of_chain",
+   "args": {
+    "company": "씨제이텔레닉스"
+   }
+  },
+  "gold": "씨제이",
+  "evidence": [
+   [
+    "씨제이텔레닉스",
+    "씨제이이엔엠",
+    "씨제이"
+   ]
+  ],
+  "qid": "q45"
+ },
+ {
+  "kind": "total_affiliate_stake",
+  "type": "aggregate",
+  "group": "삼성",
+  "answer_type": "number",
+  "template_question": "계열회사들이 보유한 제일기획 지분율을 모두 더하면 몇 %입니까?",
+  "entities": [
+   "제일기획"
+  ],
+  "call": {
+   "function": "total_affiliate_stake",
+   "args": {
+    "company": "제일기획"
+   }
+  },
+  "gold": 28.28,
+  "evidence": [
+   [
+    "삼성전자",
+    "제일기획"
+   ],
+   [
+    "삼성카드",
+    "제일기획"
+   ]
+  ],
+  "qid": "q46"
+ },
+ {
+  "kind": "total_affiliate_stake",
+  "type": "aggregate",
+  "group": "영풍",
+  "answer_type": "number",
+  "template_question": "계열회사들이 보유한 켐코 지분율을 모두 더하면 몇 %입니까?",
+  "entities": [
+   "켐코"
+  ],
+  "call": {
+   "function": "total_affiliate_stake",
+   "args": {
+    "company": "켐코"
+   }
+  },
+  "gold": 79.57,
+  "evidence": [
+   [
+    "영풍",
+    "켐코"
+   ],
+   [
+    "고려아연",
+    "켐코"
+   ]
+  ],
+  "qid": "q47"
+ },
+ {
+  "kind": "total_affiliate_stake",
+  "type": "aggregate",
+  "group": "한화",
+  "answer_type": "number",
+  "template_question": "계열회사들이 보유한 서오창테크노밸리 지분율을 모두 더하면 몇 %입니까?",
+  "entities": [
+   "서오창테크노밸리"
+  ],
+  "call": {
+   "function": "total_affiliate_stake",
+   "args": {
+    "company": "서오창테크노밸리"
+   }
+  },
+  "gold": 79.59,
+  "evidence": [
+   [
+    "한화솔루션",
+    "서오창테크노밸리"
+   ],
+   [
+    "한화",
+    "서오창테크노밸리"
+   ]
+  ],
+  "qid": "q48"
+ },
+ {
+  "kind": "total_affiliate_stake",
+  "type": "aggregate",
+  "group": "현대자동차",
+  "answer_type": "number",
+  "template_question": "계열회사들이 보유한 에이치엠지에스 지분율을 모두 더하면 몇 %입니까?",
+  "entities": [
+   "에이치엠지에스"
+  ],
+  "call": {
+   "function": "total_affiliate_stake",
+   "args": {
+    "company": "에이치엠지에스"
+   }
+  },
+  "gold": 100.0,
+  "evidence": [
+   [
+    "현대모비스",
+    "에이치엠지에스"
+   ],
+   [
+    "현대건설",
+    "에이치엠지에스"
+   ],
+   [
+    "기아",
+    "에이치엠지에스"
+   ],
+   [
+    "현대자동차",
+    "에이치엠지에스"
+   ]
+  ],
+  "qid": "q49"
+ },
+ {
+  "kind": "total_affiliate_stake",
+  "type": "aggregate",
+  "group": "삼성",
+  "answer_type": "number",
+  "template_question": "계열회사들이 보유한 호텔신라 지분율을 모두 더하면 몇 %입니까?",
+  "entities": [
+   "호텔신라"
+  ],
+  "call": {
+   "function": "total_affiliate_stake",
+   "args": {
+    "company": "호텔신라"
+   }
+  },
+  "gold": 16.88,
+  "evidence": [
+   [
+    "삼성생명보험",
+    "호텔신라"
+   ],
+   [
+    "삼성전자",
+    "호텔신라"
+   ],
+   [
+    "삼성증권",
+    "호텔신라"
+   ],
+   [
+    "삼성카드",
+    "호텔신라"
+   ],
+   [
+    "삼성에스디아이",
+    "호텔신라"
+   ]
+  ],
+  "qid": "q50"
+ },
+ {
+  "kind": "holdings_count",
+  "type": "aggregate",
+  "group": "CJ",
+  "answer_type": "count",
+  "template_question": "씨제이가 직접 지분을 보유한 같은 기업집단 계열회사는 몇 곳입니까?",
+  "entities": [
+   "씨제이"
+  ],
+  "call": {
+   "function": "holdings_count",
+   "args": {
+    "holder": "씨제이"
+   }
+  },
+  "gold": 7,
+  "evidence": [
+   [
+    "씨제이",
+    "씨제이제일제당"
+   ],
+   [
+    "씨제이",
+    "씨제이프레시웨이"
+   ],
+   [
+    "씨제이",
+    "씨제이푸드빌"
+   ],
+   [
+    "씨제이",
+    "씨제이씨지브이"
+   ],
+   [
+    "씨제이",
+    "씨제이이엔엠"
+   ],
+   [
+    "씨제이",
+    "씨제이올리브영"
+   ],
+   [
+    "씨제이",
+    "씨제이인베스트먼트"
+   ]
+  ],
+  "qid": "q51"
+ },
+ {
+  "kind": "holdings_count",
+  "type": "aggregate",
+  "group": "LG",
+  "answer_type": "count",
+  "template_question": "엘지씨엔에스가 직접 지분을 보유한 같은 기업집단 계열회사는 몇 곳입니까?",
+  "entities": [
+   "엘지씨엔에스"
+  ],
+  "call": {
+   "function": "holdings_count",
+   "args": {
+    "holder": "엘지씨엔에스"
+   }
+  },
+  "gold": 4,
+  "evidence": [
+   [
+    "엘지씨엔에스",
+    "비즈테크아이"
+   ],
+   [
+    "엘지씨엔에스",
+    "비즈테크온"
+   ],
+   [
+    "엘지씨엔에스",
+    "행복마루"
+   ],
+   [
+    "엘지씨엔에스",
+    "라이트브레인"
+   ]
+  ],
+  "qid": "q52"
+ },
+ {
+  "kind": "holdings_count",
+  "type": "aggregate",
+  "group": "삼성",
+  "answer_type": "count",
+  "template_question": "제일기획이 직접 지분을 보유한 같은 기업집단 계열회사는 몇 곳입니까?",
+  "entities": [
+   "제일기획"
+  ],
+  "call": {
+   "function": "holdings_count",
+   "args": {
+    "holder": "제일기획"
+   }
+  },
+  "gold": 5,
+  "evidence": [
+   [
+    "제일기획",
+    "수원삼성축구단"
+   ],
+   [
+    "제일기획",
+    "삼성중공업"
+   ],
+   [
+    "제일기획",
+    "에스코어"
+   ],
+   [
+    "제일기획",
+    "미라콤아이앤씨"
+   ],
+   [
+    "제일기획",
+    "삼성라이온즈"
+   ]
+  ],
+  "qid": "q53"
+ },
+ {
+  "kind": "holdings_count",
+  "type": "aggregate",
+  "group": "영풍",
+  "answer_type": "count",
+  "template_question": "코리아써키트가 직접 지분을 보유한 같은 기업집단 계열회사는 몇 곳입니까?",
+  "entities": [
+   "코리아써키트"
+  ],
+  "call": {
+   "function": "holdings_count",
+   "args": {
+    "holder": "코리아써키트"
+   }
+  },
+  "gold": 3,
+  "evidence": [
+   [
+    "코리아써키트",
+    "인터플렉스"
+   ],
+   [
+    "코리아써키트",
+    "테라닉스"
+   ],
+   [
+    "코리아써키트",
+    "고려아연"
+   ]
+  ],
+  "qid": "q54"
+ },
+ {
+  "kind": "cycle_count",
+  "type": "aggregate",
+  "group": "현대자동차",
+  "answer_type": "count",
+  "template_question": "현대자동차 기업집단 안에서 계열회사 간 출자가 고리처럼 이어지는 순환출자 고리는 몇 개입니까? (서로 지분을 가진 두 회사도 고리 하나로 셉니다)",
+  "entities": [],
+  "call": {
+   "function": "cycle_count",
+   "args": {
+    "group": "현대자동차"
+   }
+  },
+  "gold": 4,
+  "evidence": [
+   [
+    "기아",
+    "현대모비스",
+    "현대자동차"
+   ],
+   [
+    "현대글로비스",
+    "현대모비스",
+    "현대자동차"
+   ],
+   [
+    "현대모비스",
+    "현대자동차",
+    "현대제철"
+   ],
+   [
+    "기아",
+    "현대제철",
+    "현대모비스",
+    "현대자동차"
+   ]
+  ],
+  "qid": "q55"
+ },
+ {
+  "kind": "cycle_count",
+  "type": "aggregate",
+  "group": "CJ",
+  "answer_type": "count",
+  "template_question": "CJ 기업집단 안에서 계열회사 간 출자가 고리처럼 이어지는 순환출자 고리는 몇 개입니까? (서로 지분을 가진 두 회사도 고리 하나로 셉니다)",
+  "entities": [],
+  "call": {
+   "function": "cycle_count",
+   "args": {
+    "group": "CJ"
+   }
+  },
+  "gold": 0,
+  "evidence": [],
+  "qid": "q56"
+ },
+ {
+  "kind": "cycle_count",
+  "type": "aggregate",
+  "group": "삼성",
+  "answer_type": "count",
+  "template_question": "삼성 기업집단 안에서 계열회사 간 출자가 고리처럼 이어지는 순환출자 고리는 몇 개입니까? (서로 지분을 가진 두 회사도 고리 하나로 셉니다)",
+  "entities": [],
+  "call": {
+   "function": "cycle_count",
+   "args": {
+    "group": "삼성"
+   }
+  },
+  "gold": 0,
+  "evidence": [],
+  "qid": "q57"
+ },
+ {
+  "kind": "most_investing_listed",
+  "type": "aggregate",
+  "group": "한화",
+  "answer_type": "entity",
+  "template_question": "한화 기업집단 상장 계열회사 중 가장 많은 계열회사에 직접 출자한 회사는 어디입니까?",
+  "entities": [],
+  "call": {
+   "function": "most_investing_listed",
+   "args": {
+    "group": "한화"
+   }
+  },
+  "gold": "한화솔루션",
+  "evidence": [
+   [
+    "한화솔루션",
+    "out_degree=33"
+   ]
+  ],
+  "qid": "q58"
+ },
+ {
+  "kind": "most_investing_listed",
+  "type": "aggregate",
+  "group": "현대자동차",
+  "answer_type": "entity",
+  "template_question": "현대자동차 기업집단 상장 계열회사 중 가장 많은 계열회사에 직접 출자한 회사는 어디입니까?",
+  "entities": [],
+  "call": {
+   "function": "most_investing_listed",
+   "args": {
+    "group": "현대자동차"
+   }
+  },
+  "gold": "현대자동차",
+  "evidence": [
+   [
+    "현대자동차",
+    "out_degree=22"
+   ]
+  ],
+  "qid": "q59"
+ },
+ {
+  "kind": "most_investing_listed",
+  "type": "aggregate",
+  "group": "삼성",
+  "answer_type": "entity",
+  "template_question": "삼성 기업집단 상장 계열회사 중 가장 많은 계열회사에 직접 출자한 회사는 어디입니까?",
+  "entities": [],
+  "call": {
+   "function": "most_investing_listed",
+   "args": {
+    "group": "삼성"
+   }
+  },
+  "gold": "삼성전자",
+  "evidence": [
+   [
+    "삼성전자",
+    "out_degree=18"
+   ]
+  ],
+  "qid": "q60"
+ }
+]

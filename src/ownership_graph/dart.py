@@ -3,7 +3,7 @@
 명세 출처: opendart.fss.or.kr 개발가이드 DS001(공시정보)·DS002(정기보고서 주요정보) (2026-10-28 확인).
 
 - ``corpCode.xml``: ZIP(CORPCODE.xml) → corp_code, corp_name, stock_code, modify_date
-- ``list.json``: corp_code, bgn_de, end_de, pblntf_ty(A 정기공시), pblntf_detail_ty(A001 사업보고서),
+- ``list.json``: corp_code, bgn_de, end_de, pblntf_ty(A 정기공시, J 공정위공시), pblntf_detail_ty(A001 사업보고서),
   page_no, page_count(≤100) → list[corp_code, corp_name, report_nm, rcept_no, rcept_dt]
 - ``otrCprInvstmntSttus.json`` (타법인 출자현황): corp_code, bsns_year, reprt_code(11011 사업보고서)
   → list[inv_prm(법인명), trmend_blce_qy(기말 수량), trmend_blce_qota_rt(기말 지분율), ...]
@@ -115,6 +115,20 @@ class DartClient:
                 "end_de": end_de,
                 "pblntf_ty": "A",
                 "pblntf_detail_ty": "A001",
+                "page_count": 100,
+            },
+        )
+        return body["list"] if body else []
+
+    def group_disclosures(self, corp_code: str, bgn_de: str, end_de: str) -> list[dict]:
+        """공정위공시(J) 목록. 기업집단현황공시가 여기에 있다."""
+        body = self._json(
+            "list.json",
+            {
+                "corp_code": corp_code,
+                "bgn_de": bgn_de,
+                "end_de": end_de,
+                "pblntf_ty": "J",
                 "page_count": 100,
             },
         )

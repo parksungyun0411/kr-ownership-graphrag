@@ -1,6 +1,6 @@
 """Kaggle 출력 → 질문별 채점(per_question.jsonl) → 지표(metrics.json) → 보고서.
 
-그래프 A 의 출처에 따라 쓰는 곳이 다르다. 공정위(ftc)는 results/ 와 reports/RESULTS.md,
+그래프 A 의 출처에 따라 쓰는 곳이 다르다. 최종 비교(disclosure, ftc)는 results/ 와 reports/RESULTS.md,
 개발용 DART 그래프(dart)는 results/dev/ 와 reports/RESULTS_DEV.md. 두 결과가 섞이지 않게 하려는 것이다.
 """
 
@@ -16,6 +16,7 @@ from ownership_graph.extracted import build_edges, edge_metrics, load_extraction
 from ownership_graph.pipeline import RESULTS, crosscheck, graph_stats, load_graph
 from ownership_graph.sources import dart_edges, load_affiliates
 
+SOURCE_KO = {"disclosure": "기업집단현황공시", "ftc": "공정위 주주현황"}
 TYPE_KO = {"single": "단일 홉", "multi": "다중 홉", "aggregate": "집계", "all": "전체"}
 
 
@@ -69,6 +70,8 @@ def score(
 
     q_path = (inputs or RESULTS) / "questions.json"
     questions = json.loads(q_path.read_text(encoding="utf-8"))
+    d_edges = dart_edges(s.raw_dir, text_aff)
+    g_d = A.build_graph(d_edges)
     phrased, route = _jsonl(out_dir / "phrased.jsonl"), _jsonl(out_dir / "route.jsonl")
     rag, cyp = _jsonl(out_dir / "rag.jsonl"), _jsonl(out_dir / "cypher.jsonl")
     rows = []
@@ -90,6 +93,10 @@ def score(
                 "question": (phrased.get(qid) or {}).get("question", q["template_question"]),
                 "phrased_ok": (phrased.get(qid) or {}).get("phrased_ok"),
                 "gold": q["gold"],
+                # 본문(사업보고서, 전년 말)과 같은 시점의 DART 타법인 출자현황으로 계산해도 정답이 같은지
+                "same_gold_in_dart": is_correct(
+                    q, A.execute_call(g_d, q["call"], group_b, listed_b)
+                ),
                 "pred": {m: (round(v, 4) if isinstance(v, float) else v) for m, v in preds.items()},
                 "correct": {m: is_correct(q, v) for m, v in preds.items()},
                 "route_call": call,
@@ -115,9 +122,9 @@ def score(
         (results / "crosscheck.json").write_text(
             json.dumps(cc, ensure_ascii=False, indent=1), encoding="utf-8"
         )
-    d_edges = dart_edges(s.raw_dir, text_aff)
     metrics = {
         "summary": summarize(rows),
+        "same_gold_in_dart": summarize([r for r in rows if r["same_gold_in_dart"]])["accuracy"],
         "route_accuracy": sum(r["route_ok"] for r in rows) / len(rows),
         "phrased_ok": sum(bool(r["phrased_ok"]) for r in rows),
         # 출력 한도에 걸려 JSON 이 닫히지 않은 문항. 답이 없으므로 오답으로 센다
@@ -170,7 +177,7 @@ def _pct(x) -> str:
     return "" if x is None else f"{x * 100:.1f}"
 
 
-DEV_NOTE = """이 표는 최종 결과가 아니다. 정답을 공정위 주주현황이 아니라 DART 타법인 출자현황(상장사가 출자회사인 엣지)으로
+DEV_NOTE = """이 표는 최종 결과가 아니다. 정답을 기업집단현황공시가 아니라 DART 타법인 출자현황(상장사가 출자회사인 엣지)으로
 만든 개발용 질문으로 파이프라인을 끝까지 돌려 본 점검 기록이다. 정답과 본문(B·C 입력)이 같은 사업보고서에서 나오고,
 A·D 는 정답을 만든 그래프를 그대로 조회한다. 그래서 A 의 오답은 모두 라우터가 함수나 인자를 잘못 낸 것이다."""
 
@@ -179,6 +186,7 @@ def render(metrics: dict, reports: Path = Path("reports")) -> str:
     dev = metrics["graph_a"]["source"] == "dart"
     path = reports / ("RESULTS_DEV.md" if dev else "RESULTS.md")
     acc = metrics["summary"]["accuracy"]
+    a_ko = SOURCE_KO.get(metrics["graph_a"]["source"])
     lines = [
         "# 개발용 점검 결과" if dev else "# 결과",
         "",
@@ -206,6 +214,21 @@ def render(metrics: dict, reports: Path = Path("reports")) -> str:
             lines.append(
                 f"| {TYPE_KO[t]} | {pair} | {_pct(v['diff'])} | [{_pct(lo)}, {_pct(hi)}] | {verdict} |"
             )
+    if not dev:
+        same = metrics["same_gold_in_dart"]
+        cells = [
+            f"{_pct(same['all'][m]['acc'])} [{', '.join(_pct(x) for x in same['all'][m]['ci95'])}]"
+            for m in METHODS
+        ]
+        lines += [
+            "",
+            f"정답 그래프는 {a_ko} {metrics['graph_a']['present_ym']} 기준이고 본문은 전년 말 기준 사업보고서다.",
+            "같은 질문을 전년 말 기준 DART 타법인 출자현황으로 계산해도 정답이 같은 문항만 따로 채점한 값:",
+            "",
+            "| n | A | B | C | D |",
+            "|---:|---|---|---|---|",
+            f"| {same['all']['n']} | " + " | ".join(cells) + " |",
+        ]
     lines += [
         "",
         "질문 유형별 정답 수",
@@ -273,7 +296,7 @@ def render(metrics: dict, reports: Path = Path("reports")) -> str:
     if cc:
         lines += [
             "",
-            "## 두 출처의 지분율 대조(공정위 주주현황 vs DART 타법인 출자현황)",
+            f"## 두 출처의 지분율 대조({a_ko} vs DART 타법인 출자현황)",
             "",
             "출자회사가 상장사인 계열회사 간 엣지만 비교. 차이 0.1%p 초과를 불일치로 셈.",
             "",
@@ -283,10 +306,10 @@ def render(metrics: dict, reports: Path = Path("reports")) -> str:
         ko = {
             "match": "일치",
             "ratio_diff": "지분율 불일치",
-            "ftc_only": "공정위에만 있음",
+            "a_only": f"{a_ko}에만 있음",
             "dart_only": "DART에만 있음",
         }
-        for k in ("match", "ratio_diff", "ftc_only", "dart_only"):
+        for k in ("match", "ratio_diff", "a_only", "dart_only"):
             lines.append(f"| {ko[k]} | {cc.get(k, 0)} |")
     lines += [
         "",

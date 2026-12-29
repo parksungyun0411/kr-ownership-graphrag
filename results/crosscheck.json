@@ -1,0 +1,3387 @@
+{
+ "tolerance_pp": 0.1,
+ "summary": {
+  "dart_only": 10,
+  "match": 303,
+  "a_only": 59,
+  "ratio_diff": 50
+ },
+ "rows": [
+  {
+   "holder": "고려아연",
+   "company": "서린정보기술",
+   "group": "영풍",
+   "a": null,
+   "dart": 33.34,
+   "status": "dart_only"
+  },
+  {
+   "holder": "고려아연",
+   "company": "스틸싸이클",
+   "group": "영풍",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "고려아연",
+   "company": "알란텀",
+   "group": "영풍",
+   "a": 10.44,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "고려아연",
+   "company": "엑시스아이티",
+   "group": "영풍",
+   "a": 33.34,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "고려아연",
+   "company": "인터플렉스",
+   "group": "영풍",
+   "a": 6.01,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "고려아연",
+   "company": "케이잼",
+   "group": "영풍",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "고려아연",
+   "company": "케이지그린텍",
+   "group": "영풍",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "고려아연",
+   "company": "케이지엑스",
+   "group": "영풍",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "고려아연",
+   "company": "케이지트레이딩",
+   "group": "영풍",
+   "a": 49.97,
+   "dart": 49.97,
+   "status": "match"
+  },
+  {
+   "holder": "고려아연",
+   "company": "켐코",
+   "group": "영풍",
+   "a": 73.44,
+   "dart": 73.44,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "기아타이거즈",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "모션",
+   "group": "현대자동차",
+   "a": null,
+   "dart": 26.72,
+   "status": "dart_only"
+  },
+  {
+   "holder": "기아",
+   "company": "에이치엠지에스",
+   "group": "현대자동차",
+   "a": 30.6,
+   "dart": 30.6,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "이음",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "한국전기차충전서비스",
+   "group": "현대자동차",
+   "a": 29.01,
+   "dart": 29.01,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "해비치컨트리클럽",
+   "group": "현대자동차",
+   "a": 15.0,
+   "dart": 15.0,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "해비치호텔앤드리조트",
+   "group": "현대자동차",
+   "a": 23.24,
+   "dart": 23.24,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대건설",
+   "group": "현대자동차",
+   "a": 5.24,
+   "dart": 5.24,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대모비스",
+   "group": "현대자동차",
+   "a": 18.1,
+   "dart": 18.1,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대엔지니어링",
+   "group": "현대자동차",
+   "a": 9.35,
+   "dart": 9.35,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대엔지비",
+   "group": "현대자동차",
+   "a": 31.71,
+   "dart": 31.71,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대오토에버",
+   "group": "현대자동차",
+   "a": 16.24,
+   "dart": 16.24,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대위아",
+   "group": "현대자동차",
+   "a": 13.44,
+   "dart": 13.44,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대제철",
+   "group": "현대자동차",
+   "a": 17.27,
+   "dart": 17.27,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대차증권",
+   "group": "현대자동차",
+   "a": 3.95,
+   "dart": 3.95,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대카드",
+   "group": "현대자동차",
+   "a": 6.48,
+   "dart": 6.48,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대캐피탈",
+   "group": "현대자동차",
+   "a": 40.13,
+   "dart": 40.13,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대트랜시스",
+   "group": "현대자동차",
+   "a": 40.43,
+   "dart": 40.43,
+   "status": "match"
+  },
+  {
+   "holder": "기아",
+   "company": "현대파텍스",
+   "group": "현대자동차",
+   "a": 31.0,
+   "dart": 31.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "삼성글로벌리서치",
+   "group": "삼성",
+   "a": 1.0,
+   "dart": 1.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "삼성바이오로직스",
+   "group": "삼성",
+   "a": 43.06,
+   "dart": 43.1,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "삼성벤처투자",
+   "group": "삼성",
+   "a": 16.67,
+   "dart": 16.7,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "삼성생명보험",
+   "group": "삼성",
+   "a": 19.34,
+   "dart": 19.3,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "삼성에스디에스",
+   "group": "삼성",
+   "a": 17.08,
+   "dart": 17.1,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "삼성에피스홀딩스",
+   "group": "삼성",
+   "a": 43.06,
+   "dart": 43.1,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "삼성웰스토리",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "삼성이앤에이",
+   "group": "삼성",
+   "a": 6.97,
+   "dart": 7.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "삼성전자",
+   "group": "삼성",
+   "a": 5.11,
+   "dart": 4.4,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "삼성중공업",
+   "group": "삼성",
+   "a": 0.11,
+   "dart": 0.1,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "삼우종합건축사사무소",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "서울레이크사이드",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "시큐아이",
+   "group": "삼성",
+   "a": 8.7,
+   "dart": 8.7,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "씨브이네트",
+   "group": "삼성",
+   "a": 40.14,
+   "dart": 40.1,
+   "status": "match"
+  },
+  {
+   "holder": "삼성물산",
+   "company": "제일패션리테일",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성글로벌리서치",
+   "group": "삼성",
+   "a": 14.8,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성노블라이프",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성생명금융서비스",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성생명서비스손해사정",
+   "group": "삼성",
+   "a": 99.78,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성에스알에이자산운용",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성에프엔위탁관리부동산투자회사",
+   "group": "삼성",
+   "a": 19.51,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성자산운용",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성전자",
+   "group": "삼성",
+   "a": 8.51,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성중공업",
+   "group": "삼성",
+   "a": 2.92,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성증권",
+   "group": "삼성",
+   "a": 29.39,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성카드",
+   "group": "삼성",
+   "a": 71.86,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "삼성화재해상보험",
+   "group": "삼성",
+   "a": 15.9,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "에스원",
+   "group": "삼성",
+   "a": 5.34,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성생명보험",
+   "company": "호텔신라",
+   "group": "삼성",
+   "a": 7.3,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성에스디아이",
+   "company": "삼성글로벌리서치",
+   "group": "삼성",
+   "a": 29.6,
+   "dart": 29.6,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디아이",
+   "company": "삼성디스플레이",
+   "group": "삼성",
+   "a": 15.22,
+   "dart": 15.2,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디아이",
+   "company": "삼성벤처투자",
+   "group": "삼성",
+   "a": 16.33,
+   "dart": 16.3,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디아이",
+   "company": "삼성이앤에이",
+   "group": "삼성",
+   "a": 11.69,
+   "dart": 11.7,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디아이",
+   "company": "삼성중공업",
+   "group": "삼성",
+   "a": 0.36,
+   "dart": 0.4,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디아이",
+   "company": "에스디플렉스",
+   "group": "삼성",
+   "a": 50.0,
+   "dart": 50.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디아이",
+   "company": "에스원",
+   "group": "삼성",
+   "a": 11.03,
+   "dart": 11.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디아이",
+   "company": "에스티엠",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디아이",
+   "company": "호텔신라",
+   "group": "삼성",
+   "a": 0.07,
+   "dart": 0.1,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디에스",
+   "company": "멀티캠퍼스",
+   "group": "삼성",
+   "a": 62.4,
+   "dart": 62.4,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디에스",
+   "company": "미라콤아이앤씨",
+   "group": "삼성",
+   "a": 83.62,
+   "dart": 83.62,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디에스",
+   "company": "시큐아이",
+   "group": "삼성",
+   "a": 56.52,
+   "dart": 56.52,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디에스",
+   "company": "씨브이네트",
+   "group": "삼성",
+   "a": 9.38,
+   "dart": 9.38,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디에스",
+   "company": "에스코어",
+   "group": "삼성",
+   "a": 81.77,
+   "dart": 81.77,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에스디에스",
+   "company": "오픈핸즈",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에피스홀딩스",
+   "company": "삼성바이오에피스",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성에피스홀딩스",
+   "company": "에피스넥스랩",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전기",
+   "company": "삼성글로벌리서치",
+   "group": "삼성",
+   "a": 23.8,
+   "dart": 23.8,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전기",
+   "company": "삼성벤처투자",
+   "group": "삼성",
+   "a": 17.0,
+   "dart": 17.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전기",
+   "company": "삼성중공업",
+   "group": "삼성",
+   "a": 2.06,
+   "dart": 2.1,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성글로벌리서치",
+   "group": "삼성",
+   "a": 29.8,
+   "dart": 29.8,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성디스플레이",
+   "group": "삼성",
+   "a": 84.78,
+   "dart": 84.8,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성메디슨",
+   "group": "삼성",
+   "a": 68.45,
+   "dart": 68.5,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성바이오로직스",
+   "group": "삼성",
+   "a": 31.22,
+   "dart": 31.2,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성벤처투자",
+   "group": "삼성",
+   "a": 16.33,
+   "dart": 16.3,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성에스디아이",
+   "group": "삼성",
+   "a": 19.44,
+   "dart": 19.4,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성에스디에스",
+   "group": "삼성",
+   "a": 22.58,
+   "dart": 22.6,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성에피스홀딩스",
+   "group": "삼성",
+   "a": 31.22,
+   "dart": 31.2,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성전기",
+   "group": "삼성",
+   "a": 23.69,
+   "dart": 23.7,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성전자로지텍",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성전자서비스",
+   "group": "삼성",
+   "a": 99.33,
+   "dart": 99.3,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성전자판매",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "삼성중공업",
+   "group": "삼성",
+   "a": 15.23,
+   "dart": 15.2,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "세메스",
+   "group": "삼성",
+   "a": 91.54,
+   "dart": 91.5,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "스테코",
+   "group": "삼성",
+   "a": 70.0,
+   "dart": 70.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "제일기획",
+   "group": "삼성",
+   "a": 25.24,
+   "dart": 25.2,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "호텔신라",
+   "group": "삼성",
+   "a": 5.11,
+   "dart": 5.1,
+   "status": "match"
+  },
+  {
+   "holder": "삼성전자",
+   "company": "희망별숲",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성중공업",
+   "company": "삼성글로벌리서치",
+   "group": "삼성",
+   "a": 1.0,
+   "dart": 1.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성중공업",
+   "company": "삼성벤처투자",
+   "group": "삼성",
+   "a": 17.0,
+   "dart": 17.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성증권",
+   "company": "삼성벤처투자",
+   "group": "삼성",
+   "a": 16.67,
+   "dart": 16.7,
+   "status": "match"
+  },
+  {
+   "holder": "삼성증권",
+   "company": "삼성선물",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성증권",
+   "company": "에스원",
+   "group": "삼성",
+   "a": 1.32,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성증권",
+   "company": "호텔신라",
+   "group": "삼성",
+   "a": 3.06,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성카드",
+   "company": "삼성카드고객서비스",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성카드",
+   "company": "에스원",
+   "group": "삼성",
+   "a": 1.91,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성카드",
+   "company": "제일기획",
+   "group": "삼성",
+   "a": 3.04,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성카드",
+   "company": "호텔신라",
+   "group": "삼성",
+   "a": 1.34,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "삼성화재해상보험",
+   "company": "삼성에프엔위탁관리부동산투자회사",
+   "group": "삼성",
+   "a": 18.73,
+   "dart": 18.73,
+   "status": "match"
+  },
+  {
+   "holder": "삼성화재해상보험",
+   "company": "삼성이앤에이",
+   "group": "삼성",
+   "a": 0.22,
+   "dart": 0.22,
+   "status": "match"
+  },
+  {
+   "holder": "삼성화재해상보험",
+   "company": "삼성전자",
+   "group": "삼성",
+   "a": 1.49,
+   "dart": 1.49,
+   "status": "match"
+  },
+  {
+   "holder": "삼성화재해상보험",
+   "company": "삼성화재금융서비스보험대리점",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성화재해상보험",
+   "company": "삼성화재서비스손해사정",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성화재해상보험",
+   "company": "삼성화재애니카손해사정",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "삼성화재해상보험",
+   "company": "에스원",
+   "group": "삼성",
+   "a": 0.97,
+   "dart": 0.97,
+   "status": "match"
+  },
+  {
+   "holder": "스튜디오드래곤",
+   "company": "길픽쳐스",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "스튜디오드래곤",
+   "company": "넥스트씬",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "스튜디오드래곤",
+   "company": "디플러스스튜디오",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "스튜디오드래곤",
+   "company": "제이에스픽쳐스",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "스튜디오드래곤",
+   "company": "지티스트",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "스튜디오드래곤",
+   "company": "화앤담픽쳐스",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "시그네틱스",
+   "company": "고려아연",
+   "group": "영풍",
+   "a": 0.06,
+   "dart": 0.06,
+   "status": "match"
+  },
+  {
+   "holder": "시그네틱스",
+   "company": "인터플렉스",
+   "group": "영풍",
+   "a": 1.42,
+   "dart": 1.42,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이",
+   "company": "씨제이씨지브이",
+   "group": "CJ",
+   "a": 50.9,
+   "dart": 50.9,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이",
+   "company": "씨제이올리브영",
+   "group": "CJ",
+   "a": 51.15,
+   "dart": 66.1,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "씨제이",
+   "company": "씨제이이엔엠",
+   "group": "CJ",
+   "a": 40.07,
+   "dart": 42.4,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "씨제이",
+   "company": "씨제이인베스트먼트",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이",
+   "company": "씨제이제일제당",
+   "group": "CJ",
+   "a": 44.55,
+   "dart": 45.6,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "씨제이",
+   "company": "씨제이푸드빌",
+   "group": "CJ",
+   "a": 84.22,
+   "dart": 84.7,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "씨제이",
+   "company": "씨제이프레시웨이",
+   "group": "CJ",
+   "a": 47.11,
+   "dart": 47.1,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이대한통운",
+   "company": "이앤씨인프라",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이대한통운",
+   "company": "한국복합물류",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이씨지브이",
+   "company": "보스포러스인베스트먼트",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이씨지브이",
+   "company": "씨제이올리브네트웍스",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 90.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "씨제이씨지브이",
+   "company": "씨제이포디플렉스",
+   "group": "CJ",
+   "a": 90.48,
+   "dart": 90.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "씨제이씨푸드",
+   "company": "삼해상사",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "다다엠앤씨",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "브랜드웍스코리아",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "비이피씨탄젠트",
+   "group": "CJ",
+   "a": 51.0,
+   "dart": 51.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "슈퍼레이스",
+   "group": "CJ",
+   "a": 99.65,
+   "dart": 98.8,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "스튜디오드래곤",
+   "group": "CJ",
+   "a": 54.38,
+   "dart": 54.4,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "스튜디오테이크원",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "씨제이라이브시티",
+   "group": "CJ",
+   "a": 90.0,
+   "dart": 90.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "씨제이메조미디어",
+   "group": "CJ",
+   "a": 67.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "씨제이이엔엠스튜디오스",
+   "group": "CJ",
+   "a": 85.1,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "씨제이텔레닉스",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "아메바컬쳐",
+   "group": "CJ",
+   "a": 60.0,
+   "dart": 60.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "에이오엠지",
+   "group": "CJ",
+   "a": 75.5,
+   "dart": 75.5,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "웨이크원wakeone",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "티빙",
+   "group": "CJ",
+   "a": 48.85,
+   "dart": 48.9,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이이엔엠",
+   "company": "하이어뮤직레코즈",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "대한통운에스비",
+   "group": "CJ",
+   "a": 70.0,
+   "dart": 70.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "돈돈팜",
+   "group": "CJ",
+   "a": null,
+   "dart": 99.99,
+   "status": "dart_only"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "동석물류",
+   "group": "CJ",
+   "a": 50.0,
+   "dart": 50.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "마산항제4부두운영",
+   "group": "CJ",
+   "a": 45.96,
+   "dart": 45.96,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "신의도천일염",
+   "group": "CJ",
+   "a": 88.03,
+   "dart": 100.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "씨제이대한통운",
+   "group": "CJ",
+   "a": 40.16,
+   "dart": 40.16,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "씨제이대한통운비엔디",
+   "group": "CJ",
+   "a": 95.0,
+   "dart": 89.36,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "씨제이바이오사이언스",
+   "group": "CJ",
+   "a": 61.95,
+   "dart": 61.95,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "씨제이브리딩",
+   "group": "CJ",
+   "a": 94.88,
+   "dart": 94.88,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "씨제이씨푸드",
+   "group": "CJ",
+   "a": 46.52,
+   "dart": 46.52,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "씨제이엠디원",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "씨제이웰케어",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "씨제이피드앤케어",
+   "group": "CJ",
+   "a": null,
+   "dart": 100.0,
+   "status": "dart_only"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "울산항만운영",
+   "group": "CJ",
+   "a": 51.54,
+   "dart": 51.54,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "원지",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "인천남항부두운영",
+   "group": "CJ",
+   "a": 40.0,
+   "dart": 40.0,
+   "status": "match"
+  },
+  {
+   "holder": "씨제이제일제당",
+   "company": "코휘드",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "씨제이프레시웨이",
+   "company": "마켓보로",
+   "group": "CJ",
+   "a": 14.98,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "씨제이프레시웨이",
+   "company": "프레시플러스",
+   "group": "CJ",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "에스원",
+   "company": "미라콤아이앤씨",
+   "group": "삼성",
+   "a": 0.59,
+   "dart": 0.59,
+   "status": "match"
+  },
+  {
+   "holder": "에스원",
+   "company": "삼성에프엔위탁관리부동산투자회사",
+   "group": "삼성",
+   "a": 0.66,
+   "dart": 0.66,
+   "status": "match"
+  },
+  {
+   "holder": "에스원",
+   "company": "에스원씨알엠",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "에스원",
+   "company": "에스코어",
+   "group": "삼성",
+   "a": 0.57,
+   "dart": 0.57,
+   "status": "match"
+  },
+  {
+   "holder": "에스원",
+   "company": "휴먼티에스에스",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지",
+   "company": "디앤오",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지",
+   "company": "에이치에스애드",
+   "group": "LG",
+   "a": 35.78,
+   "dart": 36.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "엘지",
+   "company": "엘지경영개발원",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지",
+   "company": "엘지생활건강",
+   "group": "LG",
+   "a": 34.76,
+   "dart": 35.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "엘지",
+   "company": "엘지스포츠",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지",
+   "company": "엘지씨엔에스",
+   "group": "LG",
+   "a": 44.96,
+   "dart": 45.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지",
+   "company": "엘지유플러스",
+   "group": "LG",
+   "a": 38.25,
+   "dart": 38.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "엘지",
+   "company": "엘지전자",
+   "group": "LG",
+   "a": 35.26,
+   "dart": 35.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "엘지",
+   "company": "엘지화학",
+   "group": "LG",
+   "a": 34.95,
+   "dart": 35.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지디스플레이",
+   "company": "나눔누리",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지생활건강",
+   "company": "루치펠로코리아",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지생활건강",
+   "company": "밝은누리",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지생활건강",
+   "company": "비바웨이브",
+   "group": "LG",
+   "a": 75.0,
+   "dart": 75.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지생활건강",
+   "company": "에프앤아이",
+   "group": "LG",
+   "a": 90.0,
+   "dart": 90.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지생활건강",
+   "company": "에프엠지",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지생활건강",
+   "company": "엘지파루크",
+   "group": "LG",
+   "a": 50.0,
+   "dart": 50.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지생활건강",
+   "company": "울릉샘물",
+   "group": "LG",
+   "a": 87.44,
+   "dart": 87.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "엘지생활건강",
+   "company": "코카콜라음료",
+   "group": "LG",
+   "a": 90.0,
+   "dart": 90.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지생활건강",
+   "company": "태극제약",
+   "group": "LG",
+   "a": 99.3,
+   "dart": 99.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "엘지생활건강",
+   "company": "해태에이치티비",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지씨엔에스",
+   "company": "라이트브레인",
+   "group": "LG",
+   "a": 61.91,
+   "dart": 61.91,
+   "status": "match"
+  },
+  {
+   "holder": "엘지씨엔에스",
+   "company": "비즈테크아이",
+   "group": "LG",
+   "a": 96.09,
+   "dart": 96.09,
+   "status": "match"
+  },
+  {
+   "holder": "엘지씨엔에스",
+   "company": "비즈테크온",
+   "group": "LG",
+   "a": 96.09,
+   "dart": 96.09,
+   "status": "match"
+  },
+  {
+   "holder": "엘지씨엔에스",
+   "company": "행복마루",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지에너지솔루션",
+   "company": "아름누리",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지유플러스",
+   "company": "데이콤크로싱",
+   "group": "LG",
+   "a": 51.0,
+   "dart": 51.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지유플러스",
+   "company": "미디어로그",
+   "group": "LG",
+   "a": 99.59,
+   "dart": 99.6,
+   "status": "match"
+  },
+  {
+   "holder": "엘지유플러스",
+   "company": "씨에스리더",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지유플러스",
+   "company": "씨에스원파트너",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지유플러스",
+   "company": "아인텔레서비스",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지유플러스",
+   "company": "엘지유플러스볼트업",
+   "group": "LG",
+   "a": 50.0,
+   "dart": 50.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지유플러스",
+   "company": "엘지헬로비전",
+   "group": "LG",
+   "a": 58.61,
+   "dart": 58.6,
+   "status": "match"
+  },
+  {
+   "holder": "엘지유플러스",
+   "company": "위드유",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지유플러스",
+   "company": "유플러스홈서비스",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지이노텍",
+   "company": "이노위드",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지전자",
+   "company": "로보스타",
+   "group": "LG",
+   "a": 33.4,
+   "dart": 33.4,
+   "status": "match"
+  },
+  {
+   "holder": "엘지전자",
+   "company": "에이스냉동공조",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지전자",
+   "company": "엘지디스플레이",
+   "group": "LG",
+   "a": 36.72,
+   "dart": 36.7,
+   "status": "match"
+  },
+  {
+   "holder": "엘지전자",
+   "company": "엘지마그나이파워트레인",
+   "group": "LG",
+   "a": 51.0,
+   "dart": 51.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지전자",
+   "company": "엘지이노텍",
+   "group": "LG",
+   "a": 40.79,
+   "dart": 40.8,
+   "status": "match"
+  },
+  {
+   "holder": "엘지전자",
+   "company": "하누리",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지전자",
+   "company": "하이엠솔루텍",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지전자",
+   "company": "하이케어솔루션",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지전자",
+   "company": "하이텔레서비스",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지전자",
+   "company": "하이프라자",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지헬로비전",
+   "company": "씨브이파트너스",
+   "group": "LG",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "엘지헬로비전",
+   "company": "헬로커넥트앤",
+   "group": "LG",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "엘지화학",
+   "company": "씨텍",
+   "group": "LG",
+   "a": 50.0,
+   "dart": 50.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지화학",
+   "company": "엘지에너지솔루션",
+   "group": "LG",
+   "a": 79.38,
+   "dart": 79.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "엘지화학",
+   "company": "엘지에니바이오리파이닝",
+   "group": "LG",
+   "a": 51.0,
+   "dart": 51.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지화학",
+   "company": "엘지에이치와이비씨엠",
+   "group": "LG",
+   "a": 51.0,
+   "dart": 51.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지화학",
+   "company": "티더블유바이오매스에너지",
+   "group": "LG",
+   "a": 60.0,
+   "dart": 60.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지화학",
+   "company": "팜한농",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "엘지화학",
+   "company": "행복누리",
+   "group": "LG",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "영풍",
+   "company": "시그네틱스",
+   "group": "영풍",
+   "a": 0.83,
+   "dart": 0.83,
+   "status": "match"
+  },
+  {
+   "holder": "영풍",
+   "company": "에스피팜랜드",
+   "group": "영풍",
+   "a": 90.0,
+   "dart": 90.0,
+   "status": "match"
+  },
+  {
+   "holder": "영풍",
+   "company": "엠와이지",
+   "group": "영풍",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "영풍",
+   "company": "영풍이앤이",
+   "group": "영풍",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "영풍",
+   "company": "영풍전자",
+   "group": "영풍",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "영풍",
+   "company": "와이피씨",
+   "group": "영풍",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "영풍",
+   "company": "케이지트레이딩",
+   "group": "영풍",
+   "a": 7.85,
+   "dart": 7.85,
+   "status": "match"
+  },
+  {
+   "holder": "영풍",
+   "company": "켐코",
+   "group": "영풍",
+   "a": 6.13,
+   "dart": 6.13,
+   "status": "match"
+  },
+  {
+   "holder": "영풍",
+   "company": "코리아써키트",
+   "group": "영풍",
+   "a": 40.63,
+   "dart": 40.21,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "영풍",
+   "company": "테라닉스",
+   "group": "영풍",
+   "a": 42.64,
+   "dart": 42.64,
+   "status": "match"
+  },
+  {
+   "holder": "이노션",
+   "company": "스튜디오어빗",
+   "group": "현대자동차",
+   "a": 40.0,
+   "dart": 40.0,
+   "status": "match"
+  },
+  {
+   "holder": "이노션",
+   "company": "이노션에스",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "제일기획",
+   "company": "미라콤아이앤씨",
+   "group": "삼성",
+   "a": 5.38,
+   "dart": 5.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "제일기획",
+   "company": "삼성라이온즈",
+   "group": "삼성",
+   "a": 67.5,
+   "dart": 68.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "제일기획",
+   "company": "삼성중공업",
+   "group": "삼성",
+   "a": 0.11,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "제일기획",
+   "company": "수원삼성축구단",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "제일기획",
+   "company": "에스코어",
+   "group": "삼성",
+   "a": 5.18,
+   "dart": 5.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "케이젯정밀",
+   "company": "고려아연",
+   "group": "영풍",
+   "a": 2.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "케이젯정밀",
+   "company": "영풍",
+   "group": "영풍",
+   "a": 3.81,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "코리아써키트",
+   "company": "고려아연",
+   "group": "영풍",
+   "a": 0.6,
+   "dart": 0.6,
+   "status": "match"
+  },
+  {
+   "holder": "코리아써키트",
+   "company": "인터플렉스",
+   "group": "영풍",
+   "a": 30.56,
+   "dart": 30.56,
+   "status": "match"
+  },
+  {
+   "holder": "코리아써키트",
+   "company": "테라닉스",
+   "group": "영풍",
+   "a": 56.52,
+   "dart": 56.52,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "경기용인테크노밸리",
+   "group": "한화",
+   "a": 5.0,
+   "dart": 5.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "대전역세권개발피에프브이",
+   "group": "한화",
+   "a": 50.0,
+   "dart": 50.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "서오창테크노밸리",
+   "group": "한화",
+   "a": 5.1,
+   "dart": 5.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "서울역북부역세권개발",
+   "group": "한화",
+   "a": 29.0,
+   "dart": 29.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "수서역환승센터복합개발",
+   "group": "한화",
+   "a": 46.16,
+   "dart": 46.16,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "아산배방개발",
+   "group": "한화",
+   "a": 70.0,
+   "dart": 70.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "안성테크노밸리",
+   "group": "한화",
+   "a": 5.0,
+   "dart": 5.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "에이치밸리",
+   "group": "한화",
+   "a": 49.0,
+   "dart": 49.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "에이치씨앤디",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "에이치헤리티지",
+   "group": "한화",
+   "a": 50.0,
+   "dart": 50.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "에코이앤오",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "에프티아이피에프브이",
+   "group": "한화",
+   "a": 94.74,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화",
+   "company": "엣지코어피에프브이",
+   "group": "한화",
+   "a": 94.74,
+   "dart": 90.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화",
+   "company": "원주그린",
+   "group": "한화",
+   "a": 49.57,
+   "dart": 51.09,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화",
+   "company": "일산씨월드",
+   "group": "한화",
+   "a": 46.0,
+   "dart": 46.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "제이용인테크노밸리",
+   "group": "한화",
+   "a": 5.0,
+   "dart": 5.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "제주해양과학관",
+   "group": "한화",
+   "a": 4.9,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화",
+   "company": "한화갤러리아",
+   "group": "한화",
+   "a": 36.15,
+   "dart": 36.15,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "한화로보틱스",
+   "group": "한화",
+   "a": 67.97,
+   "dart": 67.97,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "한화모멘텀",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "한화비전",
+   "group": "한화",
+   "a": 33.95,
+   "dart": 33.95,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "한화생명보험",
+   "group": "한화",
+   "a": 43.24,
+   "dart": 43.24,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "한화솔루션",
+   "group": "한화",
+   "a": 36.31,
+   "dart": 36.15,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화",
+   "company": "한화에어로스페이스",
+   "group": "한화",
+   "a": 32.18,
+   "dart": 32.18,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "한화이글스",
+   "group": "한화",
+   "a": 40.0,
+   "dart": 40.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화",
+   "company": "한화호텔앤드리조트",
+   "group": "한화",
+   "a": 49.8,
+   "dart": 49.8,
+   "status": "match"
+  },
+  {
+   "holder": "한화갤러리아",
+   "company": "베러스쿱크리머리",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화갤러리아",
+   "company": "비노갤러리아",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화갤러리아",
+   "company": "에프지코리아",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화갤러리아",
+   "company": "퓨어플러스",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화갤러리아",
+   "company": "한화갤러리아타임월드",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화비전",
+   "company": "한화세미텍",
+   "group": "한화",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화생명보험",
+   "company": "한화라이프랩",
+   "group": "한화",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화생명보험",
+   "company": "한화생명금융서비스",
+   "group": "한화",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화생명보험",
+   "company": "한화손해보험",
+   "group": "한화",
+   "a": 51.36,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화생명보험",
+   "company": "한화손해사정",
+   "group": "한화",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화생명보험",
+   "company": "한화위탁관리부동산투자회사",
+   "group": "한화",
+   "a": 30.18,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화생명보험",
+   "company": "한화육삼시티",
+   "group": "한화",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화생명보험",
+   "company": "한화자산운용",
+   "group": "한화",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화생명보험",
+   "company": "한화저축은행",
+   "group": "한화",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화손해보험",
+   "company": "한화위탁관리부동산투자회사",
+   "group": "한화",
+   "a": 16.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화손해보험",
+   "company": "히어로손해사정",
+   "group": "한화",
+   "a": 85.11,
+   "dart": 70.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "경기용인테크노밸리",
+   "group": "한화",
+   "a": 75.0,
+   "dart": 75.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "고북주민태양광발전",
+   "group": "한화",
+   "a": 90.0,
+   "dart": 90.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "김해테크노밸리",
+   "group": "한화",
+   "a": 80.0,
+   "dart": 80.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "서오창테크노밸리",
+   "group": "한화",
+   "a": 74.49,
+   "dart": 73.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "안성테크노로지스틱스",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "안성테크노밸리",
+   "group": "한화",
+   "a": 75.0,
+   "dart": 75.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "알이100솔라팩토리1호",
+   "group": "한화",
+   "a": 40.0,
+   "dart": 40.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "알이씨데이터센터",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "에이치밸리",
+   "group": "한화",
+   "a": 51.0,
+   "dart": 51.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "에이치씨씨홀딩스",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 51.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "에이치앤지케미칼",
+   "group": "한화",
+   "a": 51.0,
+   "dart": 51.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "에이치테크노로지스틱스",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "에이치테크노밸리",
+   "group": "한화",
+   "a": 80.0,
+   "dart": 80.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "에이치헤리티지",
+   "group": "한화",
+   "a": 50.0,
+   "dart": 50.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "영암큐파워솔라팜1호",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "울산복합도시개발",
+   "group": "한화",
+   "a": 45.0,
+   "dart": 45.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "인사이트홀딩스",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "제삼용인테크노밸리",
+   "group": "한화",
+   "a": 75.0,
+   "dart": 75.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "제이용인테크노밸리",
+   "group": "한화",
+   "a": 70.0,
+   "dart": 70.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "케이에스피1호",
+   "group": "한화",
+   "a": null,
+   "dart": 100.0,
+   "status": "dart_only"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "케이에스피2호",
+   "group": "한화",
+   "a": null,
+   "dart": 100.0,
+   "status": "dart_only"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "케이에스피3호",
+   "group": "한화",
+   "a": null,
+   "dart": 100.0,
+   "status": "dart_only"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "케이에스피4호",
+   "group": "한화",
+   "a": null,
+   "dart": 100.0,
+   "status": "dart_only"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "하동햇빛나눔태양광발전",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "하이패스태양광",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화갤러리아",
+   "group": "한화",
+   "a": 1.37,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화도시개발",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화엔엑스엠디",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화이글스",
+   "group": "한화",
+   "a": 40.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화이센셜",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화인베스트먼트",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화임팩트",
+   "group": "한화",
+   "a": 47.93,
+   "dart": 48.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화첨단소재",
+   "group": "한화",
+   "a": 52.76,
+   "dart": 53.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화커넥트",
+   "group": "한화",
+   "a": 48.32,
+   "dart": 48.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화컴파운드",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화케미칼오버시즈홀딩스",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화솔루션",
+   "company": "한화호텔앤드리조트",
+   "group": "한화",
+   "a": 49.57,
+   "dart": 50.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화시스템",
+   "company": "한화오션",
+   "group": "한화",
+   "a": 7.24,
+   "dart": 11.57,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화에어로스페이스",
+   "company": "한화시스템",
+   "group": "한화",
+   "a": 46.73,
+   "dart": 47.22,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화에어로스페이스",
+   "company": "한화에비에이션",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화에어로스페이스",
+   "company": "한화오션",
+   "group": "한화",
+   "a": 30.44,
+   "dart": 30.44,
+   "status": "match"
+  },
+  {
+   "holder": "한화오션",
+   "company": "고군산해상풍력",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화오션",
+   "company": "보령녹도해상풍력",
+   "group": "한화",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화오션",
+   "company": "신안우이해상풍력",
+   "group": "한화",
+   "a": 43.89,
+   "dart": 60.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화오션",
+   "company": "영광칠해해상풍력",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화오션",
+   "company": "영덕블루윈드",
+   "group": "한화",
+   "a": 50.0,
+   "dart": 50.0,
+   "status": "match"
+  },
+  {
+   "holder": "한화오션",
+   "company": "오션이앤아이",
+   "group": "한화",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "한화오션",
+   "company": "천장산풍력",
+   "group": "한화",
+   "a": 90.0,
+   "dart": 100.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화오션",
+   "company": "한화오션에코텍",
+   "group": "한화",
+   "a": 98.51,
+   "dart": 99.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "한화오션",
+   "company": "한화오션엔지니어링",
+   "group": "한화",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대건설",
+   "company": "서부광역메트로",
+   "group": "현대자동차",
+   "a": 12.16,
+   "dart": 10.9,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대건설",
+   "company": "서부산도시고속도로",
+   "group": "현대자동차",
+   "a": 56.25,
+   "dart": 56.3,
+   "status": "match"
+  },
+  {
+   "holder": "현대건설",
+   "company": "송도랜드마크시티",
+   "group": "현대자동차",
+   "a": 99.28,
+   "dart": 99.3,
+   "status": "match"
+  },
+  {
+   "holder": "현대건설",
+   "company": "에이치엠지에스",
+   "group": "현대자동차",
+   "a": 8.2,
+   "dart": 8.2,
+   "status": "match"
+  },
+  {
+   "holder": "현대건설",
+   "company": "인천스마트에너지",
+   "group": "현대자동차",
+   "a": 51.61,
+   "dart": 52.9,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대건설",
+   "company": "지티엑스씨",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대건설",
+   "company": "케이스퀘어용산피에프브이",
+   "group": "현대자동차",
+   "a": 49.5,
+   "dart": 49.5,
+   "status": "match"
+  },
+  {
+   "holder": "현대건설",
+   "company": "통영미래해상풍력",
+   "group": "현대자동차",
+   "a": 50.01,
+   "dart": 50.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대건설",
+   "company": "현대도시개발",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대건설",
+   "company": "현대서산농장",
+   "group": "현대자동차",
+   "a": 86.17,
+   "dart": 84.7,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대건설",
+   "company": "현대스틸산업",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대건설",
+   "company": "현대에코에너지",
+   "group": "현대자동차",
+   "a": 81.0,
+   "dart": 81.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대건설",
+   "company": "현대엔지니어링",
+   "group": "현대자동차",
+   "a": 38.62,
+   "dart": 38.6,
+   "status": "match"
+  },
+  {
+   "holder": "현대글로비스",
+   "company": "지마린서비스",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "현대글로비스",
+   "company": "해비치호텔앤드리조트",
+   "group": "현대자동차",
+   "a": 2.91,
+   "dart": 2.91,
+   "status": "match"
+  },
+  {
+   "holder": "현대글로비스",
+   "company": "현대모비스",
+   "group": "현대자동차",
+   "a": 0.72,
+   "dart": 0.72,
+   "status": "match"
+  },
+  {
+   "holder": "현대글로비스",
+   "company": "현대엔지니어링",
+   "group": "현대자동차",
+   "a": 11.67,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "현대로템",
+   "company": "김포골드라인에스알에스",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대로템",
+   "company": "로템에스알에스",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대로템",
+   "company": "메인트란스",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대로템",
+   "company": "서부광역메트로",
+   "group": "현대자동차",
+   "a": 0.27,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "현대로템",
+   "company": "에스트랜스",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "모아빛",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "모트라스",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "에이치그린파워",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "에이치엠지에스",
+   "group": "현대자동차",
+   "a": 20.4,
+   "dart": 20.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "유니투스",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "지아이티",
+   "group": "현대자동차",
+   "a": 45.87,
+   "dart": 46.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "해비치컨트리클럽",
+   "group": "현대자동차",
+   "a": 15.0,
+   "dart": 15.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "해비치호텔앤드리조트",
+   "group": "현대자동차",
+   "a": 5.81,
+   "dart": 6.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "현대건설",
+   "group": "현대자동차",
+   "a": 8.73,
+   "dart": 9.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "현대아이에이치엘",
+   "group": "현대자동차",
+   "a": 99.38,
+   "dart": 99.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "현대엔지니어링",
+   "group": "현대자동차",
+   "a": 9.35,
+   "dart": 9.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "현대오토에버",
+   "group": "현대자동차",
+   "a": 20.13,
+   "dart": 20.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "현대자동차",
+   "group": "현대자동차",
+   "a": 22.36,
+   "dart": 22.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "현대차증권",
+   "group": "현대자동차",
+   "a": 13.7,
+   "dart": 14.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "현대트랜시스",
+   "group": "현대자동차",
+   "a": 15.74,
+   "dart": 16.0,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대모비스",
+   "company": "현대파텍스",
+   "group": "현대자동차",
+   "a": 13.0,
+   "dart": 13.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대위아",
+   "company": "모비언트",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대위아",
+   "company": "위아마그나파워트레인",
+   "group": "현대자동차",
+   "a": 50.0,
+   "dart": 50.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대위아",
+   "company": "테크젠",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대위아",
+   "company": "해비치호텔앤드리조트",
+   "group": "현대자동차",
+   "a": 9.88,
+   "dart": 9.9,
+   "status": "match"
+  },
+  {
+   "holder": "현대위아",
+   "company": "현대종합특수강",
+   "group": "현대자동차",
+   "a": 40.0,
+   "dart": 40.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대위아",
+   "company": "현대트랜시스",
+   "group": "현대자동차",
+   "a": 1.88,
+   "dart": 1.9,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "기아",
+   "group": "현대자동차",
+   "a": 35.17,
+   "dart": 35.17,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "모션",
+   "group": "현대자동차",
+   "a": null,
+   "dart": 73.28,
+   "status": "dart_only"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "수소에너지네트워크",
+   "group": "현대자동차",
+   "a": 46.58,
+   "dart": 46.58,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "에이치엠지에스",
+   "group": "현대자동차",
+   "a": 40.8,
+   "dart": 40.8,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "전북현대모터스에프씨",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "한국전기차충전서비스",
+   "group": "현대자동차",
+   "a": 43.51,
+   "dart": 43.51,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "해비치컨트리클럽",
+   "group": "현대자동차",
+   "a": 30.0,
+   "dart": 30.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "해비치호텔앤드리조트",
+   "group": "현대자동차",
+   "a": 41.9,
+   "dart": 41.9,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대건설",
+   "group": "현대자동차",
+   "a": 20.95,
+   "dart": 20.95,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대글로비스",
+   "group": "현대자동차",
+   "a": 4.88,
+   "dart": 4.88,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대로템",
+   "group": "현대자동차",
+   "a": 33.77,
+   "dart": 33.77,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대무브",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대엔지비",
+   "group": "현대자동차",
+   "a": 68.29,
+   "dart": 68.29,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대오토에버",
+   "group": "현대자동차",
+   "a": 31.59,
+   "dart": 31.59,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대위아",
+   "group": "현대자동차",
+   "a": 25.35,
+   "dart": 25.35,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대제철",
+   "group": "현대자동차",
+   "a": 6.87,
+   "dart": 6.87,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대차증권",
+   "group": "현대자동차",
+   "a": 22.17,
+   "dart": 22.17,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대카드",
+   "group": "현대자동차",
+   "a": 36.96,
+   "dart": 36.96,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대캐피탈",
+   "group": "현대자동차",
+   "a": 59.72,
+   "dart": 59.72,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대커머셜",
+   "group": "현대자동차",
+   "a": 41.48,
+   "dart": 38.27,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대케피코",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대트랜시스",
+   "group": "현대자동차",
+   "a": 41.13,
+   "dart": 41.13,
+   "status": "match"
+  },
+  {
+   "holder": "현대자동차",
+   "company": "현대파텍스",
+   "group": "현대자동차",
+   "a": 56.0,
+   "dart": 56.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대제철",
+   "company": "그린에어",
+   "group": "현대자동차",
+   "a": 51.0,
+   "dart": 51.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대제철",
+   "company": "현대모비스",
+   "group": "현대자동차",
+   "a": 6.07,
+   "dart": 6.1,
+   "status": "match"
+  },
+  {
+   "holder": "현대제철",
+   "company": "현대비앤지스틸",
+   "group": "현대자동차",
+   "a": 31.12,
+   "dart": 30.9,
+   "status": "ratio_diff"
+  },
+  {
+   "holder": "현대제철",
+   "company": "현대스틸파이프",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대제철",
+   "company": "현대아이에스씨",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대제철",
+   "company": "현대아이엠씨",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대제철",
+   "company": "현대아이이씨",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대제철",
+   "company": "현대아이티씨",
+   "group": "현대자동차",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "현대제철",
+   "company": "현대종합특수강",
+   "group": "현대자동차",
+   "a": 60.0,
+   "dart": 60.0,
+   "status": "match"
+  },
+  {
+   "holder": "호텔신라",
+   "company": "신라에이치엠",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "호텔신라",
+   "company": "아이파크신라면세점",
+   "group": "삼성",
+   "a": 50.0,
+   "dart": null,
+   "status": "a_only"
+  },
+  {
+   "holder": "호텔신라",
+   "company": "에스비티엠",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "호텔신라",
+   "company": "에스에이치피코퍼레이션",
+   "group": "삼성",
+   "a": 100.0,
+   "dart": 100.0,
+   "status": "match"
+  },
+  {
+   "holder": "호텔신라",
+   "company": "에이치디씨신라면세점",
+   "group": "삼성",
+   "a": null,
+   "dart": 50.0,
+   "status": "dart_only"
+  }
+ ]
+}

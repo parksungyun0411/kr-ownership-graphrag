@@ -271,7 +271,7 @@ class Runner:
                 g.add_node(k, name=n["name"])
         group_of = {normalize(n["name"]): n["group"] for n in gdoc["nodes"]}
         listed = {normalize(n["name"]) for n in gdoc["nodes"] if n["listed"]}
-        _, conn = load_kuzu(g, group_of, listed, Path("/tmp/kuzu_a"))
+        _, conn = load_kuzu(g, group_of, listed)
         items = self.questions()
         path = self.out / "cypher.jsonl"
         if read_jsonl(path):

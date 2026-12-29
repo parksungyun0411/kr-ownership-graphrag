@@ -1,4 +1,4 @@
-"""Kaggle 출력 채점: 공정위 그래프면 results/, 개발용 DART 그래프면 results/dev/ 에 쓰는지."""
+"""Kaggle 출력 채점: 최종 비교 그래프면 results/, 개발용 DART 그래프면 results/dev/ 에 쓰는지."""
 
 import json
 
@@ -22,7 +22,7 @@ def _lines(path, rows):
 
 @pytest.fixture
 def world(tmp_path, monkeypatch):
-    """회사 3곳, 질문 1건. DART 는 가→나 60, 나→다 20, 공정위는 나→다를 25 로 둔다."""
+    """회사 3곳, 질문 1건. DART 는 가→나 60, 나→다 20, 최종 그래프는 나→다를 25 로 둔다."""
     monkeypatch.chdir(tmp_path)
     dart = tmp_path / "data" / "raw" / "dart"
     aff = [{"name": n, "listed": li, "jurir": f"{i:013d}"} for i, (n, li) in enumerate(NAMES)]
@@ -42,7 +42,7 @@ def world(tmp_path, monkeypatch):
         {"holder": "나전자", "company": "다화학", "ratio": 25.0, "group": "가"},
     ]
     nodes = [{"name": n, "group": "가", "listed": li} for n, li in NAMES]
-    for source, folder in (("ftc", "in_ftc"), ("dart", "in_dart")):
+    for source, folder in (("disclosure", "in_final"), ("dart", "in_dart")):
         _dump(
             tmp_path / folder / "graph_a.json", {"source": source, "nodes": nodes, "edges": edges}
         )
@@ -56,14 +56,15 @@ def world(tmp_path, monkeypatch):
     return tmp_path
 
 
-def test_ftc_result_goes_to_results_with_crosscheck(world):
-    m = score(Settings(), world / "k2", world / "k1", world / "in_ftc")
+def test_final_result_goes_to_results_with_crosscheck(world):
+    m = score(Settings(), world / "k2", world / "k1", world / "in_final")
     assert m["crosscheck_summary"] == {"match": 1, "ratio_diff": 1}
     assert m["unparsed"] == {"route": 0, "rag": 1}
     acc = m["summary"]["accuracy"]["all"]
     assert [acc[k]["acc"] for k in "ABCD"] == [1.0, 0.0, 0.0, 1.0]
     text = render(m)
-    assert "두 출처의 지분율 대조" in text and "개발용" not in text
+    assert "두 출처의 지분율 대조(기업집단현황공시 vs" in text and "개발용" not in text
+    assert m["same_gold_in_dart"]["all"]["n"] == 0  # DART 로는 20 이라 정답 25 와 다르다
     assert (world / "reports" / "RESULTS.md").exists()
     assert not (world / "results" / "dev").exists()
 
@@ -79,4 +80,4 @@ def test_dart_result_is_kept_apart_as_dev(world):
 
 def test_missing_extraction_is_an_error_not_an_empty_graph(world):
     with pytest.raises(FileNotFoundError):
-        score(Settings(), world / "k2", None, world / "in_ftc")
+        score(Settings(), world / "k2", None, world / "in_final")
