@@ -97,6 +97,10 @@ def score(
                 "correct": {m: is_correct(q, v) for m, v in preds.items()},
                 "route_call": call,
                 "route_ok": call_matches(q["call"], call),
+                # 라우터 오류를 뺀 B: 정답 호출을 그래프 B 에서 실행한 값이 맞는지
+                "b_with_gold_call": is_correct(
+                    q, A.execute_call(g_b, q["call"], group_b, listed_b)
+                ),
                 "cypher": (cyp.get(qid) or {}).get("cypher_repaired")
                 or (cyp.get(qid) or {}).get("cypher"),
                 "cypher_error": (cyp.get(qid) or {}).get("error_after_repair")
@@ -127,6 +131,7 @@ def score(
         if dev
         else summarize([r for r in rows if r["same_gold_in_dart"]])["accuracy"],
         "route_accuracy": sum(r["route_ok"] for r in rows) / len(rows),
+        "b_with_gold_call": sum(r["b_with_gold_call"] for r in rows),
         "phrased_ok": sum(bool(r["phrased_ok"]) for r in rows),
         # 출력 한도에 걸려 JSON 이 닫히지 않은 문항. 답이 없으므로 오답으로 센다
         "unparsed": {
@@ -318,6 +323,7 @@ def render(metrics: dict, reports: Path = Path("reports")) -> str:
         "",
         f"- 출력 한도에서 끊겨 답이 없는 문항(오답 처리): 라우터 {metrics['unparsed']['route']}, RAG {metrics['unparsed']['rag']}",
         f"- 라우터(A·B 공통) 함수·인자 일치: {_pct(metrics['route_accuracy'])}%",
+        f"- 라우터가 모두 맞았다고 치고 정답 호출을 그래프 B 에서 실행하면 {metrics['b_with_gold_call']}/{metrics['n_questions']} 정답",
         f"- 질문 문장 다듬기에서 회사 이름이 그대로 남은 문항: {metrics['phrased_ok']}/{metrics['n_questions']} (나머지는 템플릿 문장 사용)",
         f"- Cypher 첫 시도 실행 오류 {metrics['cypher']['first_try_error']}건, 한 번 고친 뒤에도 오류 {metrics['cypher']['error_after_repair']}건",
         "",
