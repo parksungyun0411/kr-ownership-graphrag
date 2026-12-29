@@ -6,8 +6,8 @@
 - dart: 타법인 출자현황. 정답과 본문이 같은 사업보고서에서 나오므로 개발용 점검에만 쓴다.
 
 산출물
-- data/processed/ (커밋 제외): corpus.jsonl, graph_a.json, ftc_kinds.json
-- results/ (커밋): questions.json, crosscheck.json, disclosure_check.json, corpus_stats.json, graph_stats.json
+- data/processed/ (커밋 제외): corpus.jsonl, ftc_kinds.json, dev/(개발용 질문과 DART 그래프)
+- results/ (커밋): graph_a.json, questions.json, crosscheck.json, disclosure_check.json, corpus_stats.json, graph_stats.json
 """
 
 from __future__ import annotations
@@ -293,7 +293,7 @@ def kaggle_inputs(s: Settings, dest: Path) -> list[str]:
     shutil.copy(Path("kaggle") / "requirements-gpu.txt", dest / "requirements-gpu.txt")
     shutil.copy(s.processed_dir / "corpus.jsonl", dest / "corpus.jsonl")
     shutil.copy(RESULTS / "questions.json", dest / "questions.json")
-    shutil.copy(s.processed_dir / "graph_a.json", dest / "graph_a.json")
+    shutil.copy(RESULTS / "graph_a.json", dest / "graph_a.json")
     shutil.copytree(s.processed_dir / "dev", dest / "dev")
     return sorted(str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file())
 

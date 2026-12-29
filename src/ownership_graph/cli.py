@@ -70,7 +70,7 @@ def main(argv: list[str] | None = None) -> None:
         from ownership_graph.questions import question_key
 
         doc = P.build_graph_a(s, names, source=a.source)
-        P._write(s.processed_dir / "graph_a.json", doc)
+        P._write(P.RESULTS / "graph_a.json", doc)
         stats = P.graph_stats(doc)
         P._write(P.RESULTS / "graph_stats.json", stats)
         print(json.dumps(stats, ensure_ascii=False, indent=1))

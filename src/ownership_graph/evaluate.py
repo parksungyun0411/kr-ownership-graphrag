@@ -4,7 +4,8 @@
 - 수치(지분율, %): |예측 − 정답| ≤ max(0.3%p, 정답의 2%). 사업보고서 표가 소수 첫째·둘째 자리에서
   반올림하고, 두 출처의 기준일이 달라 생기는 작은 차이를 넘기기 위한 값이다. 측정 전에 정했다.
 - 개수: 정수 일치.
-- 회사 이름: 정규화한 이름이 같거나, 예측 문자열이 정답 이름을 포함하고 6자 이상 길지 않을 때.
+- 회사 이름: 문장 끝의 '입니다'·'이다'만 떼고 정규화한 이름이 같을 때. 정답 이름을 포함하기만 한 답은
+  다른 계열회사일 수 있어(씨제이 / 씨제이제일제당) 틀린 것으로 센다.
 
 방식별 답
 - A: 라우터가 낸 함수 호출을 그래프 A 에서 실행한 값
@@ -22,6 +23,7 @@ from ownership_graph.names import normalize
 from ownership_graph.questions import TOLERANCE_ABS, TOLERANCE_REL
 
 _NUM = re.compile(r"-?\d[\d,]*(?:\.\d+)?|-?\.\d+")
+_ENDING = re.compile(r"(입니다|이다)$")
 METHODS = ("A", "B", "C", "D")
 TYPES = ("single", "multi", "aggregate")
 
@@ -45,8 +47,7 @@ def is_correct(q: dict, pred) -> bool:
     if kind == "count":
         p = parse_number(pred)
         return p is not None and float(p).is_integer() and int(p) == int(gold)
-    p, g = normalize(str(pred)), normalize(str(gold))
-    return p == g or (g in p and len(p) - len(g) <= 6)
+    return _ENDING.sub("", normalize(str(pred))) == normalize(str(gold))
 
 
 def call_matches(gold_call: dict, call: dict | None) -> bool:

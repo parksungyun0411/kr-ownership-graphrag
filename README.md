@@ -1,6 +1,6 @@
 # 기업집단 지분 그래프 GraphRAG 실험
 
-![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/parksungyun0411/kr-ownership-graphrag/actions/workflows/ci.yml/badge.svg)](https://github.com/parksungyun0411/kr-ownership-graphrag/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 공정거래위원회 기업집단 주주현황으로 대규모기업집단의 지분 그래프를 만들고, 같은 질문 60문항에 네 가지 방식이 얼마나 맞히는지 비교하는 실험 저장소입니다.
 
@@ -33,7 +33,8 @@
 | 전체 | 363 | 825 | 297 | 36.0% | 81.8% |
 
 - 지분율까지 ±0.1%p 안에서 맞아야 한다고 하면 전체 재현율은 67.5%입니다.
-- 삼성·현대자동차·한화 보고서에는 집단 전체의 '계열회사간 출자현황' 행렬 표가 있고, LG 보고서에는 없습니다. 행렬 표가 있는 세 집단은 재현율이 85% 이상인 대신 정밀도가 50%를 밑돌았고, 행렬 표가 없는 LG는 반대였습니다. 전체 B 엣지 1,197개 중 135개는 DART와 방향이 거꾸로였습니다.
+- LG를 뺀 다섯 집단의 보고서에는 집단 전체의 출자 행렬 표가 있습니다. 삼성·현대자동차·한화는 재현율이 85% 이상인 대신 정밀도가 50%를 밑돌았고, 행렬 표가 없는 LG는 반대였습니다. 영풍은 71.4%·39.5%로 앞의 세 집단과 같은 쪽입니다. CJ는 재현율과 정밀도가 65.2%로 같습니다.
+- 전체 B 엣지 1,197개 중 135개는 DART와 방향이 거꾸로였고 그중 43개가 CJ입니다. CJ 표만 열이 출자회사인데, 머리 칸에는 '출자회사(소속회사)＼피출자회사'라고 적혀 있어 행이 출자회사인 것처럼 읽힙니다.
 - 잘못 뽑은 엣지가 많으면 그래프 계산이 크게 틀어집니다. DART 그래프에서 현대자동차의 순환출자 고리는 4개인데, 그래프 B에서는 상한으로 둔 10,000개를 넘어 답을 내지 못했습니다(`answers.py`의 `MAX_ENUM`).
 
 ### 개발용 점검 (최종 비교 아님)

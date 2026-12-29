@@ -28,7 +28,21 @@ def test_count_and_entity():
     assert is_correct(q("entity", "현대모비스"), "현대모비스(주)")
     assert is_correct(q("entity", "삼성에스디아이"), "삼성SDI")
     assert is_correct(q("entity", "현대모비스"), "현대모비스입니다")
+    assert is_correct(q("entity", "씨제이"), "CJ㈜이다.")
     assert not is_correct(q("entity", "현대모비스"), "현대자동차")
+
+
+@pytest.mark.parametrize(
+    ("gold", "pred"),
+    [
+        ("씨제이", "씨제이제일제당(주)"),
+        ("한화", "한화솔루션"),
+        ("한화솔루션", "한화"),
+        ("한화", ""),
+    ],
+)
+def test_affiliate_sharing_the_prefix_is_wrong(gold, pred):
+    assert not is_correct(q("entity", gold), pred)
 
 
 def test_call_matches_normalizes_names_and_group_suffix():

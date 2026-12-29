@@ -50,7 +50,8 @@ def test_largest_holder_and_chain(g):
 def test_aggregates(g):
     assert A.total_affiliate_stake(g, "다화학") == 50
     assert A.holdings_count(g, "가홀딩스") == 2
-    assert A.most_investing(g, list(g.nodes)) == "가홀딩스"  # 가·나 모두 2곳, 이름순
+    assert A.most_investing(g, g.nodes, set(g.nodes)) == "가홀딩스"  # 가·나 모두 2곳, 이름순
+    assert A.most_investing(g, g.nodes, {"나전자"}) == "나전자"  # 상장사만 후보
 
 
 def test_cycles_canonical(g):

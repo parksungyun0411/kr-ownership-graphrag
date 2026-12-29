@@ -53,7 +53,7 @@ def score(
     """out_dir: 질의 단계 출력. extract_dir: B 추출 출력(다른 커널에서 돌았을 때). inputs: 커널에 준 입력 폴더
     (questions.json, graph_a.json). 주지 않으면 지금 로컬에 만들어 둔 것을 쓴다."""
     extract_dir = extract_dir or out_dir
-    a_path = (inputs or s.processed_dir) / "graph_a.json"
+    a_path = (inputs or RESULTS) / "graph_a.json"
     a_doc = json.loads(a_path.read_text(encoding="utf-8"))
     dev = a_doc["source"] == "dart"
     results = RESULTS / "dev" if dev else RESULTS
@@ -93,10 +93,6 @@ def score(
                 "question": (phrased.get(qid) or {}).get("question", q["template_question"]),
                 "phrased_ok": (phrased.get(qid) or {}).get("phrased_ok"),
                 "gold": q["gold"],
-                # 본문(사업보고서, 전년 말)과 같은 시점의 DART 타법인 출자현황으로 계산해도 정답이 같은지
-                "same_gold_in_dart": is_correct(
-                    q, A.execute_call(g_d, q["call"], group_b, listed_b)
-                ),
                 "pred": {m: (round(v, 4) if isinstance(v, float) else v) for m, v in preds.items()},
                 "correct": {m: is_correct(q, v) for m, v in preds.items()},
                 "route_call": call,
@@ -109,6 +105,9 @@ def score(
                 "rag_retrieved": (rag.get(qid) or {}).get("retrieved"),
             }
         )
+        if not dev:  # 본문과 같은 시점(전년 말)의 DART 타법인 출자현황으로 계산해도 정답이 같은지
+            same = is_correct(q, A.execute_call(g_d, q["call"], group_b, listed_b))
+            rows[-1]["same_gold_in_dart"] = same
     with (results / "per_question.jsonl").open("w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -124,7 +123,9 @@ def score(
         )
     metrics = {
         "summary": summarize(rows),
-        "same_gold_in_dart": summarize([r for r in rows if r["same_gold_in_dart"]])["accuracy"],
+        "same_gold_in_dart": None
+        if dev
+        else summarize([r for r in rows if r["same_gold_in_dart"]])["accuracy"],
         "route_accuracy": sum(r["route_ok"] for r in rows) / len(rows),
         "phrased_ok": sum(bool(r["phrased_ok"]) for r in rows),
         # 출력 한도에 걸려 JSON 이 닫히지 않은 문항. 답이 없으므로 오답으로 센다
@@ -190,7 +191,7 @@ def render(metrics: dict, reports: Path = Path("reports")) -> str:
     lines = [
         "# 개발용 점검 결과" if dev else "# 결과",
         "",
-        f"`make report` 가 `results/{'dev/' if dev else ''}metrics.json` 에서 만든다. 손으로 고치지 않는다.",
+        f"`make report{'-dev' if dev else ''}` 가 `results/{'dev/' if dev else ''}metrics.json` 에서 만든다. 손으로 고치지 않는다.",
         "",
         *([DEV_NOTE, ""] if dev else []),
         f"질문 {metrics['n_questions']}문항. 정확도(%)와 부트스트랩 95% 구간(질문 재표집 10,000회).",

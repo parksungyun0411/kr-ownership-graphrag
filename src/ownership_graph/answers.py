@@ -147,10 +147,10 @@ def cycles(g: nx.DiGraph, members: Iterable[str] | None = None) -> list[tuple[st
     return sorted(out, key=lambda c: (len(c), c))
 
 
-def most_investing(g: nx.DiGraph, members: Iterable[str]) -> str | None:
-    """members 중 직접 출자한 회사(같은 members 안) 수가 가장 많은 회사. 같으면 이름순."""
+def most_investing(g: nx.DiGraph, members: Iterable[str], listed: set[str]) -> str | None:
+    """members 의 상장사 중 직접 출자한 회사(같은 members 안) 수가 가장 많은 회사. 같으면 이름순."""
     ms = set(members)
-    scores = [(sum(1 for t in g.successors(m) if t in ms), m) for m in ms if m in g]
+    scores = [(sum(1 for t in g.successors(m) if t in ms), m) for m in ms if m in listed]
     if not scores:
         return None
     best = max(scores, key=lambda s: (s[0], _neg(s[1])))
@@ -192,12 +192,8 @@ def execute_call(g: nx.DiGraph, call: dict | None, group_of: dict[str, str], lis
             n = sum(1 for _ in islice(nx.simple_cycles(g.subgraph(members)), MAX_ENUM + 1))
             return n if members and n <= MAX_ENUM else None
         if fn == "most_investing_listed":
-            ms = set(members)
-            scores = [(sum(1 for t in g.successors(m) if t in ms), m) for m in ms if m in listed]
-            if not scores:
-                return None
-            best = max(scores, key=lambda s: (s[0], _neg(s[1])))
-            return display(g, best[1]) if best[0] > 0 else None
+            k = most_investing(g, members, listed)
+            return None if k is None else display(g, k)
     except (KeyError, TypeError, nx.NetworkXError):
         return None
     return None
