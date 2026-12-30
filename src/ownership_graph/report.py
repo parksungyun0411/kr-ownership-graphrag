@@ -12,7 +12,7 @@ from pathlib import Path
 from ownership_graph import answers as A
 from ownership_graph.config import Settings
 from ownership_graph.evaluate import METHODS, TYPES, call_matches, is_correct, summarize
-from ownership_graph.extracted import build_edges, edge_metrics, load_extractions
+from ownership_graph.extracted import build_edges, edge_metrics, load_extractions, wrong_edges
 from ownership_graph.pipeline import RESULTS, crosscheck, graph_stats, load_graph
 from ownership_graph.sources import dart_edges, load_affiliates
 
@@ -148,6 +148,7 @@ def score(
         "b_edges_vs_a": edge_metrics(b_edges, a_doc, listed_a),
         # 같은 사업보고서에서 나온 DART 타법인 출자현황과 비교: 출처 차이 없이 추출 자체의 충실도
         "b_edges_vs_dart": edge_metrics(b_edges, {"edges": d_edges}, listed_b),
+        "b_wrong_edges": None if dev else wrong_edges(b_edges, [a_doc["edges"], d_edges]),
         "b_edges_vs_dart_by_group": {
             grp: edge_metrics(
                 [e for e in b_edges if e["group"] == grp],
@@ -260,6 +261,18 @@ def render(metrics: dict, reports: Path = Path("reports")) -> str:
             f"| 재현율(지분율 ±0.1%p까지, 상장사 기준) | {_pct(be['recall_listed_holder_ratio_0.1pp'])} |",
             f"| 방향을 거꾸로 뽑은 엣지 | {be['reversed_direction']} |",
             f"| 맞힌 엣지의 지분율 차이 중앙값(%p) | {be['ratio_median_abs_diff']} |",
+        ]
+        w = metrics["b_wrong_edges"]
+        lines += [
+            "",
+            f"{a_ko}와 DART 타법인 출자현황 어디에도 없는 B 엣지 {w['wrong']}개를 나누면",
+            "",
+            "| 종류 | 엣지 |",
+            "|---|---:|",
+            f"| 같은 출자회사가 다른 회사에 가진 지분율과 ±0.1%p 안에서 같음(우연이면 {w['by_chance']:.0f}개) | {w['other_company']} |",
+            f"| 방향이 거꾸로 | {w['reversed']} |",
+            f"| 지분율이 100%라 위 구분을 할 수 없음 | {w['full']} |",
+            f"| 나머지 | {w['rest']} |",
         ]
     bd = metrics["b_edges_vs_dart"]
     lines += [

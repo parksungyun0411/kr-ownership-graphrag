@@ -103,3 +103,34 @@ def edge_metrics(b_edges: list[dict], a_doc: dict, listed: set[str], tols=(0.1, 
         ok_eval = sum(1 for k in hit_eval if abs(b[k] - a[k]) <= t)
         out[f"recall_listed_holder_ratio_{t}pp"] = ok_eval / len(a_eval) if a_eval else None
     return out
+
+
+def wrong_edges(b_edges: list[dict], truth: list[list[dict]], tol: float = 0.1) -> dict:
+    """truth(그래프 A, DART 엣지) 어디에도 없는 B 엣지를 나눠 센다.
+
+    - reversed: 방향만 거꾸로
+    - other_company: 같은 출자회사가 다른 회사에 가진 실제 지분율과 같은 값. 행렬 표에서 열을 잘못 읽은 모양이다.
+      우연히 겹치는 정도를 보려고, 출자회사를 같은 집단의 아무 출자회사로 바꿨을 때의 평균을 by_chance 에 둔다.
+    - full: 지분율이 100% 라 other_company 인지 가릴 수 없는 것
+    """
+    stakes: dict[str, dict[str, set[float]]] = {}  # 집단 → 출자회사 → 실제 지분율
+    pairs = set()
+    for e in (e for edges in truth for e in edges):
+        h, c = normalize(e["holder"]), normalize(e["company"])
+        pairs.add((h, c))
+        stakes.setdefault(e["group"], {}).setdefault(h, set()).add(e["ratio"])
+    out = {"wrong": 0, "reversed": 0, "full": 0, "other_company": 0, "rest": 0, "by_chance": 0.0}
+    for e in b_edges:
+        h, c, group = normalize(e["holder"]), normalize(e["company"]), stakes.get(e["group"], {})
+        if (h, c) in pairs:
+            continue
+        out["wrong"] += 1
+        if (c, h) in pairs:
+            out["reversed"] += 1
+        elif e["ratio"] >= 100 - tol:
+            out["full"] += 1
+        else:
+            same = {k: any(abs(e["ratio"] - r) <= tol for r in rs) for k, rs in group.items()}
+            out["other_company" if same.get(h) else "rest"] += 1
+            out["by_chance"] += sum(same.values()) / len(same) if same else 0.0
+    return out

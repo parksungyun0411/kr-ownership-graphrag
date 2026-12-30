@@ -3,7 +3,7 @@
 import pytest
 
 from ownership_graph.evaluate import bootstrap_ci, call_matches, is_correct, parse_number, summarize
-from ownership_graph.extracted import build_edges, edge_metrics
+from ownership_graph.extracted import build_edges, edge_metrics, wrong_edges
 from ownership_graph.ftc import FtcError, parse_response
 from ownership_graph.prompts import FUNCTIONS, ROUTE_SCHEMA, parse_json, route_to_call
 
@@ -130,6 +130,23 @@ def test_edge_metrics_counts_reversed_and_ratio_tolerance():
     assert m["reversed_direction"] == 1
     assert m["precision_listed_holder"] == 1.0  # 비상장사(다화학)가 출자한 엣지는 빼고 센다
     assert m["ratio_within_0.1pp"] == 1.0
+
+
+def test_wrong_edges_are_sorted_by_cause():
+    def e(h, c, r):
+        return {"holder": h, "company": c, "ratio": r, "group": "가"}
+
+    truth = [[e("가", "나", 60.0), e("가", "다", 20.0)], [e("나", "다", 30.0)]]
+    b = [
+        e("가", "나", 1.0),  # 쌍이 맞으면 지분율이 달라도 틀린 엣지로 세지 않는다
+        e("다", "나", 30.0),  # 나 → 다 의 반대
+        e("가", "라", 20.05),  # 가 → 다 의 지분율
+        e("나", "라", 60.0),  # 가 의 지분율이지 나 의 지분율이 아니다
+        e("나", "마", 100.0),
+    ]
+    assert wrong_edges(b, truth) == {
+        "wrong": 4, "reversed": 1, "full": 1, "other_company": 1, "rest": 1, "by_chance": 1.0,
+    }  # fmt: skip
 
 
 def test_ftc_parse_response_items_and_gateway_error():
