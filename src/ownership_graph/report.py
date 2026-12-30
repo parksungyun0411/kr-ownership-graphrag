@@ -34,11 +34,14 @@ def _cypher_answer(row: dict | None):
     return first[0] if isinstance(first, list) and first else first
 
 
-def _stage_stats(out_dirs: set[Path]) -> dict:
+def _stage_stats(out_dir: Path, extract_dir: Path) -> dict:
+    """추출 커널에서는 추출 단계만 센다. 그 커널이 함께 돌린 질의 단계는 이번 답과 관계없다."""
     merged: dict[str, dict] = {}
-    for path in sorted(p for d in out_dirs for p in d.glob("stage_stats_*.json")):
+    for path in sorted(p for d in {out_dir, extract_dir} for p in d.glob("stage_stats_*.json")):
         for stage, v in json.loads(path.read_text()).items():
             key = "extract" if stage.startswith("extract_") else stage
+            if key != "extract" and path.parent != out_dir:
+                continue
             m = merged.setdefault(
                 key, {"sec": 0.0, "items": 0, "prompt_tokens": 0, "completion_tokens": 0}
             )
@@ -157,7 +160,7 @@ def score(
             )
             for grp in sorted({e["group"] for e in d_edges})
         },
-        "stage_stats": _stage_stats({extract_dir, out_dir}),
+        "stage_stats": _stage_stats(out_dir, extract_dir),
         "crosscheck_summary": cc and cc["summary"],
         "graph_a": graph_stats(a_doc),
         "corpus": json.loads((RESULTS / "corpus_stats.json").read_text()),

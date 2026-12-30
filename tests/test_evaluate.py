@@ -5,7 +5,7 @@ import pytest
 from ownership_graph.evaluate import bootstrap_ci, call_matches, is_correct, parse_number, summarize
 from ownership_graph.extracted import build_edges, edge_metrics, wrong_edges
 from ownership_graph.ftc import FtcError, parse_response
-from ownership_graph.prompts import FUNCTIONS, ROUTE_SCHEMA, parse_json, route_to_call
+from ownership_graph.prompts import FUNCTIONS, ROUTE_SCHEMA, parse_json, route_to_call, short_answer
 
 
 def q(kind, gold):
@@ -70,6 +70,13 @@ def test_route_schema_allows_only_the_functions_own_args():
     assert by_fn["largest_holder"]["required"] == ["function", "company"]
     assert set(by_fn["stake_via"]["properties"]) == {"function", "path"}
     assert all(s["additionalProperties"] is False for s in by_fn.values())
+
+
+def test_short_answer_strips_label_and_marks():
+    assert short_answer("\n**답: 47.1%**\n이유는") == "47.1%"
+    assert short_answer('"씨제이(주)"') == "씨제이(주)"
+    assert short_answer("답십리개발") == "답십리개발"
+    assert short_answer(" \n") is None
 
 
 def test_bootstrap_and_summary():

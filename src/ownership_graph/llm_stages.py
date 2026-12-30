@@ -10,7 +10,7 @@
 - cypher       D. 질문 → Cypher → Kùzu 실행, 오류면 한 번 고쳐서 재실행 → cypher.jsonl
 - rag          C. 질문 임베딩 → 상위 k 청크 → 답 → rag.jsonl
 
-모든 생성은 temperature 0, JSON 스키마 제한. 단계마다 걸린 시간과 토큰 수를 stage_stats.json 에 남긴다.
+모든 생성은 temperature 0. RAG 를 뺀 단계는 JSON 스키마로 출력 형식을 제한한다. 단계마다 걸린 시간과 토큰 수를 stage_stats.json 에 남긴다.
 """
 
 from __future__ import annotations
@@ -73,9 +73,11 @@ class Runner:
             self._record("llm_load", time.time() - t, 0, 0, 0)
         return self._llm
 
-    def _params(self, schema: dict, max_tokens: int):
+    def _params(self, schema: dict | None, max_tokens: int):
         from vllm import SamplingParams
 
+        if schema is None:
+            return SamplingParams(temperature=0.0, max_tokens=max_tokens)
         try:
             from vllm.sampling_params import StructuredOutputsParams
 
@@ -93,7 +95,7 @@ class Runner:
                 guided_decoding=GuidedDecodingParams(json=schema),
             )
 
-    def generate(self, convs: list[list[dict]], schema: dict, max_tokens: int) -> list[dict]:
+    def generate(self, convs: list[list[dict]], schema: dict | None, max_tokens: int) -> list[dict]:
         outs = self.llm().chat(convs, self._params(schema, max_tokens), use_tqdm=False)
         return [
             {
@@ -323,6 +325,9 @@ class Runner:
         emb = np.load(emb_dir / "corpus_emb.npy")
         ids = json.loads((emb_dir / "corpus_ids.json").read_text())
         items = self.questions()
+        path = self.out / "rag.jsonl"
+        if read_jsonl(path):
+            return
         t = time.time()
         qemb = self._embed_texts([x["question"] for x in items], 512)
         self._record("embed_questions", time.time() - t, len(items), 0, 0)
@@ -330,16 +335,41 @@ class Runner:
         for x, row in zip(items, top, strict=True):
             x["retrieved"] = [ids[j] for j in row]
 
-        def build(x):
+        t = time.time()
+        convs = []
+        for x in items:
             ctx = "\n\n---\n\n".join(chunks[c]["text"] for c in x["retrieved"])
-            return P.chat(P.RAG_SYSTEM, P.RAG_USER.format(context=ctx, question=x["question"]))
-
-        def post(x, gen):
-            obj = P.parse_json(gen["text"]) or {}
-            return {"id": x["id"], "answer": obj.get("답"), "work": obj.get("풀이"), "retrieved": x["retrieved"],
-                    **{k: gen[k] for k in gen if k != "text"}}  # fmt: skip
-
-        self._batched("rag", items, "rag.jsonl", build, P.RAG_SCHEMA, 1536, post)
+            user = P.RAG_USER.format(context=ctx, question=x["question"])
+            convs.append(P.chat(P.RAG_SYSTEM, user))
+        works = self.generate(convs, None, 1200)
+        finals = self.generate(
+            [
+                [*c, {"role": "assistant", "content": w["text"]}, {"role": "user", "content": P.RAG_ANSWER}]
+                for c, w in zip(convs, works, strict=True)
+            ],
+            None,
+            64,
+        )  # fmt: skip
+        rows = [
+            {
+                "id": x["id"],
+                "answer": P.short_answer(f["text"]),
+                "raw": f["text"],
+                "work": w["text"],
+                "retrieved": x["retrieved"],
+                "finish": w["finish"],
+                **{k: w[k] + f[k] for k in ("prompt_tokens", "completion_tokens")},
+            }
+            for x, w, f in zip(items, works, finals, strict=True)
+        ]
+        append_jsonl(path, rows)
+        self._record(
+            "rag",
+            time.time() - t,
+            len(rows),
+            sum(r["prompt_tokens"] for r in rows),
+            sum(r["completion_tokens"] for r in rows),
+        )
 
 
 def main() -> None:
