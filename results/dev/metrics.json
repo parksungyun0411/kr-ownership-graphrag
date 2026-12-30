@@ -4,24 +4,24 @@
    "single": {
     "n": 20,
     "A": {
-     "acc": 0.2,
+     "acc": 0.85,
      "ci95": [
-      0.05,
-      0.4
+      0.7,
+      1.0
      ]
     },
     "B": {
-     "acc": 0.15,
+     "acc": 0.4,
      "ci95": [
-      0.0,
-      0.3
+      0.2,
+      0.6
      ]
     },
     "C": {
-     "acc": 0.25,
+     "acc": 0.45,
      "ci95": [
-      0.1,
-      0.45
+      0.25,
+      0.65
      ]
     },
     "D": {
@@ -35,24 +35,24 @@
    "multi": {
     "n": 25,
     "A": {
-     "acc": 0.24,
+     "acc": 1.0,
      "ci95": [
-      0.08,
-      0.4
+      1.0,
+      1.0
      ]
     },
     "B": {
-     "acc": 0.12,
+     "acc": 0.16,
      "ci95": [
-      0.0,
-      0.24
+      0.04,
+      0.32
      ]
     },
     "C": {
-     "acc": 0.2,
+     "acc": 0.08,
      "ci95": [
-      0.04,
-      0.36
+      0.0,
+      0.2
      ]
     },
     "D": {
@@ -66,17 +66,17 @@
    "aggregate": {
     "n": 15,
     "A": {
-     "acc": 0.5333333333333333,
+     "acc": 1.0,
      "ci95": [
-      0.26666666666666666,
-      0.8
+      1.0,
+      1.0
      ]
     },
     "B": {
-     "acc": 0.13333333333333333,
+     "acc": 0.2,
      "ci95": [
       0.0,
-      0.3333333333333333
+      0.4
      ]
     },
     "C": {
@@ -97,24 +97,24 @@
    "all": {
     "n": 60,
     "A": {
-     "acc": 0.3,
+     "acc": 0.95,
      "ci95": [
-      0.18333333333333332,
-      0.4166666666666667
+      0.8833333333333333,
+      1.0
      ]
     },
     "B": {
-     "acc": 0.13333333333333333,
+     "acc": 0.25,
      "ci95": [
-      0.05,
-      0.21666666666666667
+      0.15,
+      0.36666666666666664
      ]
     },
     "C": {
-     "acc": 0.18333333333333332,
+     "acc": 0.2,
      "ci95": [
       0.1,
-      0.2833333333333333
+      0.3
      ]
     },
     "D": {
@@ -129,216 +129,218 @@
   "paired_diff": {
    "single": {
     "A-C": {
-     "diff": -0.05,
-     "ci95": [
-      -0.25,
-      0.15
-     ],
-     "distinguishable": false
-    },
-    "B-C": {
-     "diff": -0.1,
-     "ci95": [
-      -0.3,
-      0.1
-     ],
-     "distinguishable": false
-    },
-    "D-C": {
-     "diff": 0.35,
-     "ci95": [
-      0.15,
-      0.55
-     ],
-     "distinguishable": true
-    },
-    "A-B": {
-     "diff": 0.05,
-     "ci95": [
-      0.0,
-      0.15
-     ],
-     "distinguishable": false
-    },
-    "A-D": {
-     "diff": -0.4,
-     "ci95": [
-      -0.6,
-      -0.2
-     ],
-     "distinguishable": true
-    },
-    "B-D": {
-     "diff": -0.45,
-     "ci95": [
-      -0.65,
-      -0.25
-     ],
-     "distinguishable": true
-    }
-   },
-   "multi": {
-    "A-C": {
-     "diff": 0.04,
-     "ci95": [
-      -0.12,
-      0.2
-     ],
-     "distinguishable": false
-    },
-    "B-C": {
-     "diff": -0.08,
-     "ci95": [
-      -0.24,
-      0.08
-     ],
-     "distinguishable": false
-    },
-    "D-C": {
-     "diff": -0.04,
-     "ci95": [
-      -0.24,
-      0.16
-     ],
-     "distinguishable": false
-    },
-    "A-B": {
-     "diff": 0.12,
-     "ci95": [
-      0.0,
-      0.24
-     ],
-     "distinguishable": false
-    },
-    "A-D": {
-     "diff": 0.08,
-     "ci95": [
-      -0.12,
-      0.28
-     ],
-     "distinguishable": false
-    },
-    "B-D": {
-     "diff": -0.04,
-     "ci95": [
-      -0.2,
-      0.12
-     ],
-     "distinguishable": false
-    }
-   },
-   "aggregate": {
-    "A-C": {
-     "diff": 0.4666666666666667,
-     "ci95": [
-      0.2,
-      0.7333333333333333
-     ],
-     "distinguishable": true
-    },
-    "B-C": {
-     "diff": 0.06666666666666667,
-     "ci95": [
-      -0.13333333333333333,
-      0.26666666666666666
-     ],
-     "distinguishable": false
-    },
-    "D-C": {
-     "diff": 0.2,
-     "ci95": [
-      0.0,
-      0.4
-     ],
-     "distinguishable": false
-    },
-    "A-B": {
      "diff": 0.4,
      "ci95": [
-      0.13333333333333333,
-      0.6666666666666666
+      0.15,
+      0.65
      ],
      "distinguishable": true
-    },
-    "A-D": {
-     "diff": 0.26666666666666666,
-     "ci95": [
-      0.06666666666666667,
-      0.5333333333333333
-     ],
-     "distinguishable": true
-    },
-    "B-D": {
-     "diff": -0.13333333333333333,
-     "ci95": [
-      -0.4666666666666667,
-      0.2
-     ],
-     "distinguishable": false
-    }
-   },
-   "all": {
-    "A-C": {
-     "diff": 0.11666666666666667,
-     "ci95": [
-      -0.016666666666666666,
-      0.25
-     ],
-     "distinguishable": false
     },
     "B-C": {
      "diff": -0.05,
      "ci95": [
-      -0.16666666666666666,
-      0.05
+      -0.3,
+      0.2
      ],
      "distinguishable": false
     },
     "D-C": {
      "diff": 0.15,
      "ci95": [
-      0.016666666666666666,
-      0.2833333333333333
+      -0.1,
+      0.4
      ],
-     "distinguishable": true
+     "distinguishable": false
     },
     "A-B": {
-     "diff": 0.16666666666666666,
+     "diff": 0.45,
      "ci95": [
-      0.08333333333333333,
-      0.26666666666666666
+      0.25,
+      0.65
      ],
      "distinguishable": true
     },
     "A-D": {
-     "diff": -0.03333333333333333,
+     "diff": 0.25,
      "ci95": [
-      -0.18333333333333332,
-      0.11666666666666667
+      0.0,
+      0.5
      ],
      "distinguishable": false
     },
     "B-D": {
      "diff": -0.2,
      "ci95": [
-      -0.3333333333333333,
-      -0.06666666666666667
+      -0.45,
+      0.05
+     ],
+     "distinguishable": false
+    }
+   },
+   "multi": {
+    "A-C": {
+     "diff": 0.92,
+     "ci95": [
+      0.8,
+      1.0
      ],
      "distinguishable": true
+    },
+    "B-C": {
+     "diff": 0.08,
+     "ci95": [
+      -0.08,
+      0.24
+     ],
+     "distinguishable": false
+    },
+    "D-C": {
+     "diff": 0.08,
+     "ci95": [
+      -0.08,
+      0.24
+     ],
+     "distinguishable": false
+    },
+    "A-B": {
+     "diff": 0.84,
+     "ci95": [
+      0.68,
+      0.96
+     ],
+     "distinguishable": true
+    },
+    "A-D": {
+     "diff": 0.84,
+     "ci95": [
+      0.68,
+      0.96
+     ],
+     "distinguishable": true
+    },
+    "B-D": {
+     "diff": 0.0,
+     "ci95": [
+      -0.2,
+      0.2
+     ],
+     "distinguishable": false
+    }
+   },
+   "aggregate": {
+    "A-C": {
+     "diff": 0.9333333333333333,
+     "ci95": [
+      0.8,
+      1.0
+     ],
+     "distinguishable": true
+    },
+    "B-C": {
+     "diff": 0.13333333333333333,
+     "ci95": [
+      -0.13333333333333333,
+      0.4
+     ],
+     "distinguishable": false
+    },
+    "D-C": {
+     "diff": 0.2,
+     "ci95": [
+      -0.06666666666666667,
+      0.4666666666666667
+     ],
+     "distinguishable": false
+    },
+    "A-B": {
+     "diff": 0.8,
+     "ci95": [
+      0.6,
+      1.0
+     ],
+     "distinguishable": true
+    },
+    "A-D": {
+     "diff": 0.7333333333333333,
+     "ci95": [
+      0.5333333333333333,
+      0.9333333333333333
+     ],
+     "distinguishable": true
+    },
+    "B-D": {
+     "diff": -0.06666666666666667,
+     "ci95": [
+      -0.4,
+      0.26666666666666666
+     ],
+     "distinguishable": false
+    }
+   },
+   "all": {
+    "A-C": {
+     "diff": 0.75,
+     "ci95": [
+      0.6333333333333333,
+      0.8666666666666667
+     ],
+     "distinguishable": true
+    },
+    "B-C": {
+     "diff": 0.05,
+     "ci95": [
+      -0.06666666666666667,
+      0.18333333333333332
+     ],
+     "distinguishable": false
+    },
+    "D-C": {
+     "diff": 0.13333333333333333,
+     "ci95": [
+      0.016666666666666666,
+      0.26666666666666666
+     ],
+     "distinguishable": true
+    },
+    "A-B": {
+     "diff": 0.7,
+     "ci95": [
+      0.5833333333333334,
+      0.8166666666666667
+     ],
+     "distinguishable": true
+    },
+    "A-D": {
+     "diff": 0.6166666666666667,
+     "ci95": [
+      0.48333333333333334,
+      0.7333333333333333
+     ],
+     "distinguishable": true
+    },
+    "B-D": {
+     "diff": -0.08333333333333333,
+     "ci95": [
+      -0.23333333333333334,
+      0.06666666666666667
+     ],
+     "distinguishable": false
     }
    }
   }
  },
  "same_gold_in_dart": null,
- "route_accuracy": 0.26666666666666666,
- "phrased_ok": 47,
+ "route_accuracy": 0.8833333333333333,
+ "b_with_gold_call": 20,
+ "phrased_ok": 54,
  "unparsed": {
-  "route": 24,
-  "rag": 14
+  "route": 0,
+  "rag": 0
  },
+ "rag_work_cut": 29,
  "cypher": {
-  "first_try_error": 28,
-  "error_after_repair": 26
+  "first_try_error": 33,
+  "error_after_repair": 32
  },
  "b_extraction": {
   "chunks": 1200,
@@ -387,6 +389,7 @@
   "precision_ratio_1.0pp": 0.21804511278195488,
   "recall_listed_holder_ratio_1.0pp": 0.71900826446281
  },
+ "b_wrong_edges": null,
  "b_edges_vs_dart_by_group": {
   "CJ": {
    "b_edges": 130,
@@ -504,53 +507,53 @@
   }
  },
  "stage_stats": {
-  "llm_load": {
-   "sec": 402.28864002227783,
-   "items": 0,
-   "prompt_tokens": 0,
-   "completion_tokens": 0
-  },
   "extract": {
    "sec": 9669.372256040573,
    "items": 1200,
    "prompt_tokens": 1478931,
    "completion_tokens": 684633
   },
+  "embed_corpus": {
+   "sec": 94.46939992904663,
+   "items": 1200,
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  },
+  "llm_load": {
+   "sec": 209.1572506427765,
+   "items": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  },
   "phrase": {
-   "sec": 109.79802393913269,
+   "sec": 242.98327708244324,
    "items": 60,
    "prompt_tokens": 10155,
-   "completion_tokens": 5189
+   "completion_tokens": 3118
   },
   "route": {
-   "sec": 31.521016597747803,
+   "sec": 6.056227922439575,
    "items": 60,
-   "prompt_tokens": 24769,
-   "completion_tokens": 7724
+   "prompt_tokens": 23742,
+   "completion_tokens": 1566
   },
   "cypher": {
-   "sec": 33.20663070678711,
+   "sec": 33.867695808410645,
    "items": 60,
-   "prompt_tokens": 51263,
-   "completion_tokens": 6079
+   "prompt_tokens": 54557,
+   "completion_tokens": 5964
   },
   "embed_questions": {
-   "sec": 4.627380609512329,
+   "sec": 4.086186170578003,
    "items": 60,
    "prompt_tokens": 0,
    "completion_tokens": 0
   },
   "rag": {
-   "sec": 3435.163530111313,
+   "sec": 5198.531747341156,
    "items": 60,
-   "prompt_tokens": 406858,
-   "completion_tokens": 45201
-  },
-  "embed_corpus": {
-   "sec": 101.87088394165039,
-   "items": 1200,
-   "prompt_tokens": 0,
-   "completion_tokens": 0
+   "prompt_tokens": 865898,
+   "completion_tokens": 56464
   }
  },
  "crosscheck_summary": null,
@@ -616,22 +619,22 @@
  "by_kind": {
   "direct_stake": {
    "n": 12,
-   "A": 4,
-   "B": 3,
-   "C": 5,
+   "A": 11,
+   "B": 6,
+   "C": 7,
    "D": 12
   },
   "largest_holder": {
    "n": 8,
-   "A": 0,
-   "B": 0,
-   "C": 0,
+   "A": 6,
+   "B": 2,
+   "C": 2,
    "D": 0
   },
   "effective_stake": {
    "n": 10,
-   "A": 0,
-   "B": 0,
+   "A": 10,
+   "B": 1,
    "C": 1,
    "D": 0
   },
@@ -639,27 +642,27 @@
    "n": 6,
    "A": 6,
    "B": 3,
-   "C": 3,
+   "C": 1,
    "D": 1
   },
   "path_count": {
    "n": 4,
-   "A": 0,
+   "A": 4,
    "B": 0,
    "C": 0,
    "D": 3
   },
   "top_of_chain": {
    "n": 5,
-   "A": 0,
+   "A": 5,
    "B": 0,
-   "C": 1,
+   "C": 0,
    "D": 0
   },
   "total_affiliate_stake": {
    "n": 5,
-   "A": 0,
-   "B": 0,
+   "A": 5,
+   "B": 1,
    "C": 0,
    "D": 0
   },
@@ -667,12 +670,12 @@
    "n": 4,
    "A": 4,
    "B": 0,
-   "C": 1,
+   "C": 0,
    "D": 4
   },
   "cycle_count": {
    "n": 3,
-   "A": 1,
+   "A": 3,
    "B": 0,
    "C": 0,
    "D": 0
@@ -681,7 +684,7 @@
    "n": 3,
    "A": 3,
    "B": 2,
-   "C": 0,
+   "C": 1,
    "D": 0
   }
  }

@@ -141,6 +141,8 @@ def score(
             "route": sum(1 for r in route.values() if r["call"] is None),
             "rag": sum(1 for r in rag.values() if r["answer"] is None),
         },
+        # 풀이가 한도에서 끊긴 채로 답을 물은 문항. 답은 있으므로 그대로 채점한다
+        "rag_work_cut": sum(1 for r in rag.values() if r.get("finish") == "length"),
         "cypher": {
             "first_try_error": sum(1 for q in cyp.values() if q.get("error")),
             "error_after_repair": sum(
@@ -338,6 +340,7 @@ def render(metrics: dict, reports: Path = Path("reports")) -> str:
         "## 진단",
         "",
         f"- 출력 한도에서 끊겨 답이 없는 문항(오답 처리): 라우터 {metrics['unparsed']['route']}, RAG {metrics['unparsed']['rag']}",
+        f"- RAG 풀이가 한도(1,200토큰)에서 끊긴 채 답한 문항: {metrics['rag_work_cut']}",
         f"- 라우터(A·B 공통) 함수·인자 일치: {_pct(metrics['route_accuracy'])}%",
         f"- 라우터가 모두 맞았다고 치고 정답 호출을 그래프 B 에서 실행하면 {metrics['b_with_gold_call']}/{metrics['n_questions']} 정답",
         f"- 질문 문장 다듬기에서 회사 이름이 그대로 남은 문항: {metrics['phrased_ok']}/{metrics['n_questions']} (나머지는 템플릿 문장 사용)",

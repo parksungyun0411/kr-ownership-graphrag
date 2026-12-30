@@ -81,5 +81,5 @@
   모두 회사(법인) 단위이며 자연인 이름은 없다. 엣지 파일은 셋이다.
   - `results/graph_a.json`: 기업집단현황공시로 만든 그래프 A
   - `results/crosscheck.json`: 그래프 A 와 DART 타법인 출자현황의 지분율 대조. `dart` 값이 있는 행이 DART 엣지 전부(363개)다.
-  - `results/dev/graph_b_edges.json`: LLM 이 뽑은 그래프 B. 위 두 파일과 맞추면 정밀도·재현율을 다시 계산할 수 있다.
+  - `results/graph_b_edges.json`: LLM 이 뽑은 그래프 B. 위 두 파일과 맞추면 정밀도·재현율을 다시 계산할 수 있다.
 - 청크를 만들 때 '임원 겸직 현황' 소항목은 지운다. 지분 관계와 무관하고 개인 이름만 담고 있다.
