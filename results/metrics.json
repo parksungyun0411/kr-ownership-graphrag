@@ -463,6 +463,13 @@
   "rag": 0
  },
  "rag_work_cut": 24,
+ "rag_work_cut_correct": 5,
+ "rag_malformed": 3,
+ "rag_first_run": {
+  "n": 60,
+  "correct": 14,
+  "malformed": 16
+ },
  "cypher": {
   "first_try_error": 34,
   "error_after_repair": 32

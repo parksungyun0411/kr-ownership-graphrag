@@ -338,6 +338,13 @@
   "rag": 0
  },
  "rag_work_cut": 29,
+ "rag_work_cut_correct": 1,
+ "rag_malformed": 4,
+ "rag_first_run": {
+  "n": 60,
+  "correct": 10,
+  "malformed": 10
+ },
  "cypher": {
   "first_try_error": 33,
   "error_after_repair": 32

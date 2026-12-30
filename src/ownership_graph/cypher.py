@@ -6,10 +6,13 @@ Kùzu 는 프로세스 안에서 도는 그래프 DB 라 서버가 필요 없다
 
 from __future__ import annotations
 
+import re
 import tempfile
 from pathlib import Path
 
 import networkx as nx
+
+_WRITE = re.compile(r"\b(CREATE|DELETE|SET|MERGE|DROP|COPY)\b", re.IGNORECASE)
 
 
 def load_kuzu(g: nx.DiGraph, group_of: dict[str, str], listed: set[str], path: Path | None = None):
@@ -38,7 +41,7 @@ def load_kuzu(g: nx.DiGraph, group_of: dict[str, str], listed: set[str], path: P
 
 def run(conn, query: str, max_rows: int = 50) -> tuple[list[list] | None, str | None]:
     """(행 목록, 오류). 쓰기 질의는 막는다."""
-    if any(w in query.upper() for w in ("CREATE ", "DELETE ", "SET ", "MERGE ", "DROP ", "COPY ")):
+    if _WRITE.search(query):
         return None, "읽기 질의만 허용"
     try:
         res = conn.execute(query)

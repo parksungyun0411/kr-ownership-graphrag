@@ -11,7 +11,14 @@ from pathlib import Path
 
 from ownership_graph import answers as A
 from ownership_graph.config import Settings
-from ownership_graph.evaluate import METHODS, TYPES, call_matches, is_correct, summarize
+from ownership_graph.evaluate import (
+    METHODS,
+    TYPES,
+    call_matches,
+    is_correct,
+    is_malformed,
+    summarize,
+)
 from ownership_graph.extracted import build_edges, edge_metrics, load_extractions, wrong_edges
 from ownership_graph.pipeline import RESULTS, crosscheck, graph_stats, load_graph
 from ownership_graph.sources import dart_edges, load_affiliates
@@ -48,6 +55,18 @@ def _stage_stats(out_dir: Path, extract_dir: Path) -> dict:
             for k in m:
                 m[k] += v[k]
     return merged
+
+
+def _first_run(path: Path) -> dict | None:
+    """RAG 답 형식을 고치기 전 첫 실행(커밋해 둔 답). 파일이 없으면 None."""
+    if not path.exists():
+        return None
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    return {
+        "n": len(rows),
+        "correct": sum(is_correct(r, r["answer"]) for r in rows),
+        "malformed": sum(is_malformed(r["answer"]) for r in rows),
+    }
 
 
 def score(
@@ -110,6 +129,8 @@ def score(
                 if (cyp.get(qid) or {}).get("repaired")
                 else (cyp.get(qid) or {}).get("error"),
                 "rag_retrieved": (rag.get(qid) or {}).get("retrieved"),
+                # "length" 면 풀이가 출력 한도에서 끊긴 채 답한 문항
+                "rag_finish": (rag.get(qid) or {}).get("finish"),
             }
         )
         if not dev:  # 본문과 같은 시점(전년 말)의 DART 타법인 출자현황으로 계산해도 정답이 같은지
@@ -142,7 +163,12 @@ def score(
             "rag": sum(1 for r in rag.values() if r["answer"] is None),
         },
         # 풀이가 한도에서 끊긴 채로 답을 물은 문항. 답은 있으므로 그대로 채점한다
-        "rag_work_cut": sum(1 for r in rag.values() if r.get("finish") == "length"),
+        "rag_work_cut": sum(r["rag_finish"] == "length" for r in rows),
+        "rag_work_cut_correct": sum(
+            r["rag_finish"] == "length" and r["correct"]["C"] for r in rows
+        ),
+        "rag_malformed": sum(is_malformed(r["pred"]["C"]) for r in rows),
+        "rag_first_run": _first_run(results / "first_run" / "rag.jsonl"),
         "cypher": {
             "first_try_error": sum(1 for q in cyp.values() if q.get("error")),
             "error_after_repair": sum(
@@ -217,6 +243,15 @@ def render(metrics: dict, reports: Path = Path("reports")) -> str:
             lo, hi = v["ci95"]
             cells.append(f"{_pct(v['acc'])} [{_pct(lo)}, {_pct(hi)}]")
         lines.append(f"| {TYPE_KO[t]} | {acc[t]['n']} | " + " | ".join(cells) + " |")
+    first = metrics["rag_first_run"]
+    if first:
+        lines += [
+            "",
+            f"C 는 답 형식을 고치고 다시 잰 값이다. 고치기 전 첫 실행은 {first['correct']}/{first['n']}"
+            f"({_pct(first['correct'] / first['n'])}%)였고, 답이 요청한 형식(숫자, 회사 이름, '모름')이 아닌 문항이 "
+            f"{first['malformed']}개였다(다시 잰 뒤 {metrics['rag_malformed']}개). "
+            f"첫 실행의 답은 `results/{'dev/' if dev else ''}first_run/rag.jsonl` 에 있다.",
+        ]
     lines += ["", "방식 간 차이(행 − 열, %p)와 95% 구간. 구간이 0을 포함하면 '구분 안 됨'.", ""]
     lines += ["| 유형 | 비교 | 차이 | 95% 구간 | 판정 |", "|---|---|---:|---|---|"]
     for t in (*TYPES, "all"):
@@ -340,7 +375,7 @@ def render(metrics: dict, reports: Path = Path("reports")) -> str:
         "## 진단",
         "",
         f"- 출력 한도에서 끊겨 답이 없는 문항(오답 처리): 라우터 {metrics['unparsed']['route']}, RAG {metrics['unparsed']['rag']}",
-        f"- RAG 풀이가 한도(1,200토큰)에서 끊긴 채 답한 문항: {metrics['rag_work_cut']}",
+        f"- RAG 풀이가 한도(1,200토큰)에서 끊긴 채 답한 문항: {metrics['rag_work_cut']} (정답 {metrics['rag_work_cut_correct']})",
         f"- 라우터(A·B 공통) 함수·인자 일치: {_pct(metrics['route_accuracy'])}%",
         f"- 라우터가 모두 맞았다고 치고 정답 호출을 그래프 B 에서 실행하면 {metrics['b_with_gold_call']}/{metrics['n_questions']} 정답",
         f"- 질문 문장 다듬기에서 회사 이름이 그대로 남은 문항: {metrics['phrased_ok']}/{metrics['n_questions']} (나머지는 템플릿 문장 사용)",

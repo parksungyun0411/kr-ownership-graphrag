@@ -24,6 +24,10 @@ from ownership_graph.questions import TOLERANCE_ABS, TOLERANCE_REL
 
 _NUM = re.compile(r"-?\d[\d,]*(?:\.\d+)?|-?\.\d+")
 _ENDING = re.compile(r"(입니다|이다)$")
+_NUMBER_ONLY = re.compile(r"[\d.,]+\s*(%|개|곳)?")
+_COMPANY_LIKE = re.compile(
+    r"(?=.*([가-힣]{2}|\b(Ltd|LLC|L\.P|S\.A|Inc|Corp)\b))[가-힣A-Za-z0-9&.,()㈜\s-]+", re.IGNORECASE
+)
 METHODS = ("A", "B", "C", "D")
 TYPES = ("single", "multi", "aggregate")
 
@@ -48,6 +52,16 @@ def is_correct(q: dict, pred) -> bool:
         p = parse_number(pred)
         return p is not None and float(p).is_integer() and int(p) == int(gold)
     return _ENDING.sub("", normalize(str(pred))) == normalize(str(gold))
+
+
+def is_malformed(answer: str | None) -> bool:
+    """RAG 답이 요청한 형식(숫자 하나, 회사 이름, '모름')이 아닌지. 채점에는 쓰지 않고 개수만 센다.
+
+    회사 이름은 한글이 두 글자 넘게 이어지거나 해외 법인 꼴(Ltd, LLC 등)인 것으로 본다. '}', '→', '|' 같은
+    기호가 섞인 답과 'fmt', 'Yes' 같은 영어 낱말·문장이 걸린다.
+    """
+    text = (answer or "").strip()
+    return bool(text) and not (_NUMBER_ONLY.fullmatch(text) or _COMPANY_LIKE.fullmatch(text))
 
 
 def call_matches(gold_call: dict, call: dict | None) -> bool:

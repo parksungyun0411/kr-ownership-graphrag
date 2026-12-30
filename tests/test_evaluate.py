@@ -1,8 +1,18 @@
 """채점·B 그래프·라우터 출력·공정위 응답 파서."""
 
+import json
+from pathlib import Path
+
 import pytest
 
-from ownership_graph.evaluate import bootstrap_ci, call_matches, is_correct, parse_number, summarize
+from ownership_graph.evaluate import (
+    bootstrap_ci,
+    call_matches,
+    is_correct,
+    is_malformed,
+    parse_number,
+    summarize,
+)
 from ownership_graph.extracted import build_edges, edge_metrics, wrong_edges
 from ownership_graph.ftc import FtcError, parse_response
 from ownership_graph.prompts import FUNCTIONS, ROUTE_SCHEMA, parse_json, route_to_call, short_answer
@@ -70,6 +80,46 @@ def test_route_schema_allows_only_the_functions_own_args():
     assert by_fn["largest_holder"]["required"] == ["function", "company"]
     assert set(by_fn["stake_via"]["properties"]) == {"function", "path"}
     assert all(s["additionalProperties"] is False for s in by_fn.values())
+
+
+def test_malformed_answers():
+    ok = [
+        "47.1",
+        "100.0%",
+        "7곳",
+        "모름",
+        "기아",
+        "한화솔루션㈜",
+        "(주)엘지",
+        "KZ TRADING SINGAPORE PTE. LTD.",
+    ]
+    bad = [
+        "}47.1{",
+        "fmt",
+        "Yes",
+        "fmt: 15.13",
+        "가전자 → 나화학",
+        "100.0, 17.0",
+        "He is a good student.",
+    ]
+    assert not any(is_malformed(x) for x in [*ok, "", None])
+    assert all(is_malformed(x) for x in bad)
+
+
+@pytest.mark.parametrize(
+    ("folder", "correct", "malformed"), [("results", 14, 16), ("results/dev", 10, 10)]
+)
+def test_first_run_counts_in_readme(folder, correct, malformed):
+    """README 가 인용한 첫 실행의 정답 수와 형식 오류 수를 커밋한 답에서 다시 센다."""
+    path = Path(__file__).parents[1] / folder / "first_run" / "rag.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 60
+    assert all(is_correct(r, r["answer"]) == r["correct"] for r in rows)
+    assert all(is_malformed(r["answer"]) == r["malformed"] for r in rows)
+    assert (sum(r["correct"] for r in rows), sum(r["malformed"] for r in rows)) == (
+        correct,
+        malformed,
+    )
 
 
 def test_short_answer_strips_label_and_marks():

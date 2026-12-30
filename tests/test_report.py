@@ -51,7 +51,10 @@ def world(tmp_path, monkeypatch):
     extracted = [{"holder": "나전자", "company": "다화학", "ratio": 20.0}]
     _lines(tmp_path / "k1" / "extract_0.jsonl", [{"id": "c1", "edges": extracted}])
     _lines(tmp_path / "k2" / "route.jsonl", [{"id": "q01", "call": call}])
-    _lines(tmp_path / "k2" / "rag.jsonl", [{"id": "q01", "answer": None, "retrieved": ["c1"]}])
+    _lines(
+        tmp_path / "k2" / "rag.jsonl",
+        [{"id": "q01", "answer": None, "retrieved": ["c1"], "finish": "length"}],
+    )
     _lines(tmp_path / "k2" / "cypher.jsonl", [{"id": "q01", "cypher": "...", "rows": [[25.0]]}])
     return tmp_path
 
@@ -67,6 +70,18 @@ def test_final_result_goes_to_results_with_crosscheck(world):
     assert m["same_gold_in_dart"]["all"]["n"] == 0  # DART 로는 20 이라 정답 25 와 다르다
     assert (world / "reports" / "RESULTS.md").exists()
     assert not (world / "results" / "dev").exists()
+
+
+def test_cut_work_and_first_run_are_reported(world):
+    row = {"answer_type": "number", "gold": 25.0, "answer": "25.0"}
+    first = world / "results" / "first_run" / "rag.jsonl"
+    _lines(first, [row, {**row, "answer": "fmt"}])
+    m = score(Settings(), world / "k2", world / "k1", world / "in_final")
+    assert (m["rag_work_cut"], m["rag_work_cut_correct"]) == (1, 0)
+    assert m["rag_first_run"] == {"n": 2, "correct": 1, "malformed": 1}
+    assert "첫 실행은 1/2(50.0%)" in render(m)
+    saved = json.loads((world / "results" / "per_question.jsonl").read_text())
+    assert saved["rag_finish"] == "length"
 
 
 def test_dart_result_is_kept_apart_as_dev(world):

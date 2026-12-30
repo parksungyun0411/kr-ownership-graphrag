@@ -39,7 +39,12 @@ def test_effective_stake_matches_answers(conn):
     )
 
 
+def test_offset_is_not_a_write(conn):
+    assert run(conn, "WITH 1 AS offset RETURN offset ") == ([[1]], None)
+
+
 def test_write_blocked_and_syntax_error(conn):
     assert run(conn, "MATCH (a:Company) DELETE a") == (None, "읽기 질의만 허용")
+    assert run(conn, "MATCH (a:Company) SET\na.grp = '나'") == (None, "읽기 질의만 허용")
     rows, err = run(conn, "MATCH (x RETURN")
     assert rows is None and err
